@@ -8,11 +8,12 @@
   },
   "scripts": {
     "dev": "concurrently \"npm:dev:vite\" \"npm:dev:server\"",
-    "dev:vite": "vite --host",
+    "dev:vite": "vite --host 127.0.0.1",
     "dev:server": "node server.js",
     "build": "vite build",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test tests/contact-api.test.mjs"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",

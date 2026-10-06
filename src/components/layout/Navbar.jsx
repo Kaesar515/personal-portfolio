@@ -13,6 +13,34 @@ const Navbar = () => {
   const [isNavigating, setIsNavigating] = useState(false);
   const dropdownTimeout = useRef(null);
   const navRef = useRef(null);
+  const projectsButtonRef = useRef(null);
+  const mobileProjectsButtonRef = useRef(null);
+  const menuButtonRef = useRef(null);
+  const focusProjectsOnOpen = useRef(false);
+
+  useEffect(() => {
+    if (isProjectsHovered && focusProjectsOnOpen.current) {
+      focusProjectsOnOpen.current = false;
+      document.querySelector('#desktop-projects-menu a')?.focus();
+    }
+  }, [isProjectsHovered]);
+
+  useEffect(() => () => clearTimeout(dropdownTimeout.current), []);
+
+  const handleMenuKeyDown = (event) => {
+    if (event.key !== 'Escape') return;
+    if (isProjectsHovered) {
+      setIsProjectsHovered(false);
+      projectsButtonRef.current?.focus();
+    } else if (isMobileProjectsOpen) {
+      setIsMobileProjectsOpen(false);
+      mobileProjectsButtonRef.current?.focus();
+    } else if (isMenuOpen) {
+      setIsMenuOpen(false);
+      menuButtonRef.current?.focus();
+    } else return;
+    event.preventDefault();
+  };
 
   // Trigger loading bar on route change
   useEffect(() => {
@@ -34,16 +62,17 @@ const Navbar = () => {
       if (navRef.current && !navRef.current.contains(event.target)) {
         setIsMenuOpen(false);
         setIsMobileProjectsOpen(false);
+        setIsProjectsHovered(false);
       }
     };
 
-    if (isMenuOpen) {
+    if (isMenuOpen || isProjectsHovered) {
       document.addEventListener('mousedown', handleClickOutside);
     }
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [isMenuOpen]);
+  }, [isMenuOpen, isProjectsHovered]);
 
   const handleProjectsMouseEnter = () => {
     if (dropdownTimeout.current) clearTimeout(dropdownTimeout.current);
@@ -52,7 +81,8 @@ const Navbar = () => {
 
   const handleProjectsMouseLeave = () => {
     dropdownTimeout.current = setTimeout(() => {
-      setIsProjectsHovered(false);
+      const panel = document.getElementById('desktop-projects-menu');
+      if (!panel?.contains(document.activeElement)) setIsProjectsHovered(false);
     }, 150);
   };
 
@@ -66,7 +96,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav ref={navRef} className="fixed top-0 left-0 w-full bg-black bg-opacity-80 backdrop-blur-3xl z-50 border-b border-cyan-500/30">
+    <nav ref={navRef} onKeyDown={handleMenuKeyDown} className="fixed top-0 left-0 w-full bg-black bg-opacity-80 backdrop-blur-3xl z-50 border-b border-cyan-500/30">
       {/* Top Loading Bar */}
       <div
         className={`absolute top-0 left-0 h-[2px] bg-cyan-400 transition-all duration-700 ease-out z-[60] ${isNavigating ? 'w-full opacity-100' : 'w-0 opacity-0'
@@ -87,7 +117,7 @@ const Navbar = () => {
             </div>
             <Link
               to="/"
-              onClick={(e) => { window.scrollTo({ top: 0, behavior: 'smooth' }); }}
+              onClick={() => { window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); }}
               className="text-2xl font-bold text-white hover:text-cyan-400 transition-colors duration-300"
             >
               <span className="text-cyan-400">A</span>li <span className="text-cyan-400">A</span>jib
@@ -105,9 +135,25 @@ const Navbar = () => {
                   className="relative group"
                   onMouseEnter={handleProjectsMouseEnter}
                   onMouseLeave={handleProjectsMouseLeave}
+                  onBlur={(event) => {
+                    if (!event.currentTarget.contains(event.relatedTarget)) setIsProjectsHovered(false);
+                  }}
                 >
                   <button
+                    ref={projectsButtonRef}
                     type="button"
+                    aria-expanded={isProjectsHovered}
+                    aria-controls="desktop-projects-menu"
+                    onKeyDown={(event) => {
+                      if (event.key === 'ArrowDown') {
+                        event.preventDefault();
+                        if (isProjectsHovered) document.querySelector('#desktop-projects-menu a')?.focus();
+                        else {
+                          focusProjectsOnOpen.current = true;
+                          setIsProjectsHovered(true);
+                        }
+                      }
+                    }}
                     className="text-gray-300 hover:text-cyan-400 px-3 py-2 text-sm font-medium relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-cyan-400 after:transition-all after:duration-300 hover:after:w-full cursor-pointer"
                     onClick={(e) => {
                       e.preventDefault();
@@ -119,6 +165,9 @@ const Navbar = () => {
 
                   {/* Dropdown Menu */}
                   <div
+                    id="desktop-projects-menu"
+                    aria-hidden={!isProjectsHovered}
+                    inert={isProjectsHovered ? undefined : ''}
                     className={`absolute left-0 mt-1 w-64 bg-black/90 backdrop-blur-3xl border border-cyan-500/30 rounded-lg shadow-2xl transition-all duration-300 transform ${isProjectsHovered ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-2 pointer-events-none'
                       }`}
                   >
@@ -185,11 +234,13 @@ const Navbar = () => {
             {/* Hamburger Menu Button */}
             <div className="md:hidden ml-2"> {/* Added ml-2 for spacing */}
               <button
+                ref={menuButtonRef}
                 onClick={toggleMenu}
                 className="inline-flex items-center justify-center p-2 rounded-md text-cyan-400 hover:text-white hover:bg-gray-900 focus:outline-none"
-                aria-expanded="false"
+                aria-expanded={isMenuOpen}
+                aria-controls="mobile-main-menu"
               >
-                <span className="sr-only">Open main menu</span>
+                <span className="sr-only">{t(isMenuOpen ? 'nav.closeMenu' : 'nav.openMenu')}</span>
                 <svg
                   className={`${isMenuOpen ? 'hidden' : 'block'} h-6 w-6`}
                   xmlns="http://www.w3.org/2000/svg"
@@ -216,7 +267,7 @@ const Navbar = () => {
         </div>
       </div>
 
-      <div className={`${isMenuOpen ? 'block' : 'hidden'} md:hidden`}>
+      <div id="mobile-main-menu" className={`${isMenuOpen ? 'block' : 'hidden'} md:hidden`}>
         <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-black bg-opacity-90 border-t border-cyan-500/20">
           <div className="flex items-center space-x-2 px-3 py-2 border-b border-cyan-500/20 mb-2">
             <div className="h-6 w-6 rounded-full overflow-hidden border border-cyan-500/20">
@@ -234,6 +285,9 @@ const Navbar = () => {
           {/* Mobile Projects Toggle */}
           <div>
             <button
+              ref={mobileProjectsButtonRef}
+              aria-expanded={isMobileProjectsOpen}
+              aria-controls="mobile-projects-menu"
               onClick={() => setIsMobileProjectsOpen(!isMobileProjectsOpen)}
               className="w-full flex items-center justify-between px-3 py-2 rounded-md text-base font-medium text-gray-300 hover:text-cyan-400 hover:bg-gray-900 transition-all duration-300"
             >
@@ -248,7 +302,7 @@ const Navbar = () => {
               </svg>
             </button>
 
-            <div className={`overflow-hidden transition-all duration-300 ${isMobileProjectsOpen ? 'max-h-64 opacity-100 mt-1' : 'max-h-0 opacity-0'}`}>
+            <div id="mobile-projects-menu" aria-hidden={!isMobileProjectsOpen} inert={isMobileProjectsOpen ? undefined : ''} className={`overflow-hidden transition-all duration-300 ${isMobileProjectsOpen ? 'max-h-64 opacity-100 mt-1' : 'max-h-0 opacity-0'}`}>
               <div className="pl-4 space-y-1 bg-gray-900/30 rounded-lg py-1">
                 <a
                   href="/#projects"
@@ -291,14 +345,14 @@ const NavLink = ({ to, children, onClick }) => {
         // We are already on home, just scroll
         const element = document.querySelector(targetHash);
         if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
+          element.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
         }
       } else {
         // We are on another page, navigate to home and then the hash
         navigate(to);
       }
     } else if (to === '/') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     }
 
     if (onClick) onClick(e);
@@ -334,13 +388,13 @@ const MobileNavLink = ({ to, children, onClick }) => {
       if (location.pathname === '/') {
         const element = document.querySelector(targetHash);
         if (element) {
-          element.scrollIntoView({ behavior: 'smooth' });
+          element.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
         }
       } else {
         navigate(to);
       }
     } else if (to === '/') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
     }
 
     if (onClick) onClick(e);
@@ -363,4 +417,4 @@ const MobileNavLink = ({ to, children, onClick }) => {
   );
 };
 
-export default Navbar; 
+export default Navbar;

@@ -1,32 +1,62 @@
-import React, { useState, useEffect } from 'react';
-import { useParams, Link, useNavigate } from 'react-router-dom';
+import React, { useState, useEffect, useRef } from 'react';
+import { useParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { createPortal } from 'react-dom';
 import { baseProjects } from '../../data/projectsData';
 
 // Lightbox Component
 const Lightbox = ({ images, currentIndex, onClose, onNext, onPrev }) => {
+  const { t } = useTranslation();
+  const dialogRef = useRef(null);
+  const closeRef = useRef(null);
+  // Keep the focus lifecycle stable while arrow navigation changes callback identities.
+  const actions = useRef({ onClose, onNext, onPrev });
+  useEffect(() => { actions.current = { onClose, onNext, onPrev }; });
   useEffect(() => {
-    const handleKeyDown = (e) => {
-      if (e.key === 'Escape') onClose();
-      if (e.key === 'ArrowRight') onNext();
-      if (e.key === 'ArrowLeft') onPrev();
+    const previousFocus = document.activeElement;
+    const background = document.querySelector('#root > div');
+    const previousInert = background?.inert;
+    // The viewer is rendered through a portal, outside the inert page content.
+    if (background) background.inert = true;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeRef.current?.focus();
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') { event.preventDefault(); actions.current.onClose(); }
+      if (event.key === 'ArrowRight') { event.preventDefault(); actions.current.onNext(); }
+      if (event.key === 'ArrowLeft') { event.preventDefault(); actions.current.onPrev(); }
+      if (event.key === 'Tab') {
+        const controls = [...dialogRef.current.querySelectorAll('button')];
+        const first = controls[0];
+        const last = controls[controls.length - 1];
+        if (event.shiftKey && (document.activeElement === first || !dialogRef.current.contains(document.activeElement))) {
+          event.preventDefault(); last.focus();
+        } else if (!event.shiftKey && (document.activeElement === last || !dialogRef.current.contains(document.activeElement))) {
+          event.preventDefault(); first.focus();
+        }
+      }
     };
     document.addEventListener('keydown', handleKeyDown);
-    return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [onClose, onNext, onPrev]);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      if (background) background.inert = previousInert;
+      document.body.style.overflow = previousOverflow;
+      if (previousFocus?.isConnected) previousFocus.focus();
+    };
+  }, []);
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-3xl" onClick={onClose}>
-      <button className="absolute top-4 right-4 text-white hover:text-[#00e1ff] transition-colors" onClick={onClose}>
+    <div ref={dialogRef} role="dialog" aria-modal="true" aria-label={t('projectDetail.galleryLabel')} className="fixed inset-0 z-[70] flex items-center justify-center bg-black/90 backdrop-blur-3xl" onClick={onClose}>
+      <button ref={closeRef} type="button" aria-label={t('projectDetail.closeGallery')} className="absolute z-10 top-4 right-4 text-white hover:text-[#00e1ff] transition-colors" onClick={onClose}>
         <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
       </button>
-      <button className="absolute left-4 text-white hover:text-[#00e1ff] transition-colors" onClick={(e) => { e.stopPropagation(); onPrev(); }}>
+      <button type="button" aria-label={t('projects.prevImageAria')} className="absolute z-10 left-4 text-white hover:text-[#00e1ff] transition-colors" onClick={(e) => { e.stopPropagation(); onPrev(); }}>
         <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
       </button>
       <div className="relative max-w-7xl max-h-[90vh] w-full px-4" onClick={(e) => e.stopPropagation()}>
-        <img src={images[currentIndex]} alt={`Screenshot ${currentIndex + 1}`} className="w-full h-full object-contain max-h-[90vh] rounded-lg shadow-2xl shadow-[#00e1ff]/20" />
+        <img src={images[currentIndex]} alt={t('projectDetail.screenshotAlt', { number: currentIndex + 1 })} className="w-full h-full object-contain max-h-[90vh] rounded-lg shadow-2xl shadow-[#00e1ff]/20" />
       </div>
-      <button className="absolute right-4 text-white hover:text-[#00e1ff] transition-colors" onClick={(e) => { e.stopPropagation(); onNext(); }}>
+      <button type="button" aria-label={t('projects.nextImageAria')} className="absolute z-10 right-4 text-white hover:text-[#00e1ff] transition-colors" onClick={(e) => { e.stopPropagation(); onNext(); }}>
         <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
       </button>
     </div>
@@ -39,7 +69,6 @@ const Lightbox = ({ images, currentIndex, onClose, onNext, onPrev }) => {
 const ProjectDetailPage = () => {
   const { slug } = useParams();
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
@@ -69,7 +98,7 @@ const ProjectDetailPage = () => {
         <div className="text-center">
           <h2 className="text-2xl text-white mb-4">{t('projectDetail.notFound')}</h2>
           <Link
-            to="/projects"
+            to="/#projects"
             className="text-[#00e1ff] hover:text-[#00f2ff] transition-colors duration-300"
           >
             {t('projectDetail.backButton')}
@@ -143,7 +172,9 @@ const ProjectDetailPage = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
             {project.images.map((img, index) => (
               <div key={index} className="flex flex-col">
-                <div
+                <button
+                  type="button"
+                  aria-label={t('projectDetail.openScreenshot', { number: index + 1 })}
                   className="relative group cursor-pointer overflow-hidden rounded-lg border-2 border-transparent hover:border-[#00e1ff] transition-all duration-300"
                   onClick={() => openLightbox(index)}
                 >
@@ -155,7 +186,7 @@ const ProjectDetailPage = () => {
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center">
                     <svg className="w-10 h-10 text-white opacity-0 group-hover:opacity-100 transition-opacity duration-300 drop-shadow-lg" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
                   </div>
-                </div>
+                </button>
                 {project.imageDescriptions && project.imageDescriptions[index] && (
                   <div className="mt-3 bg-gray-900/50 backdrop-blur-3xl border border-gray-800/50 rounded-lg p-3 text-center">
                     <p className="text-gray-400 text-sm italic">
@@ -330,14 +361,15 @@ const ProjectDetailPage = () => {
         </div>
       </div>
       {/* Lightbox Modal */}
-      {isLightboxOpen && (
+      {isLightboxOpen && createPortal(
         <Lightbox
           images={project.images}
           currentIndex={currentImageIndex}
           onClose={() => setIsLightboxOpen(false)}
           onNext={nextImage}
           onPrev={prevImage}
-        />
+        />,
+        document.body
       )}
     </div>
   );

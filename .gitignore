@@ -41,4 +41,38 @@ vercel-deployment-solution-report.md
 # Analysis artifacts
 brain/
 
+# Local browser/review artifacts and deployment linkage
+output/
+.playwright-cli/
+.vercel/
 
+# Documentation and personal project records stay on this computer
+*.md
+*.MD
+*.markdown
+/memory-bank/
+/tasks/
+/docs/
+/documentation/
+/project-assets/
+/.codex/
+
+# Generated test results, coverage and caches (keep test source versioned)
+/coverage/
+/test-results/
+/playwright-report/
+/.nyc_output/
+.cache/
+.vite/
+*.tsbuildinfo
+lint*.txt
+
+# Private local configuration, credentials and editor backups
+*.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.bak
+*.orig
+*~

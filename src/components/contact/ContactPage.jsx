@@ -1,6 +1,8 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import HCaptcha from '@hcaptcha/react-hcaptcha';
+import { Link } from 'react-router-dom';
+import { contactLimits } from '../../lib/contact-validation';
 
 // Get the Site Key from environment variables (Vite specific)
 const HCAPTCHA_SITE_KEY_FROM_ENV = import.meta.env.VITE_HCAPTCHA_SITE_KEY;
@@ -20,6 +22,14 @@ const ContactPage = () => {
   const [submitError, setSubmitError] = useState(null);
   const [hCaptchaToken, setHCaptchaToken] = useState(null);
   const captchaRef = useRef(null);
+  const errorRef = useRef(null);
+  const requestPending = useRef(false);
+  const successTimer = useRef(null);
+
+  useEffect(() => {
+    if (submitError) errorRef.current?.focus();
+  }, [submitError]);
+  useEffect(() => () => clearTimeout(successTimer.current), []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -70,16 +80,19 @@ const ContactPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (requestPending.current) return;
+    clearTimeout(successTimer.current);
     setIsSubmitting(true);
     setSubmitError(null);
     setSubmitSuccess(false);
 
     if (!hCaptchaToken) {
-      setSubmitError('Please complete the CAPTCHA verification.');
+      setSubmitError(HCAPTCHA_SITE_KEY_FROM_ENV ? 'CAPTCHA_REQUIRED' : 'CAPTCHA_UNAVAILABLE');
       setIsSubmitting(false);
       return;
     }
 
+    requestPending.current = true;
     try {
       const response = await fetch('/api/send-message', {
         method: 'POST',
@@ -96,10 +109,12 @@ const ContactPage = () => {
         let errorData;
         try {
           errorData = await response.json();
-        } catch (parseError) {
+        } catch {
           // Ignore if response is not JSON
         }
-        throw new Error(errorData?.message || `HTTP error! status: ${response.status}`);
+        const failure = new Error('Contact request failed');
+        failure.code = errorData?.code;
+        throw failure;
       }
 
       const result = await response.json();
@@ -107,17 +122,16 @@ const ContactPage = () => {
       if (result.success) {
         setSubmitSuccess(true);
         setFormData({ user_name: '', user_email: '', subject: '', message: '' });
-        setTimeout(() => {
-          setSubmitSuccess(false);
-        }, 5000);
+        successTimer.current = setTimeout(() => setSubmitSuccess(false), 5000);
       } else {
-        throw new Error(result.message || 'An unexpected error occurred.');
+        throw new Error('Contact request failed');
       }
 
     } catch (error) {
-      console.error('Failed to send message:', error);
-      setSubmitError(error.message || t('contact.submitError'));
+      const knownCodes = ['INVALID_INPUT', 'CAPTCHA_REQUIRED', 'CAPTCHA_FAILED', 'CAPTCHA_UNAVAILABLE', 'SERVICE_UNAVAILABLE', 'EMAIL_UNAVAILABLE'];
+      setSubmitError(knownCodes.includes(error.code) ? error.code : 'SEND_FAILED');
     } finally {
+      requestPending.current = false;
       setIsSubmitting(false);
       setHCaptchaToken(null);
       captchaRef.current?.resetCaptcha();
@@ -223,18 +237,22 @@ const ContactPage = () => {
           <div className="bg-gray-900/50 backdrop-blur-3xl rounded-lg p-8 border border-gray-800">
             <h2 className="text-2xl font-bold text-white mb-6">{t('contact.formTitle')}</h2>
 
+            <div role="status" aria-live="polite" aria-atomic="true">
             {submitSuccess && (
               <div className="mb-6 p-4 bg-green-900/50 border border-green-500/30 rounded-lg text-green-300">
                 <p>{t('contact.submitSuccess')}</p>
               </div>
             )}
 
+            </div>
+            <div ref={errorRef} role="alert" aria-live="assertive" aria-atomic="true" tabIndex={-1}>
             {submitError && (
               <div className="mb-6 p-4 bg-red-900/50 border border-red-500/30 rounded-lg text-red-300">
-                <p>{t('contact.submitError')}: {submitError}</p>
+                <p>{t(`contact.errors.${submitError}`)}</p>
               </div>
             )}
 
+            </div>
             <form ref={form} onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label htmlFor="user_name" className="block text-sm font-medium text-gray-300 mb-1">
@@ -244,6 +262,7 @@ const ContactPage = () => {
                   type="text"
                   id="user_name"
                   name="user_name"
+                  maxLength={contactLimits.user_name}
                   value={formData.user_name}
                   onChange={handleChange}
                   required
@@ -261,6 +280,7 @@ const ContactPage = () => {
                   type="email"
                   id="user_email"
                   name="user_email"
+                  maxLength={contactLimits.user_email}
                   value={formData.user_email}
                   onChange={handleChange}
                   required
@@ -278,6 +298,7 @@ const ContactPage = () => {
                   type="text"
                   id="subject"
                   name="subject"
+                  maxLength={contactLimits.subject}
                   value={formData.subject}
                   onChange={handleChange}
                   required
@@ -293,6 +314,7 @@ const ContactPage = () => {
                 <textarea
                   id="message"
                   name="message"
+                  maxLength={contactLimits.message}
                   value={formData.message}
                   onChange={handleChange}
                   required
@@ -303,13 +325,14 @@ const ContactPage = () => {
               </div>
 
               <div className="my-4">
-                <HCaptcha
+                {HCAPTCHA_SITE_KEY_FROM_ENV ? <HCaptcha
                   sitekey={HCAPTCHA_SITE_KEY_FROM_ENV}
                   onVerify={(token) => setHCaptchaToken(token)}
-                  onExpire={() => setHCaptchaToken(null)}
+                  onExpire={() => { setHCaptchaToken(null); setSubmitError('CAPTCHA_REQUIRED'); }}
+                  onError={() => { setHCaptchaToken(null); setSubmitError('CAPTCHA_UNAVAILABLE'); }}
                   ref={captchaRef}
                   theme="dark"
-                />
+                /> : <p className="text-gray-300 text-sm">{t('contact.errors.CAPTCHA_UNAVAILABLE')}</p>}
               </div>
 
               <div>
@@ -322,6 +345,9 @@ const ContactPage = () => {
                 </button>
               </div>
             </form>
+            <p className="mt-4 text-sm text-gray-400">
+              <Link to="/privacy" className="hover:text-cyan-400 underline">{t('legal.privacyLink')}</Link>
+            </p>
           </div>
         </div>
       </div>

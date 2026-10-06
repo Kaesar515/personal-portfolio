@@ -6,7 +6,8 @@
     "about": "About",
     "projects": "Projects",
     "contact": "Contact",
-    "openMenu": "Open main menu"
+    "openMenu": "Open main menu",
+    "closeMenu": "Close main menu"
   },
   "altTexts": {
     "aliAjib": "Ali Ajib"
@@ -168,7 +169,11 @@
     "toolsTitle": "Tool Used",
     "nextProject": "Next Project",
     "prevProject": "Previous Project",
-    "viewOnGithub": "View Code on GitHub"
+    "viewOnGithub": "View Code on GitHub",
+    "galleryLabel": "Project screenshots",
+    "closeGallery": "Close image viewer",
+    "openScreenshot": "Open screenshot {{number}}",
+    "screenshotAlt": "Screenshot {{number}}"
   },
   "contact": {
     "title1": "Get in",
@@ -191,10 +196,28 @@
     "messageLabel": "Message",
     "messagePlaceholder": "Your message here...",
     "submitButton": "Send Message",
-    "submitting": "Submitting..."
+    "submitting": "Submitting...",
+    "errors": {
+      "INVALID_INPUT": "Please check the required fields and enter a valid email address.",
+      "CAPTCHA_REQUIRED": "Please complete the CAPTCHA verification.",
+      "CAPTCHA_FAILED": "CAPTCHA verification failed. Please complete it again.",
+      "CAPTCHA_UNAVAILABLE": "Verification is currently unavailable. Please contact me by email.",
+      "SERVICE_UNAVAILABLE": "The contact form is currently unavailable. Please contact me by email.",
+      "EMAIL_UNAVAILABLE": "Your message could not be sent. Please try again or contact me by email.",
+      "SEND_FAILED": "Your message could not be sent. Please try again or contact me by email."
+    }
   },
   "footer": {
     "copyright": "© {{year}} <1>Ali Ajib</1>. All rights reserved.",
-    "designedBy": "Designed & Developed with <1></1> by <2>Ali Ajib</2>"
+    "designedBy": "Designed and developed by <2>Ali Ajib</2>"
+  },
+  "legal": {
+    "impressumLink": "Legal Notice",
+    "privacyLink": "Privacy Policy"
+  },
+  "quickContact": {
+    "title": "Quick Contact",
+    "back": "Back to portfolio",
+    "email": "Email"
   }
 }

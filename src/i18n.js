@@ -8,15 +8,13 @@ i18n
   .use(LanguageDetector) // Keep detector
   .use(initReactI18next) // Passes i18n down to react-i18next
   .init({
-    lng: 'en', // Force initial language if no cache detected
     supportedLngs: ['en', 'de'],
     fallbackLng: 'en',
+    load: 'languageOnly',
     // debug: true, // Set to false in production
     detection: {
       order: ['localStorage', 'cookie', 'htmlTag'], 
       caches: ['localStorage', 'cookie'],
-      load: 'languageOnly', 
-      checkWhitelist: true, 
     },
     backend: {
       loadPath: '/locales/{{lng}}/translation.json', // Path to translation files
@@ -26,4 +24,11 @@ i18n
     },
   });
 
-export default i18n; 
+const updateDocumentLanguage = () => {
+  document.documentElement.lang = i18n.resolvedLanguage || i18n.language || 'en';
+};
+i18n.on('initialized', updateDocumentLanguage);
+i18n.on('languageChanged', updateDocumentLanguage);
+if (i18n.isInitialized) updateDocumentLanguage();
+
+export default i18n;

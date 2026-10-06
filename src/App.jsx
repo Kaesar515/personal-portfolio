@@ -8,11 +8,11 @@ import { useEffect } from 'react';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import HomePage from './components/home/HomePage';
-import AboutPage from './components/about/AboutPage';
-import ProjectsPage from './components/projects/ProjectsPage';
 import ProjectDetailPage from './components/projects/ProjectDetailPage';
-import ContactPage from './components/contact/ContactPage';
 import NetworkBackground from './components/layout/background/InteractiveNetwork';
+import ImpressumPage from './components/legal/ImpressumPage';
+import PrivacyPage from './components/legal/PrivacyPage';
+import QuickContactPage from './components/contact/QuickContactPage';
 import './App.css';
 
 // Component to handle scrolling to top OR hash on route change
@@ -23,7 +23,7 @@ const ScrollToTop = () => {
     if (hash) {
       const element = document.getElementById(hash.slice(1));
       if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
+        element.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
       } else {
         window.scrollTo(0, 0);
       }
@@ -38,6 +38,11 @@ const ScrollToTop = () => {
 function AppContent() {
   const location = useLocation();
 
+  useEffect(() => {
+    const titles = { '/impressum': 'Impressum', '/privacy': 'Datenschutzerklärung', '/quick-contact': 'Quick Contact' };
+    document.title = titles[location.pathname] ? `${titles[location.pathname]} | Ali Ajib` : 'Ali Ajib';
+  }, [location.pathname]);
+
   return (
     <div className="relative min-h-screen bg-black">
       <div className="fixed inset-0 z-0">
@@ -48,6 +53,9 @@ function AppContent() {
         <main className="flex-grow" key={location.pathname}>
           <Routes location={location}>
             <Route path="/" element={<HomePage />} />
+            <Route path="/impressum" element={<ImpressumPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/quick-contact" element={<QuickContactPage />} />
             <Route path="/projects/:slug" element={<ProjectDetailPage />} />
             <Route path="*" element={<div className="text-center py-20 text-white">Page not found!</div>} />
           </Routes>

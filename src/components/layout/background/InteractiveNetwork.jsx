@@ -9,7 +9,6 @@ const PERIODIC_PULSE_COLOR_ALPHA = 0.6;
 const WAVE_AMPLITUDE = 5; // Moved outside useEffect
 
 function InteractiveNetwork() {
-  console.log("InteractiveNetwork component function start"); // Log component start
   const networkCanvasRef = useRef(null);
   const nodes = useRef([]); // Use ref to persist nodes array across renders
   const mouse = useRef({ x: null, y: null }); // Use ref for mouse position
@@ -20,7 +19,14 @@ function InteractiveNetwork() {
   const hoveredLineId = useRef(null); // Use ref to track the currently hovered line
   const neighborMap = useRef(new Map()); // Use ref to store neighbor lists for each node
   const forceResetHighlightNodeId = useRef(null); // Ref to signal forced reset
-  const [nodeCount, setNodeCount] = useState(65); // Initialize with largest default
+  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+  useEffect(() => {
+    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setReducedMotion(preference.matches);
+    preference.addEventListener('change', update);
+    return () => preference.removeEventListener('change', update);
+  }, []);
 
   // ===============================================
   // CONFIGURABLE PARAMETERS (MOVED OUTSIDE useEffect)
@@ -43,7 +49,6 @@ function InteractiveNetwork() {
 
   const calculateNodeCount = useCallback(() => {
     const screenWidth = window.innerWidth;
-    console.log(`Calculating node count for width: ${screenWidth}`);
     if (screenWidth < 768) {
       return 20; // Phone
     } else if (screenWidth < 1024) {
@@ -78,7 +83,6 @@ function InteractiveNetwork() {
       }
       neighborMap.current.set(nodeA.id, neighbors);
     }
-    console.log("calculateNeighbors completed."); // Log neighbor calculation end
   }, []); // No dependencies needed here
 
   // ===============================================
@@ -137,10 +141,7 @@ function InteractiveNetwork() {
 
     // Recalculate node count and reset nodes
     const newCount = calculateNodeCount();
-    setNodeCount(newCount);
-    console.log(`Resized - Recalculated node count: ${newCount}`);
     setupNodes(newCount);
-    console.log("Resize setupNodes completed.");
 
   }, [calculateNodeCount, setupNodes]); // Dependencies remain the same
 
@@ -169,13 +170,12 @@ function InteractiveNetwork() {
     }
   }, []); // No dependencies needed
 
-  const handleTouchEnd = useCallback((e) => {
+  const handleTouchEnd = useCallback(() => {
     // Clear position and current hover state
     mouse.current.x = null;
     mouse.current.y = null;
     hoveredNodeId.current = null;
     hoveredLineId.current = null;
-    console.log("TouchEnd: Cleared mouse/hover state.");
   }, []); // No dependencies needed
 
   // Function to spawn a periodic pulse (MOVED OUTSIDE useEffect)
@@ -347,9 +347,6 @@ function InteractiveNetwork() {
         const waveX = node.baseX + Math.sin(time.current + i) * WAVE_AMPLITUDE;
         const waveY = node.baseY + Math.cos(time.current + i) * WAVE_AMPLITUDE;
         const nodeHighlightIntensity = node.highlightIntensity || 0;
-        if (nodeHighlightIntensity > 0.01) {
-          console.log(`Draw Node ${node.id}: highlightIntensity = ${nodeHighlightIntensity}`);
-        }
         const baseNodeRadius = 6;
         const nodeRadius = baseNodeRadius + (baseNodeRadius * 0.5 * nodeHighlightIntensity);
         const nodeShadowBlur = 20 * nodeHighlightIntensity;
@@ -432,13 +429,13 @@ function InteractiveNetwork() {
 
         // Helper to calculate path length (needs to be accessible here)
         // Could be defined outside or passed in if needed elsewhere
-        function getPathLength(path) {
+        const getPathLength = (path) => {
           let length = 0;
           for (let i = 0; i < path.length - 1; i++) {
             length += dist(path[i].x, path[i].y, path[i + 1].x, path[i + 1].y);
           }
           return length;
-        }
+        };
 
         if (path.length < 2) continue;
         const totalPathLength = getPathLength(path);
@@ -477,14 +474,12 @@ function InteractiveNetwork() {
 
     const networkCanvas = networkCanvasRef.current;
     if (!networkCanvas) return;
-    console.log("useEffect running, canvas ref exists.");
 
     const ctx = networkCanvas.getContext('2d');
     if (!ctx) {
       console.error("Failed to get 2D context");
       return;
     }
-    console.log("Got 2D context.");
 
     // --- Call handleResize initially to set correct canvas dimensions ---
     // This will set canvas width/height and call setupNodes for the first time.
@@ -502,10 +497,7 @@ function InteractiveNetwork() {
     /*
     nodes.current = []; // This is done in setupNodes
     const initialNodeCount = calculateNodeCount();
-    setNodeCount(initialNodeCount);
-    console.log(`Initial node count: ${initialNodeCount}`);
     setupNodes(initialNodeCount);
-    console.log("Initial setupNodes completed.");
     */
 
 
@@ -528,7 +520,7 @@ function InteractiveNetwork() {
       const toNode = nodes.current[toNodeIndex];
       energyLines.current.push({ fromId: fromNode.id, toId: toNode.id, alpha: 1, progress: 0 });
     }
-    const lightningTimer = setInterval(spawnEnergyLine, LIGHTNING_INTERVAL);
+    const lightningTimer = reducedMotion ? null : setInterval(spawnEnergyLine, LIGHTNING_INTERVAL);
 
     // Visibility change handler to prevent buildup
     const handleVisibilityChange = () => {
@@ -544,25 +536,28 @@ function InteractiveNetwork() {
     window.addEventListener('touchmove', handleTouchMove, { passive: true });
     window.addEventListener('touchend', handleTouchEnd);
     window.addEventListener('touchcancel', handleTouchEnd);
-    window.addEventListener('resize', handleResize); // Listener remains
-    window.addEventListener('visibilitychange', handleVisibilityChange);
+    const resizeNetwork = () => {
+      handleResize();
+      if (reducedMotion) draw();
+    };
+    window.addEventListener('resize', resizeNetwork);
+    document.addEventListener('visibilitychange', handleVisibilityChange);
 
     // Animation loop runner
     function runAnimation() {
-      if (!isMounted) return; // Stop loop if unmounted
+      if (!isMounted || reducedMotion) return; // Stop decorative motion when requested
       draw(); // Call the memoized draw function
       animationFrameId = requestAnimationFrame(runAnimation);
     }
 
-    console.log("Starting initial animation frame...");
-    runAnimation(); // Start the loop
+    if (reducedMotion) draw();
+    else runAnimation();
 
     // Cleanup function
     return () => {
-      console.log("Cleaning up InteractiveNetwork effect");
       isMounted = false; // Set flag
-      window.removeEventListener('resize', handleResize);
-      window.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('resize', resizeNetwork);
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('touchstart', handleTouchStart);
       window.removeEventListener('touchmove', handleTouchMove);
@@ -574,7 +569,7 @@ function InteractiveNetwork() {
       }
     };
     // Dependencies remain the same
-  }, [handleResize, calculateNodeCount, setupNodes, calculateNeighbors, handleMouseMove, handleTouchStart, handleTouchMove, handleTouchEnd, draw]);
+  }, [handleResize, calculateNodeCount, setupNodes, calculateNeighbors, handleMouseMove, handleTouchStart, handleTouchMove, handleTouchEnd, draw, reducedMotion]);
 
   // Separate Effect for the periodic pulse timer
   useEffect(() => {
@@ -606,7 +601,6 @@ function InteractiveNetwork() {
     return Math.hypot(px - projx, py - projy);
   }
 
-  console.log("InteractiveNetwork component function end - returning JSX");
   return (
     <div className="fixed inset-0 z-0">
       <canvas

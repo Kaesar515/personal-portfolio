@@ -2,22 +2,7 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Prevent text selection across the website */
-* {
-  -webkit-user-select: none;
-  -moz-user-select: none;
-  -ms-user-select: none;
-  user-select: none;
-}
-
-/* Allow text selection in input fields and textareas */
-input,
-textarea {
-  -webkit-user-select: text;
-  -moz-user-select: text;
-  -ms-user-select: text;
-  user-select: text;
-}
+/* Ordinary page content remains selectable. */
 
 @keyframes shine-sweep {
   0% {
@@ -53,4 +38,12 @@ textarea {
 
 .animate-shine-sweep-reverse {
   animation: shine-sweep-reverse 3s infinite ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition-duration: 0s !important;
+  }
 }

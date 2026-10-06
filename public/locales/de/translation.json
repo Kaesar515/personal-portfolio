@@ -6,7 +6,8 @@
     "about": "Über Mich",
     "projects": "Projekte",
     "contact": "Kontakt",
-    "openMenu": "Hauptmenü öffnen"
+    "openMenu": "Hauptmenü öffnen",
+    "closeMenu": "Hauptmenü schließen"
   },
   "altTexts": {
     "aliAjib": "Ali Ajib"
@@ -168,7 +169,11 @@
     "toolsTitle": "Verwendete Werkzeuge",
     "nextProject": "Nächstes Projekt",
     "prevProject": "Vorheriges Projekt",
-    "viewOnGithub": "Code auf GitHub ansehen"
+    "viewOnGithub": "Code auf GitHub ansehen",
+    "galleryLabel": "Projekt-Screenshots",
+    "closeGallery": "Bildansicht schließen",
+    "openScreenshot": "Screenshot {{number}} öffnen",
+    "screenshotAlt": "Screenshot {{number}}"
   },
   "contact": {
     "title1": "Kontakt",
@@ -180,7 +185,7 @@
     "locationLabel": "Standort",
     "connectTitle": "Verbinden Sie sich mit mir",
     "formTitle": "Nachricht senden",
-    "submitSuccess": "Ihr E-Mail-Client wird geöffnet, um die Nachricht zu senden...",
+    "submitSuccess": "Ihre Nachricht wurde gesendet. Vielen Dank für Ihre Kontaktaufnahme.",
     "nameLabel": "Name",
     "namePlaceholder": "Ihr Name",
     "emailLabelForm": "E-Mail",
@@ -190,10 +195,29 @@
     "messageLabel": "Nachricht",
     "messagePlaceholder": "Ihre Nachricht hier...",
     "submitButton": "Nachricht senden",
-    "submitting": "Senden..."
+    "submitting": "Senden...",
+    "submitError": "Ihre Nachricht konnte nicht gesendet werden.",
+    "errors": {
+      "INVALID_INPUT": "Bitte prüfen Sie die Pflichtfelder und geben Sie eine gültige E-Mail-Adresse ein.",
+      "CAPTCHA_REQUIRED": "Bitte bestätigen Sie die CAPTCHA-Prüfung.",
+      "CAPTCHA_FAILED": "Die CAPTCHA-Prüfung ist fehlgeschlagen. Bitte bestätigen Sie sie erneut.",
+      "CAPTCHA_UNAVAILABLE": "Die Prüfung ist derzeit nicht verfügbar. Bitte kontaktieren Sie mich per E-Mail.",
+      "SERVICE_UNAVAILABLE": "Das Kontaktformular ist derzeit nicht verfügbar. Bitte kontaktieren Sie mich per E-Mail.",
+      "EMAIL_UNAVAILABLE": "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder kontaktieren Sie mich per E-Mail.",
+      "SEND_FAILED": "Ihre Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder kontaktieren Sie mich per E-Mail."
+    }
   },
   "footer": {
     "copyright": "© {{year}} <1>Ali Ajib</1>. Alle Rechte vorbehalten.",
-    "designedBy": "Entworfen & Entwickelt mit <1></1> von <2>Ali Ajib</2>"
+    "designedBy": "Gestaltet und entwickelt von <2>Ali Ajib</2>"
+  },
+  "legal": {
+    "impressumLink": "Impressum",
+    "privacyLink": "Datenschutzerklärung"
+  },
+  "quickContact": {
+    "title": "Schnellkontakt",
+    "back": "Zurück zum Portfolio",
+    "email": "E-Mail"
   }
 }

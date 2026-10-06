@@ -27,7 +27,6 @@ const Footer = () => {
               <Trans
                 i18nKey="footer.designedBy"
                 components={{
-                  1: <span className="text-red-500" dangerouslySetInnerHTML={{ __html: '&hearts;' }}></span>,
                   2: <Link to="/" className="text-cyan-400 hover:text-cyan-300 transition-colors duration-300" />,
                 }}
               />
@@ -58,9 +57,14 @@ const Footer = () => {
             </div>
           </div>
         </div>
+        <div className="mt-4 flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-gray-400">
+          <Link to="/impressum" className="hover:text-cyan-400">{t('legal.impressumLink')}</Link>
+          <Link to="/privacy" className="hover:text-cyan-400">{t('legal.privacyLink')}</Link>
+          <Link to="/quick-contact" className="hover:text-cyan-400">{t('quickContact.title')}</Link>
+        </div>
       </div>
     </footer>
   );
 };
 
-export default Footer; 
+export default Footer;
