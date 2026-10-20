@@ -1,6 +1,6 @@
 /**
  * Created by Ali Ajib - https://aliajib.com
- * Licensed under CC BY-NC-SA 4.0. If you reuse or modify this project, please keep this notice.
+ * Licensed under PolyForm Noncommercial License 1.0.0. See LICENSE.
  */
 
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom';

@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { createPortal } from 'react-dom';
@@ -64,7 +64,7 @@ const Lightbox = ({ images, currentIndex, onClose, onNext, onPrev }) => {
 };
 
 
-// Local data removed - using centralized data from baseProjects
+// Project metadata and assets are shared with the overview.
 
 const ProjectDetailPage = () => {
   const { slug } = useParams();
@@ -158,7 +158,7 @@ const ProjectDetailPage = () => {
           </div>
         </div>
 
-        <h1 className="text-4xl md:text-5xl font-bold text-white mb-8 [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">{project.title}</h1>
+        <h1 className="text-4xl md:text-5xl break-words font-bold text-white mb-8 [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">{project.title}</h1>
 
         {/* Project Description - Moved up for SUMO project */}
         <div className="bg-gray-900/50 backdrop-blur-3xl rounded-lg p-6 border border-gray-800 mb-8">
@@ -199,12 +199,12 @@ const ProjectDetailPage = () => {
           </div>
         )}
 
-        {/* Image Gallery - Keep conditional rendering logic (For other projects or Personal Portfolio if it had images) */}
+        {/* Gallery for additional project types. */}
         {slug !== 'personal-portfolio' && slug !== 'traffic-simulation' && project.images && project.images.length > 0 && (
           <div className="relative aspect-w-16 aspect-h-9 mb-8 rounded-lg overflow-hidden">
             <img
               src={project.images[currentImageIndex]}
-              alt={t('projects.screenshotAlt', { title: project.title, number: currentImageIndex + 1 })} // Reuse key
+              alt={t('projects.screenshotAlt', { title: project.title, number: currentImageIndex + 1 })}
               className="w-full h-full object-cover"
             />
             {project.images.length > 1 && (
@@ -212,14 +212,14 @@ const ProjectDetailPage = () => {
                 <button
                   onClick={prevImage}
                   className="absolute left-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full transition-colors duration-300"
-                  aria-label={t('projects.prevImageAria')} // Reuse key
+                  aria-label={t('projects.prevImageAria')}
                 >
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
                 </button>
                 <button
                   onClick={nextImage}
                   className="absolute right-4 top-1/2 -translate-y-1/2 bg-black/50 hover:bg-black/70 text-white p-2 rounded-full transition-colors duration-300"
-                  aria-label={t('projects.nextImageAria')} // Reuse key
+                  aria-label={t('projects.nextImageAria')}
                 >
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
                 </button>
@@ -230,7 +230,7 @@ const ProjectDetailPage = () => {
                       onClick={() => setCurrentImageIndex(index)}
                       className={`w-2 h-2 rounded-full transition-colors duration-300 ${index === currentImageIndex ? 'bg-[#00e1ff]' : 'bg-white/50'
                         }`}
-                      aria-label={t('projects.goToImageAria', { number: index + 1 })} // Reuse key
+                      aria-label={t('projects.goToImageAria', { number: index + 1 })}
                     />
                   ))}
                 </div>
@@ -238,15 +238,6 @@ const ProjectDetailPage = () => {
             )}
           </div>
         )}
-
-        {/* Project Description (Rendered above for SUMO, kept here for others if needed structure changes, but for now we moved it up globally or conditionally?) 
-            Actually, let's keep it here for non-SUMO projects if we want different layouts, 
-            OR since we moved it up generally, we remove it from here to avoid duplication. 
-            The user asked for Description -> Images for SUMO. 
-            Let's conditionally hide this one if it's already shown above? 
-            Or better, let's just move it up for ALL projects as it's a good standard. 
-            I already added it above. So I will REMOVE this block. 
-        */}
 
         {/* Key Features */}
         <div className="mb-12">
@@ -256,7 +247,7 @@ const ProjectDetailPage = () => {
               {/* Map over translated features array */}
               {Array.isArray(project.features) && project.features.map((feature, index) => (
                 <li key={index} className="flex items-start text-gray-300">
-                  <svg className="w-6 h-6 text-[#00e1ff] mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
+                  <svg className="w-6 h-6 text-[#00e1ff] mr-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" /></svg>
                   {/* Render feature text, allowing HTML */}
                   <span dangerouslySetInnerHTML={{ __html: feature }} />
                 </li>
@@ -273,7 +264,7 @@ const ProjectDetailPage = () => {
               {/* Map over translated challenges array */}
               {Array.isArray(project.challenges) && project.challenges.map((challenge, index) => (
                 <li key={index} className="flex items-start text-gray-300">
-                  <svg className="w-6 h-6 text-[#00e1ff] mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                  <svg className="w-6 h-6 text-[#00e1ff] mr-2 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                   {/* Render challenge text, allowing HTML */}
                   <span dangerouslySetInnerHTML={{ __html: challenge }} />
                 </li>
@@ -375,4 +366,4 @@ const ProjectDetailPage = () => {
   );
 };
 
-export default ProjectDetailPage; 
+export default ProjectDetailPage;

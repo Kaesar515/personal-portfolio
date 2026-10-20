@@ -4,7 +4,7 @@ import logo from '../../assets/images/profile/logo.jpg';
 
 export default function QuickContactPage() {
   const { t } = useTranslation();
-  const linkClass = 'flex items-center justify-center w-full px-6 py-4 bg-gray-800 border border-gray-700 rounded-md text-white hover:text-[#00e1ff] hover:bg-gray-700 transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-cyan-500';
+  const linkClass = 'flex items-center justify-center w-full px-6 py-4 bg-gray-800 border border-gray-700 rounded-md text-white hover:text-[#00e1ff] hover:bg-gray-700 transition-colors duration-300 focus:outline-hidden focus:ring-2 focus:ring-cyan-500';
   return (
     <div className="min-h-screen py-24 sm:py-32">
       <div className="max-w-lg mx-auto px-4 sm:px-6">

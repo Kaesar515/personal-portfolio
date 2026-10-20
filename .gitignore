@@ -52,7 +52,7 @@ output/
 *.markdown
 /memory-bank/
 /tasks/
-/docs/
+/docs/*
 /documentation/
 /project-assets/
 /.codex/
@@ -76,3 +76,27 @@ lint*.txt
 *.bak
 *.orig
 *~
+
+# Selected public documentation; private project records remain excluded.
+!/ReadMe.md
+!/Contributing.md
+!/Security.md
+!/docs/BuildGuide.md
+!/docs/Architecture.md
+!/docs/DeploymentGuide.md
+!/docs/AssetLicensing.md
+!/docs/ThirdPartyNotices.md
+
+# Private credential containers, database copies and backup archives.
+/secrets*.json
+/credentials*.json
+/.npmrc
+*.sqlite
+*.sqlite3
+*.db
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.jks
+*.keystore

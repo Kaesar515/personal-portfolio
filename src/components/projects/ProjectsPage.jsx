@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { baseProjects } from '../../data/projectsData';
@@ -108,7 +108,7 @@ const ProjectCard = ({ project }) => {
               target="_blank"
               rel="noopener noreferrer"
               onClick={stopPropagation}
-              className="px-4 py-2 text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-[#00e1ff] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:ring-offset-2 focus:ring-offset-gray-900"
+              className="px-4 py-2 text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-[#00e1ff] transition-all duration-300 focus:outline-hidden focus:ring-2 focus:ring-cyan-500/50 focus:ring-offset-2 focus:ring-offset-gray-900"
               aria-label={t('projects.viewCodeAria', { title })}
             >
               {t('projects.viewCode')}
@@ -117,7 +117,7 @@ const ProjectCard = ({ project }) => {
           <Link
             to={`/projects/${slug}`}
             onClick={stopPropagation}
-            className="px-4 py-2 text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-[#00e1ff] transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-cyan-500/50 focus:ring-offset-2 focus:ring-offset-gray-900"
+            className="px-4 py-2 text-sm font-medium rounded-md text-white bg-gray-800 hover:bg-gray-700 border border-gray-700 hover:border-[#00e1ff] transition-all duration-300 focus:outline-hidden focus:ring-2 focus:ring-cyan-500/50 focus:ring-offset-2 focus:ring-offset-gray-900"
             aria-label={t('projects.readMoreAria', { title })}
           >
             {t('projects.readMore')}
@@ -145,10 +145,10 @@ const ProjectsPage = () => {
     <div className="min-h-screen py-16 sm:py-24 custom-scrollbar">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">
             <span className="text-white">{t('projects.title1')} </span>
             <span className="text-[#00e1ff]">{t('projects.title2')}</span>
-          </h1>
+          </h2>
           <p className="text-gray-300 text-lg [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">
             {t('projects.subtitle')}
           </p>

@@ -1,4 +1,3 @@
-import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import profilePhoto from '../../assets/images/profile/barphoto.jpg';
 import AboutPage from '../about/AboutPage';
@@ -15,7 +14,7 @@ const ScrollLinkButton = ({ href, children }) => {
   // Conditional text size classes (text-base for German mobile)
   const textSizeClasses = isGerman ? "text-base md:text-lg" : "text-lg";
   // Define base classes excluding padding and text size
-  const baseButtonClasses = `group relative font-semibold rounded-md text-black bg-[#00e1ff] hover:bg-[#00f2ff] focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2 focus:ring-offset-gray-900 shadow-[0_8px_16px_rgba(0,225,255,0.3),0_3px_6px_rgba(0,225,255,0.4)] transition-all duration-300 hover:shadow-[0_12px_24px_rgba(0,225,255,0.4),0_6px_12px_rgba(0,225,255,0.6)] -translate-y-0.5 hover:-translate-y-1 active:translate-y-0 before:absolute before:inset-0 before:rounded-md before:bg-[#00e1ff] before:transition-opacity before:duration-300 before:opacity-0 hover:before:opacity-20 before:-z-10 before:blur-xl`;
+  const baseButtonClasses = `group relative font-semibold rounded-md text-black bg-[#00e1ff] hover:bg-[#00f2ff] focus:outline-hidden focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2 focus:ring-offset-gray-900 shadow-[0_8px_16px_rgba(0,225,255,0.3),0_3px_6px_rgba(0,225,255,0.4)] transition-all duration-300 hover:shadow-[0_12px_24px_rgba(0,225,255,0.4),0_6px_12px_rgba(0,225,255,0.6)] -translate-y-0.5 hover:-translate-y-1 active:translate-y-0 before:absolute before:inset-0 before:rounded-md before:bg-[#00e1ff] before:transition-opacity before:duration-300 before:opacity-0 hover:before:opacity-20 before:-z-10 before:blur-xl`;
 
   return (
     <a href={href} className={`${baseButtonClasses} ${paddingClasses} ${textSizeClasses}`}>
@@ -48,7 +47,7 @@ const HomePage = () => {
   // Conditional text size for 'Learn More' button (text-base for German mobile)
   const learnMoreTextSizeClasses = isGerman ? "text-base md:text-lg" : "text-lg";
   // Base classes for 'Learn More' button (without padding and text size)
-  const learnMoreBaseClasses = `group relative font-semibold rounded-md text-white bg-gray-800 hover:bg-gray-700 border-2 border-[#00e1ff]/50 hover:border-[#00e1ff] focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2 focus:ring-offset-gray-900 transition-all duration-300 backdrop-blur-3xl shadow-[0_8px_16px_rgba(0,225,255,0.1),0_3px_6px_rgba(0,225,255,0.2)] hover:shadow-[0_12px_24px_rgba(0,225,255,0.2),0_6px_12px_rgba(0,225,255,0.3)] -translate-y-0.5 hover:-translate-y-1 active:translate-y-0 before:absolute before:inset-0 before:rounded-md before:bg-[#00e1ff] before:transition-opacity before:duration-300 before:opacity-0 hover:before:opacity-5 before:-z-10 before:blur-xl`;
+  const learnMoreBaseClasses = `group relative font-semibold rounded-md text-white bg-gray-800 hover:bg-gray-700 border-2 border-[#00e1ff]/50 hover:border-[#00e1ff] focus:outline-hidden focus:ring-2 focus:ring-cyan-500 focus:ring-offset-2 focus:ring-offset-gray-900 transition-all duration-300 backdrop-blur-3xl shadow-[0_8px_16px_rgba(0,225,255,0.1),0_3px_6px_rgba(0,225,255,0.2)] hover:shadow-[0_12px_24px_rgba(0,225,255,0.2),0_6px_12px_rgba(0,225,255,0.3)] -translate-y-0.5 hover:-translate-y-1 active:translate-y-0 before:absolute before:inset-0 before:rounded-md before:bg-[#00e1ff] before:transition-opacity before:duration-300 before:opacity-0 hover:before:opacity-5 before:-z-10 before:blur-xl`;
 
   // Conditional margin/gap for the image/button container
   const imageButtonContainerMarginClass = isGerman ? "mt-6 md:mt-8" : "mt-8";

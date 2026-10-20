@@ -6,6 +6,7 @@ export const contactLimits = {
   hCaptchaToken: 4096,
 };
 
+/** Return normalized contact fields, or null before any provider call on invalid input. */
 export function validateContactInput(body) {
   if (!body || typeof body !== 'object' || Array.isArray(body)) return null;
   const input = {};
@@ -16,6 +17,7 @@ export function validateContactInput(body) {
     input[field] = value;
   }
   if (!/^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(input.user_email)) return null;
+  // These fields may reach mail headers; never allow line-break injection.
   if (/[\r\n]/.test(input.user_name + input.user_email + input.subject)) return null;
   return input;
 }

@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
-import { test } from 'node:test';
+import { test, mock } from 'node:test';
 
 // Only dummy configuration is used. All provider traffic is intercepted.
 Object.assign(process.env, {
@@ -13,17 +13,26 @@ const localFetch = globalThis.fetch;
 let requests = [];
 let scenario = 'ok';
 globalThis.fetch = async (url, options) => {
-  requests.push({ url: String(url), body: options?.body });
+  requests.push({ url: String(url), body: options?.body, signal: options?.signal });
   if (String(url) === 'https://api.hcaptcha.com/siteverify') {
     if (scenario === 'captcha-offline') throw new Error('private provider detail');
-    return new Response(JSON.stringify({ success: scenario !== 'captcha-reject' }), { status: 200 });
+    if (scenario === 'captcha-timeout') return waitForAbort(options?.signal);
+    return new Response(JSON.stringify({ success: scenario === 'captcha-malformed' ? 'false' : scenario !== 'captcha-reject' }), { status: 200 });
   }
   if (String(url) === 'https://api.resend.com/emails') {
+    if (scenario === 'email-timeout') return waitForAbort(options?.signal);
     if (scenario === 'email-reject') return new Response(JSON.stringify({ message: 'private provider detail', name: 'validation_error' }), { status: 422 });
     return new Response(JSON.stringify({ id: 'test-only' }), { status: 200 });
   }
   throw new Error('Unexpected external request blocked: ' + url);
 };
+function waitForAbort(signal) {
+  if (!signal) throw new Error('Provider call has no deadline');
+  return new Promise((_, reject) => {
+    signal.addEventListener('abort', () => reject(signal.reason), { once: true });
+  });
+}
+
 const { default: handler } = await import('../api/send-message.js');
 const { app } = await import('../server.js');
 const server = app.listen(0, '127.0.0.1');
@@ -80,6 +89,7 @@ try {
     }
     for (const [mode, status, code, requestCount] of [
       ['captcha-reject', 400, 'CAPTCHA_FAILED', 1],
+      ['captcha-malformed', 400, 'CAPTCHA_FAILED', 1],
       ['captcha-offline', 503, 'CAPTCHA_UNAVAILABLE', 1],
       ['email-reject', 502, 'EMAIL_UNAVAILABLE', 2],
     ]) {
@@ -90,6 +100,29 @@ try {
         assert.equal(response.body.code, code);
         assert.equal(requests.length, requestCount);
         assert.doesNotMatch(JSON.stringify(response.body), /private provider detail/);
+      });
+    }
+    for (const [mode, status, code, count] of [
+      ['captcha-timeout', 503, 'CAPTCHA_UNAVAILABLE', 1],
+      ['email-timeout', 502, 'EMAIL_UNAVAILABLE', 2],
+    ]) {
+      await test(`${kind}: aborts a stalled ${mode} request`, async () => {
+        const timeout = AbortSignal.timeout.bind(AbortSignal);
+        const deadline = mock.method(AbortSignal, 'timeout', (milliseconds) => {
+          assert.equal(milliseconds, 10000);
+          return timeout(5);
+        });
+        try {
+          scenario = mode;
+          const response = await invoke(kind, valid);
+          assert.equal(response.status, status);
+          assert.equal(response.body.code, code);
+          assert.equal(requests.length, count);
+          assert.equal(requests.at(-1).signal?.aborted, true);
+          assert.doesNotMatch(JSON.stringify(response.body), /Provider call|private provider/);
+        } finally {
+          deadline.mock.restore();
+        }
       });
     }
     await test(`${kind}: missing configuration does not call providers`, async () => {
@@ -107,6 +140,13 @@ try {
     const response = await invoke('serverless', undefined, 'GET');
     assert.equal(response.status, 405);
     assert.equal(requests.length, 0);
+  });
+  await test('express: does not grant cross-origin access to an unrelated website', async () => {
+    const response = await localFetch(endpoint, { method: 'OPTIONS', headers: {
+      Origin: 'https://untrusted.example.invalid',
+      'Access-Control-Request-Method': 'POST',
+    } });
+    assert.equal(response.headers.get('access-control-allow-origin'), null);
   });
   await test('express: malformed JSON has a controlled 400', async () => {
     const response = await localFetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{invalid' });

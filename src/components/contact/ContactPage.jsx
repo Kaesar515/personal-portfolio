@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import HCaptcha from '@hcaptcha/react-hcaptcha';
 import { Link } from 'react-router-dom';
@@ -96,6 +96,8 @@ const ContactPage = () => {
     try {
       const response = await fetch('/api/send-message', {
         method: 'POST',
+        // Leave time for both provider deadlines, but recover if the connection stalls.
+        signal: AbortSignal.timeout(30000),
         headers: {
           'Content-Type': 'application/json',
         },
@@ -142,10 +144,10 @@ const ContactPage = () => {
     <div className="min-h-screen py-16 sm:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">
+          <h2 className="text-4xl md:text-5xl font-bold mb-4 [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">
             <span className="text-white">{t('contact.title1')} </span>
             <span className="text-[#00e1ff]">{t('contact.title2')}</span>
-          </h1>
+          </h2>
           <p className="text-gray-300 text-lg [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">
             {t('contact.subtitle')}
           </p>
@@ -159,7 +161,7 @@ const ContactPage = () => {
               <div className="space-y-6">
                 {/* Email Item */}
                 <div className="flex items-start space-x-4">
-                  <div className="flex-shrink-0 h-10 w-10 rounded-full bg-[#00e1ff]/10 flex items-center justify-center">
+                  <div className="shrink-0 h-10 w-10 rounded-full bg-[#00e1ff]/10 flex items-center justify-center">
                     <svg className="h-5 w-5 text-[#00e1ff]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
                   </div>
                   <div className="relative">
@@ -189,7 +191,7 @@ const ContactPage = () => {
                 </div>
                 {/* Location Item */}
                 <div className="flex items-start space-x-4">
-                  <div className="flex-shrink-0 h-10 w-10 rounded-full bg-[#00e1ff]/10 flex items-center justify-center">
+                  <div className="shrink-0 h-10 w-10 rounded-full bg-[#00e1ff]/10 flex items-center justify-center">
                     <svg className="h-5 w-5 text-[#00e1ff]" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
                   </div>
                   <div>
@@ -267,7 +269,7 @@ const ContactPage = () => {
                   onChange={handleChange}
                   required
                   autoComplete="name"
-                  className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent select-text"
+                  className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-hidden focus:ring-2 focus:ring-cyan-500 focus:border-transparent select-text"
                   placeholder={t('contact.namePlaceholder')}
                 />
               </div>
@@ -285,7 +287,7 @@ const ContactPage = () => {
                   onChange={handleChange}
                   required
                   autoComplete="email"
-                  className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent select-text"
+                  className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-hidden focus:ring-2 focus:ring-cyan-500 focus:border-transparent select-text"
                   placeholder={t('contact.emailPlaceholder')}
                 />
               </div>
@@ -302,7 +304,7 @@ const ContactPage = () => {
                   value={formData.subject}
                   onChange={handleChange}
                   required
-                  className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent select-text"
+                  className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-hidden focus:ring-2 focus:ring-cyan-500 focus:border-transparent select-text"
                   placeholder={t('contact.subjectPlaceholder')}
                 />
               </div>
@@ -319,12 +321,12 @@ const ContactPage = () => {
                   onChange={handleChange}
                   required
                   rows="5"
-                  className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-transparent select-text"
+                  className="w-full px-4 py-2 bg-gray-800 border border-gray-700 rounded-md text-white focus:outline-hidden focus:ring-2 focus:ring-cyan-500 focus:border-transparent select-text"
                   placeholder={t('contact.messagePlaceholder')}
                 ></textarea>
               </div>
 
-              <div className="my-4">
+              <div className="my-6">
                 {HCAPTCHA_SITE_KEY_FROM_ENV ? <HCaptcha
                   sitekey={HCAPTCHA_SITE_KEY_FROM_ENV}
                   onVerify={(token) => setHCaptchaToken(token)}
@@ -339,7 +341,7 @@ const ContactPage = () => {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full inline-flex justify-center py-3 px-6 border border-transparent shadow-sm text-base font-medium rounded-md text-black bg-[#00e1ff] hover:bg-cyan-500 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed transition duration-150 ease-in-out"
+                  className="w-full inline-flex justify-center py-3 px-6 border border-transparent shadow-xs text-base font-medium rounded-md text-black bg-[#00e1ff] hover:bg-cyan-500 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed transition duration-150 ease-in-out"
                 >
                   {isSubmitting ? t('contact.submitting') : t('contact.submitButton')}
                 </button>
@@ -355,4 +357,4 @@ const ContactPage = () => {
   );
 };
 
-export default ContactPage; 
+export default ContactPage;

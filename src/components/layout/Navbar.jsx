@@ -96,7 +96,7 @@ const Navbar = () => {
   };
 
   return (
-    <nav ref={navRef} onKeyDown={handleMenuKeyDown} className="fixed top-0 left-0 w-full bg-black bg-opacity-80 backdrop-blur-3xl z-50 border-b border-cyan-500/30">
+    <nav ref={navRef} onKeyDown={handleMenuKeyDown} className="fixed top-0 left-0 w-full bg-black/80 backdrop-blur-3xl z-50 border-b border-cyan-500/30">
       {/* Top Loading Bar */}
       <div
         className={`absolute top-0 left-0 h-[2px] bg-cyan-400 transition-all duration-700 ease-out z-[60] ${isNavigating ? 'w-full opacity-100' : 'w-0 opacity-0'
@@ -105,7 +105,7 @@ const Navbar = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           {/* Logo and Profile */}
-          <div className="flex-shrink-0 flex items-center space-x-4">
+          <div className="shrink-0 flex items-center space-x-4">
             <div className="relative group">
               <div className="h-14 w-14 rounded-full overflow-hidden border-2 border-transparent group-hover:border-cyan-400 transition-colors duration-300">
                 <img
@@ -236,7 +236,7 @@ const Navbar = () => {
               <button
                 ref={menuButtonRef}
                 onClick={toggleMenu}
-                className="inline-flex items-center justify-center p-2 rounded-md text-cyan-400 hover:text-white hover:bg-gray-900 focus:outline-none"
+                className="inline-flex items-center justify-center p-2 rounded-md text-cyan-400 hover:text-white hover:bg-gray-900 focus:outline-hidden"
                 aria-expanded={isMenuOpen}
                 aria-controls="mobile-main-menu"
               >

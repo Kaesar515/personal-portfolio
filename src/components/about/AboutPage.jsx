@@ -1,5 +1,3 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import profilePhoto from '../../assets/images/profile/profile-photo.jpg';
 
@@ -16,10 +14,10 @@ const AboutPage = () => {
 
         {/* Centered Title */}
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">
+          <h2 className="text-4xl md:text-5xl font-bold [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">
             <span className="text-white">{t('about.title1')} </span>
             <span className="text-[#00e1ff]">{t('about.title2')}</span>
-          </h1>
+          </h2>
         </div>
 
         {/* First Row: Image and Main Text */}
