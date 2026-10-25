@@ -55,6 +55,7 @@ output/
 /docs/*
 /documentation/
 /project-assets/
+/v2idea/
 /.codex/
 
 # Generated test results, coverage and caches (keep test source versioned)
