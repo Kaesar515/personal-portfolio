@@ -35,6 +35,8 @@ Treat every commit, branch, tag, issue, workflow log and uploaded artifact as po
 
 Record release evidence privately. Do not publish credentials or incident details to explain a failed check. A clean scan or successful build is not proof of email delivery, provider configuration or complete removal of older GitHub copies.
 
+The network canvas intentionally retains its original animation and pointer feedback even when the device requests reduced motion. Page-transition and scrolling styles still honor that preference. Verify native browser settings as well as explicit media modes; forcing normal motion alone does not prove the default experience works.
+
 ## Rights and Reporting
 
 Only contribute work you are entitled to share. Proposed original code contributions must be offered under the project's PolyForm Noncommercial 1.0.0 terms; read [LICENSE](LICENSE) and the separate [asset guide](docs/AssetLicensing.md). Submitting a change does not assign your copyright or automatically grant commercial relicensing rights beyond those terms. Any additional commercial permission needs explicit agreement with the relevant contributors.

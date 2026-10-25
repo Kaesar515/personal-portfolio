@@ -1,4 +1,4 @@
-import React, { useRef, useEffect, useCallback, useState } from 'react';
+import React, { useRef, useEffect, useCallback } from 'react';
 
 // --- Global Constants for Effects (can be adjusted) ---
 const PERIODIC_PULSE_INTERVAL = 15000; // ms (15 seconds)
@@ -19,14 +19,6 @@ function InteractiveNetwork() {
   const hoveredLineId = useRef(null); // Use ref to track the currently hovered line
   const neighborMap = useRef(new Map()); // Use ref to store neighbor lists for each node
   const forceResetHighlightNodeId = useRef(null); // Ref to signal forced reset
-  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-
-  useEffect(() => {
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const update = () => setReducedMotion(preference.matches);
-    preference.addEventListener('change', update);
-    return () => preference.removeEventListener('change', update);
-  }, []);
 
   // ===============================================
   // CONFIGURABLE PARAMETERS (MOVED OUTSIDE useEffect)
@@ -520,7 +512,7 @@ function InteractiveNetwork() {
       const toNode = nodes.current[toNodeIndex];
       energyLines.current.push({ fromId: fromNode.id, toId: toNode.id, alpha: 1, progress: 0 });
     }
-    const lightningTimer = reducedMotion ? null : setInterval(spawnEnergyLine, LIGHTNING_INTERVAL);
+    const lightningTimer = setInterval(spawnEnergyLine, LIGHTNING_INTERVAL);
 
     // Visibility change handler to prevent buildup
     const handleVisibilityChange = () => {
@@ -538,20 +530,19 @@ function InteractiveNetwork() {
     window.addEventListener('touchcancel', handleTouchEnd);
     const resizeNetwork = () => {
       handleResize();
-      if (reducedMotion) draw();
     };
     window.addEventListener('resize', resizeNetwork);
     document.addEventListener('visibilitychange', handleVisibilityChange);
 
     // Animation loop runner
     function runAnimation() {
-      if (!isMounted || reducedMotion) return; // Stop decorative motion when requested
+      if (!isMounted) return;
       draw(); // Call the memoized draw function
       animationFrameId = requestAnimationFrame(runAnimation);
     }
 
-    if (reducedMotion) draw();
-    else runAnimation();
+    // Keep the original animated background and pointer feedback active.
+    runAnimation();
 
     // Cleanup function
     return () => {
@@ -569,7 +560,7 @@ function InteractiveNetwork() {
       }
     };
     // Dependencies remain the same
-  }, [handleResize, calculateNodeCount, setupNodes, calculateNeighbors, handleMouseMove, handleTouchStart, handleTouchMove, handleTouchEnd, draw, reducedMotion]);
+  }, [handleResize, calculateNodeCount, setupNodes, calculateNeighbors, handleMouseMove, handleTouchStart, handleTouchMove, handleTouchEnd, draw]);
 
   // Separate Effect for the periodic pulse timer
   useEffect(() => {
@@ -611,4 +602,4 @@ function InteractiveNetwork() {
   );
 }
 
-export default InteractiveNetwork; 
+export default InteractiveNetwork;
