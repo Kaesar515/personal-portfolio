@@ -1,0 +1,28 @@
+{
+  "status": "published",
+  "copyPrefix": "portfolio",
+  "featuredOrder": 2,
+  "category": "personal",
+  "type": "web",
+  "technologies": [
+    "React.js",
+    "Vite",
+    "Tailwind CSS",
+    "HTML5",
+    "CSS3",
+    "JavaScript",
+    "Canvas API",
+    "Git"
+  ],
+  "tools": [
+    "VS Code",
+    "Linux",
+    "Windows",
+    "Cursor",
+    "Mobile Dev Environment",
+    "Gemini AI API"
+  ],
+  "githubUrl": "https://github.com/Kaesar515/personal-portfolio",
+  "image": "homepp.jpg",
+  "images": []
+}

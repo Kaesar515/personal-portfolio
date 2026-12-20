@@ -1,26 +1,28 @@
-import portfolioCardImage from '../assets/images/projects/homepp.jpg';
-import sumoSimulationImage from '../assets/images/projects/sumo_simulation_gui.png';
-import sumoSimulationGuiClose from '../assets/images/projects/sumo_simulation_gui_close.png';
+import { contentAssets, contentEntries, contentText } from './content';
 
-export const baseProjects = [
-    {
-        slug: "personal-portfolio",
-        titleKey: "projectDetails.personal-portfolio.title",
-        descriptionKey: "projectDetails.personal-portfolio.description",
-        technologies: ["React.js", "Vite", "Tailwind CSS", "HTML5", "CSS3", "JavaScript", "Canvas API", "Git"],
-        tools: ["VS Code", "Linux", "Windows", "Cursor", "Mobile Dev Environment", "Gemini AI API"],
-        githubUrl: "https://github.com/Kaesar515/personal-portfolio",
-        image: portfolioCardImage,
-        images: []
-    },
-    {
-        slug: "traffic-simulation",
-        titleKey: "projectDetails.traffic-simulation.title",
-        descriptionKey: "projectDetails.traffic-simulation.description",
-        technologies: ["Java", "SUMO", "TraCI API", "OOP", "Concurrency", "Git"],
-        tools: ["IntelliJ IDEA", "GitHub", "Linux", "Windows"],
-        githubUrl: "https://github.com/lilsemy/SUMO_Group4",
-        image: sumoSimulationImage,
-        images: [sumoSimulationImage, sumoSimulationGuiClose]
-    }
-];
+const images = import.meta.glob('../assets/images/projects/*.{png,jpg,jpeg,webp,avif}', {
+  eager: true, query: '?url', import: 'default',
+});
+
+export const baseProjects = contentEntries('projects').map(({ entry, directory, slug }) => {
+  const imageUrl = name => contentAssets[`${directory}/${name}`] || images[`../assets/images/projects/${name}`];
+  return {
+    ...entry, directory, slug,
+    image: imageUrl(entry.image),
+    images: entry.images.map(imageUrl).filter(Boolean),
+  };
+});
+
+export function projectText(project, language, t) {
+  const prefix = project.copyPrefix && `v2.${project.copyPrefix}`;
+  const copy = project.copy?.[language] || project.copy?.en || {};
+  return {
+    title: prefix ? t(`${prefix}Title`) : copy.title || project.slug,
+    summary: prefix ? t(`${prefix}Summary`) : copy.summary,
+    contribution: prefix ? t(`${prefix}Focus`) : copy.contribution,
+    problem: prefix ? t(`${prefix}Problem`) : undefined,
+    role: prefix ? t(`${prefix}Contribution`) : undefined,
+    decisions: prefix ? t(`${prefix}Decision`) : undefined,
+    body: contentText(project.directory, language),
+  };
+}

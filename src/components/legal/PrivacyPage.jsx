@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import RevealHeading from '../layout/RevealHeading';
 
 const linkStyle = 'text-cyan-400 hover:text-cyan-300 underline';
 
@@ -6,7 +7,7 @@ export default function PrivacyPage() {
   return (
     <div lang="de" className="min-h-screen py-24 sm:py-32">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <h1 className="text-3xl sm:text-4xl md:text-5xl break-words font-bold text-white mb-8">Datenschutzerklärung</h1>
+        <RevealHeading as="h1" data-fabric-text className="text-3xl sm:text-4xl md:text-5xl break-words font-bold text-white mb-8" text="Datenschutzerklärung" />
         <div className="bg-gray-900/50 backdrop-blur-3xl rounded-lg p-6 sm:p-8 border border-gray-800 text-gray-300 leading-relaxed space-y-8">
           <section>
             <h2 className="text-2xl font-bold text-white mb-4">1. Verantwortlicher</h2>

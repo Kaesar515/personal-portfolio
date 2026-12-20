@@ -2,7 +2,9 @@ import { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { createPortal } from 'react-dom';
-import { baseProjects } from '../../data/projectsData';
+import { baseProjects, projectText } from '../../data/projectsData';
+import ContentText from '../writing/ContentText';
+import RevealHeading from '../layout/RevealHeading';
 
 // Lightbox Component
 const Lightbox = ({ images, currentIndex, onClose, onNext, onPrev }) => {
@@ -68,7 +70,7 @@ const Lightbox = ({ images, currentIndex, onClose, onNext, onPrev }) => {
 
 const ProjectDetailPage = () => {
   const { slug } = useParams();
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isLightboxOpen, setIsLightboxOpen] = useState(false);
 
@@ -77,28 +79,29 @@ const ProjectDetailPage = () => {
   const baseProject = baseProjects[currentIndex];
 
   const prevProject = currentIndex > 0 ? baseProjects[currentIndex - 1] : null;
-  const nextProject = currentIndex < baseProjects.length - 1 ? baseProjects[currentIndex + 1] : null;
+  const nextProject = currentIndex >= 0 ? baseProjects[currentIndex + 1] : null;
+  const language = i18n.resolvedLanguage || 'en';
+  const translatedList = key => {
+    const items = t(`projectDetails.${slug}.detail.${key}`, { returnObjects: true });
+    return Array.isArray(items) ? items : [];
+  };
 
   const project = baseProject ? {
     ...baseProject,
-    title: t(baseProject.titleKey),
-    longDescription: t(`projectDetails.${slug}.detail.longDescription`),
-    features: t(`projectDetails.${slug}.detail.features`, { returnObjects: true }) || [],
-    challenges: t(`projectDetails.${slug}.detail.challenges`, { returnObjects: true }) || [],
-    imageDescriptions: t(`projectDetails.${slug}.detail.imageDescriptions`, { returnObjects: true }) || [],
+    ...projectText(baseProject, language, t),
+    images: baseProject.images.length ? baseProject.images : [baseProject.image].filter(Boolean),
+    features: translatedList('features'),
+    challenges: translatedList('challenges'),
+    imageDescriptions: translatedList('imageDescriptions'),
   } : null;
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [slug]);
 
   if (!project) {
     return (
       <div className="min-h-screen py-16 flex items-center justify-center custom-scrollbar">
         <div className="text-center">
-          <h2 className="text-2xl text-white mb-4">{t('projectDetail.notFound')}</h2>
+          <h1 className="text-2xl text-white mb-4" data-fabric-text>{t('projectDetail.notFound')}</h1>
           <Link
-            to="/#projects"
+            to="/projects"
             className="text-[#00e1ff] hover:text-[#00f2ff] transition-colors duration-300"
           >
             {t('projectDetail.backButton')}
@@ -131,7 +134,7 @@ const ProjectDetailPage = () => {
         {/* Top Navigation Bar */}
         <div className="flex items-center justify-between mb-8">
           <Link
-            to="/#projects"
+            to="/projects"
             className="inline-flex items-center text-[#00e1ff] hover:text-[#00f2ff] transition-colors duration-300 [text-shadow:0_1px_6px_rgba(0,0,0,0.9)] group"
           >
             <svg className="w-5 h-5 mr-1 transform group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
@@ -158,13 +161,18 @@ const ProjectDetailPage = () => {
           </div>
         </div>
 
-        <h1 className="text-4xl md:text-5xl break-words font-bold text-white mb-8 [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">{project.title}</h1>
+        <RevealHeading as="h1" className="text-4xl md:text-5xl break-words font-bold text-white mb-8" data-fabric-text text={project.title} />
 
-        {/* Project Description - Moved up for SUMO project */}
-        <div className="bg-gray-900/50 backdrop-blur-3xl rounded-lg p-6 border border-gray-800 mb-8">
-          <div className="prose prose-invert max-w-none">
-            <div className="whitespace-pre-line text-gray-300" dangerouslySetInnerHTML={{ __html: project.longDescription }}></div>
-          </div>
+        <div className="v2-surface v2-teaser mb-8 space-y-4">
+          <p>{project.summary}</p>
+          {[
+            ['problem', project.problem],
+            ['contribution', project.role || project.contribution],
+            ['decisions', project.decisions],
+          ].map(([key, value]) => value && <section key={key}>
+            <h2>{t(`v2.${key}`)}</h2><p>{value}</p>
+          </section>)}
+          {project.body && <ContentText source={project.body} />}
         </div>
 
         {/* SUMO Project Gallery (Side-by-Side) */}
@@ -180,7 +188,7 @@ const ProjectDetailPage = () => {
                 >
                   <img
                     src={img}
-                    alt={`Screenshot ${index + 1}`}
+                    alt={t('projects.screenshotAlt', { title: project.title, number: index + 1 })}
                     className="w-full h-64 object-cover transform group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300 flex items-center justify-center">
@@ -200,7 +208,7 @@ const ProjectDetailPage = () => {
         )}
 
         {/* Gallery for additional project types. */}
-        {slug !== 'personal-portfolio' && slug !== 'traffic-simulation' && project.images && project.images.length > 0 && (
+        {slug !== 'traffic-simulation' && project.images.length > 0 && (
           <div className="relative aspect-w-16 aspect-h-9 mb-8 rounded-lg overflow-hidden">
             <img
               src={project.images[currentImageIndex]}
@@ -240,7 +248,7 @@ const ProjectDetailPage = () => {
         )}
 
         {/* Key Features */}
-        <div className="mb-12">
+        {project.features.length > 0 && <div className="mb-12">
           <h2 className="text-2xl font-bold text-white mb-4 [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">{t('projectDetail.featuresTitle')}</h2>
           <div className="bg-gray-900/50 backdrop-blur-3xl rounded-lg p-6 border border-gray-800">
             <ul className="space-y-2">
@@ -254,10 +262,10 @@ const ProjectDetailPage = () => {
               ))}
             </ul>
           </div>
-        </div>
+        </div>}
 
         {/* Challenges & Solutions */}
-        <div className="mb-12">
+        {project.challenges.length > 0 && <div className="mb-12">
           <h2 className="text-2xl font-bold text-white mb-4 [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">{t('projectDetail.challengesTitle')}</h2>
           <div className="bg-gray-900/50 backdrop-blur-3xl rounded-lg p-6 border border-gray-800">
             <ul className="space-y-2">
@@ -271,10 +279,10 @@ const ProjectDetailPage = () => {
               ))}
             </ul>
           </div>
-        </div>
+        </div>}
 
         {/* Technologies */}
-        <div className="mb-12">
+        {project.technologies.length > 0 && <div className="mb-12">
           <h2 className="text-2xl font-bold text-white mb-4 [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">{t('projectDetail.techTitle')}</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
             {project.technologies.map((tech) => (
@@ -283,10 +291,10 @@ const ProjectDetailPage = () => {
               </div>
             ))}
           </div>
-        </div>
+        </div>}
 
         {/* Tools & OS */}
-        <div className="mb-12">
+        {project.tools.length > 0 && <div className="mb-12">
           <h2 className="text-2xl font-bold text-white mb-4 [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">{t('projectDetail.toolsTitle')}</h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
             {project.tools.map((tool) => (
@@ -295,7 +303,7 @@ const ProjectDetailPage = () => {
               </div>
             ))}
           </div>
-        </div>
+        </div>}
 
         {/* View the code section */}
         {project.githubUrl && (
@@ -326,7 +334,7 @@ const ProjectDetailPage = () => {
                 <span className="text-xs text-cyan-500/70 mb-2 group-hover:text-cyan-400 transition-colors uppercase tracking-[0.2em] font-bold">{t('projectDetail.prevProject')}</span>
                 <div className="flex items-center text-white text-lg font-bold group-hover:text-cyan-400 relative z-10">
                   <svg className="w-6 h-6 mr-3 transform group-hover:-translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M15 19l-7-7 7-7" /></svg>
-                  {t(prevProject.titleKey)}
+                  {projectText(prevProject, language, t).title}
                 </div>
               </Link>
             ) : <div className="hidden sm:block w-[240px]" />}
@@ -343,7 +351,7 @@ const ProjectDetailPage = () => {
 
                 <span className="text-xs text-cyan-500/70 mb-2 group-hover:text-cyan-400 transition-colors uppercase tracking-[0.2em] font-bold">{t('projectDetail.nextProject')}</span>
                 <div className="flex items-center text-white text-lg font-bold group-hover:text-cyan-400 relative z-10">
-                  {t(nextProject.titleKey)}
+                  {projectText(nextProject, language, t).title}
                   <svg className="w-6 h-6 ml-3 transform group-hover:translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M9 5l7 7-7 7" /></svg>
                 </div>
               </Link>

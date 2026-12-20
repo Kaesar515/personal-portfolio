@@ -1,0 +1,44 @@
+.portfolio-fabric {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.portfolio-fabric__canvas,
+.portfolio-fabric__text-blur {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.portfolio-fabric__definitions {
+  position: absolute;
+}
+
+@media (max-width: 1024px) and (pointer: coarse) {
+  .portfolio-fabric {
+    bottom: auto;
+    height: 100lvh;
+  }
+
+  /* Keep the mesh framed to the same viewport while browser controls move. */
+  .portfolio-fabric__canvas {
+    height: 100svh;
+  }
+}
+
+.portfolio-fabric__text-blur {
+  display: none;
+}
+
+@supports (mask-image: url("#fabric-mask")) {
+  .portfolio-fabric:has(mask[data-visible="true"]) .portfolio-fabric__text-blur {
+    display: block;
+    background: rgb(var(--portfolio-base-rgb) / .9384);
+    -webkit-backdrop-filter: blur(19.55px);
+    backdrop-filter: blur(19.55px);
+  }
+}

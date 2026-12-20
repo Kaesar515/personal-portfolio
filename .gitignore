@@ -57,6 +57,7 @@ output/
 /project-assets/
 /v2idea/
 /.codex/
+/.codex-attachments/
 
 # Generated test results, coverage and caches (keep test source versioned)
 /coverage/
@@ -87,6 +88,10 @@ lint*.txt
 !/docs/DeploymentGuide.md
 !/docs/AssetLicensing.md
 !/docs/ThirdPartyNotices.md
+!/content-templates/**/*.md
+!/src/content/**/En.md
+!/src/content/**/De.md
+/content-drafts/
 
 # Private credential containers, database copies and backup archives.
 /secrets*.json

@@ -1,0 +1,27 @@
+{
+  "status": "published",
+  "copyPrefix": "traffic",
+  "featuredOrder": 1,
+  "category": "university",
+  "type": "software",
+  "technologies": [
+    "Java",
+    "SUMO",
+    "TraCI API",
+    "OOP",
+    "Concurrency",
+    "Git"
+  ],
+  "tools": [
+    "IntelliJ IDEA",
+    "GitHub",
+    "Linux",
+    "Windows"
+  ],
+  "githubUrl": "https://github.com/lilsemy/SUMO_Group4",
+  "image": "sumo_simulation_gui.png",
+  "images": [
+    "sumo_simulation_gui.png",
+    "sumo_simulation_gui_close.png"
+  ]
+}

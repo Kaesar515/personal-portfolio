@@ -3,9 +3,10 @@ import { useTranslation } from 'react-i18next';
 import HCaptcha from '@hcaptcha/react-hcaptcha';
 import { Link } from 'react-router-dom';
 import { contactLimits } from '../../lib/contact-validation';
+import RevealHeading from '../layout/RevealHeading';
 
 // Get the Site Key from environment variables (Vite specific)
-const HCAPTCHA_SITE_KEY_FROM_ENV = import.meta.env.VITE_HCAPTCHA_SITE_KEY;
+const HCAPTCHA_SITE_KEY_FROM_ENV = import.meta.env.MODE === 'review' ? '' : import.meta.env.VITE_HCAPTCHA_SITE_KEY;
 
 const ContactPage = () => {
   const { t } = useTranslation();
@@ -144,11 +145,8 @@ const ContactPage = () => {
     <div className="min-h-screen py-16 sm:py-24">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12">
-          <h2 className="text-4xl md:text-5xl font-bold mb-4 [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">
-            <span className="text-white">{t('contact.title1')} </span>
-            <span className="text-[#00e1ff]">{t('contact.title2')}</span>
-          </h2>
-          <p className="text-gray-300 text-lg [text-shadow:0_1px_6px_rgba(0,0,0,0.9)]">
+          <RevealHeading as="h1" data-fabric-text className="text-4xl md:text-5xl font-bold mb-4 text-white" text={`${t('contact.title1')} ${t('contact.title2')}`} accentSuffix={t('contact.title2')} />
+          <p data-fabric-text className="text-gray-300 text-lg">
             {t('contact.subtitle')}
           </p>
         </div>
@@ -156,7 +154,7 @@ const ContactPage = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
           {/* Contact Information */}
           <div className="space-y-8">
-            <div className="bg-gray-900/50 backdrop-blur-3xl rounded-lg p-8 border border-gray-800">
+            <div className="v2-surface p-8">
               <h2 className="text-2xl font-bold text-white mb-6">{t('contact.infoTitle')}</h2>
               <div className="space-y-6">
                 {/* Email Item */}
@@ -209,7 +207,7 @@ const ContactPage = () => {
               </div>
             </div>
             {/* Social Links */}
-            <div className="bg-gray-900/50 backdrop-blur-3xl rounded-lg p-8 border border-gray-800">
+            <div className="v2-surface p-8">
               <h2 className="text-2xl font-bold text-white mb-6">{t('contact.connectTitle')}</h2>
               <div className="flex space-x-4">
                 {/* GitHub & LinkedIn links remain the same */}
@@ -236,7 +234,7 @@ const ContactPage = () => {
           </div>
 
           {/* Contact Form */}
-          <div className="bg-gray-900/50 backdrop-blur-3xl rounded-lg p-8 border border-gray-800">
+          <div className="v2-surface p-8">
             <h2 className="text-2xl font-bold text-white mb-6">{t('contact.formTitle')}</h2>
 
             <div role="status" aria-live="polite" aria-atomic="true">
