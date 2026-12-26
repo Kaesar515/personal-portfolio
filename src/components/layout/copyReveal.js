@@ -3,10 +3,9 @@ import { useLayoutEffect } from 'react';
 const copy = 'p, ul:not(.v2-writing-list), ol, dl, h2:not(.v2-reveal), h3, h4, blockquote, address';
 const excluded = 'form, [role="alert"], [role="status"], [role="dialog"], [hidden], [aria-hidden="true"]';
 
-export function useCopyReveal(main, pathname, review) {
+export function useCopyReveal(main, pathname) {
   useLayoutEffect(() => {
-    if ((!review && window.matchMedia('(prefers-reduced-motion: reduce)').matches)
-      || !('IntersectionObserver' in window)) return;
+    if (!('IntersectionObserver' in window)) return;
 
     const root = main.current;
     const pending = new Set();
@@ -47,5 +46,5 @@ export function useCopyReveal(main, pathname, review) {
         element.style.removeProperty('--v2-copy-delay');
       }
     };
-  }, [main, pathname, review]);
+  }, [main, pathname]);
 }

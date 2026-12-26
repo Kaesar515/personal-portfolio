@@ -6,7 +6,6 @@ const segmenter = Segmenter ? new Segmenter(undefined, { granularity: 'grapheme'
 export default function RevealHeading({ as = 'h2', text, accentSuffix = '', className = '', appearOnLoad = as === 'h1', ...props }) {
   const Heading = as;
   const heading = useRef(null);
-  const review = import.meta.env.MODE === 'review';
   const words = text.split(/(\s+)/u);
   const letters = words.map(word => segmenter ? [...segmenter.segment(word)].map(item => item.segment) : [...word]);
   const count = letters.reduce((total, word) => total + (/^\s*$/u.test(word.join('')) ? 0 : word.length), 0);
@@ -17,12 +16,7 @@ export default function RevealHeading({ as = 'h2', text, accentSuffix = '', clas
 
   useLayoutEffect(() => {
     const element = heading.current;
-    const reveal = () => { element.dataset.revealState = review ? 'review' : 'visible'; };
-    const preference = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!review && preference.matches) {
-      element.dataset.revealState = 'ready';
-      return;
-    }
+    const reveal = () => { element.dataset.revealState = 'visible'; };
     if (appearOnLoad || !('IntersectionObserver' in window)) {
       reveal();
       return;
@@ -36,9 +30,9 @@ export default function RevealHeading({ as = 'h2', text, accentSuffix = '', clas
     }, { rootMargin: '0px 0px -16px 0px' });
     observer.observe(element);
     return () => observer.disconnect();
-  }, [appearOnLoad, review]);
+  }, [appearOnLoad]);
 
-  return <Heading ref={heading} {...props} className={`v2-reveal ${className}`} aria-label={text} data-preview-animation={review ? '' : undefined}>
+  return <Heading ref={heading} {...props} className={`v2-reveal ${className}`} aria-label={text}>
     <span aria-hidden="true">{words.map((word, wordIndex) => {
       if (/^\s*$/u.test(word)) {
         offset += word.length;

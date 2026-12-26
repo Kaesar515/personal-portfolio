@@ -26,7 +26,7 @@ A demo can show iSearch opening the right PDF. How often does it find the right 
 
 I built the interface with React, Vite and Tailwind CSS.
 
-- **Keep the text readable over motion.** The [canvas background](src/components/layout/background/PortfolioFabric.jsx) uses a mask that softens the lines behind the text. Visitors who prefer reduced motion get a static background.
+- **Keep the text readable over motion.** The [canvas background](src/components/layout/background/PortfolioFabric.jsx) uses a mask that softens the lines behind the text. With reduced motion enabled, the background moves more slowly and text travels a shorter distance.
 - **Give long pages a visible reading order.** About and the project pages share a [section timeline](src/components/layout/SectionRail.jsx). It tracks the current section and moves from the left margin to below the header on smaller screens.
 - **Keep each project in one place.** A [project folder](src/content/projects/isearch/) holds the English and German stories, screenshots and metadata. The same data supplies the project card and detail page. Setting `featuredOrder` pins the card to the homepage.
 

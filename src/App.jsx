@@ -33,7 +33,7 @@ function usePageTransition() {
 
   return event => {
     if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey
-      || motionPreference() || typeof document.startViewTransition !== 'function') return;
+      || typeof document.startViewTransition !== 'function') return;
     const link = event.target.closest?.('a[href]');
     if (!link || link.hasAttribute('download') || (link.target && link.target !== '_self')) return;
     const current = new URL(window.location.href);
@@ -88,7 +88,7 @@ function RouteScroll({ main }) {
     const content = main.current;
     if (changedPage && action !== 'POP') content?.focus({ preventScroll: true });
     lastPath.current = pathname;
-    const arrival = changedPage && !motionPreference() && !document.documentElement.classList.contains('v2-route-dissolve')
+    const arrival = changedPage && !document.documentElement.classList.contains('v2-route-dissolve')
       ? content?.animate?.([{ opacity: .76 }, { opacity: 1 }], { duration: 180, easing: 'ease-out' })
       : null;
     // Track scroll while this page is mounted. The next page can clamp scroll
@@ -119,8 +119,7 @@ function AppContent() {
   const main = useRef(null);
   const transitionPage = usePageTransition();
   const projectSlug = pathname.startsWith('/projects/') ? pathname.split('/')[2] : null;
-  const review = import.meta.env.MODE === 'review';
-  useCopyReveal(main, pathname, review);
+  useCopyReveal(main, pathname);
   usePhoneSwipe(main);
 
   useEffect(() => {
@@ -136,7 +135,7 @@ function AppContent() {
   }, [pathname, projectSlug, t, i18n.resolvedLanguage]);
 
   return (
-    <div className="v2-app" data-motion-preview={review ? '' : undefined} onClickCapture={transitionPage}>
+    <div className="v2-app" onClickCapture={transitionPage}>
       <PortfolioFabric homeOpening={pathname === '/'} />
       <a href="#main-content" className="v2-skip">{t('v2.skip', { defaultValue: 'Skip to content' })}</a>
       <Navbar />
