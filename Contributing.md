@@ -35,7 +35,7 @@ Treat every commit, branch, tag, issue, workflow log and uploaded artifact as po
 
 Record release evidence privately. Do not publish credentials or incident details to explain a failed check. A clean scan or successful build is not proof of email delivery, provider configuration or complete removal of older GitHub copies.
 
-The network canvas intentionally retains its original animation and pointer feedback even when the device requests reduced motion. Page-transition and scrolling styles still honor that preference. Verify native browser settings as well as explicit media modes; forcing normal motion alone does not prove the default experience works.
+The network canvas intentionally retains its original animation and pointer feedback even when the device requests reduced motion. Check that text and page fades still play with reduced motion, with less movement for headings, cards and the scroll cue. Verify native browser settings as well as explicit media modes; forcing normal motion alone does not prove the default experience works.
 
 ## Rights and Reporting
 

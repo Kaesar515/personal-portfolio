@@ -18,7 +18,7 @@
 
 Home and project sections use hash links. Each folder in `src/content/projects` supplies metadata, localized card copy, English and German Markdown, and local media. `src/data/projectsData.js` resolves the assets and sorts pinned work by featuredOrder. The detail page places motivation before the gallery and approach and results after it. Bottom navigation follows the full collection order. The iSearch chart reads paired lookup times from the project metadata. Shared interface text comes from `public/locales`.
 
-The canvas background owns its animation/listeners and removes them on cleanup. Reduced-motion preference selects a static rendering path. Gallery content is portalled outside inert background content so keyboard focus can stay in the dialog.
+The canvas background owns its animation/listeners and removes them on cleanup. The reduced-motion setting slows the fabric, shortens text and card movement and keeps long anchor jumps instant. Both builds use the same heading reveals, scroll cues and page fades. Gallery content is portalled outside inert background content so keyboard focus can stay in the dialog.
 
 ## Contact Boundary
 

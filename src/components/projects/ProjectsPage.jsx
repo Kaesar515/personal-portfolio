@@ -48,7 +48,6 @@ export function FeaturedWork() {
   const pointer = usePointerScroll(track, 'x', '.v2-project-card');
   const [edges, setEdges] = useState({ previous: false, next: false });
   const featured = baseProjects.filter(project => Number.isFinite(project.featuredOrder)).sort((left, right) => left.featuredOrder - right.featuredOrder);
-  const review = import.meta.env.MODE === 'review';
 
   function updateEdges() {
     const row = track.current;
@@ -75,7 +74,7 @@ export function FeaturedWork() {
     const width = second.offsetLeft - first.offsetLeft;
     row.scrollBy({
       left: direction * width,
-      behavior: !review && matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      behavior: 'smooth',
     });
   }
 
