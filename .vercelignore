@@ -7,6 +7,7 @@ output
 memory-bank
 tasks
 project-assets
+content-drafts
 v2idea
 documentation
 .codex
@@ -45,3 +46,5 @@ lint*.txt
 !docs/DeploymentGuide.md
 !docs/AssetLicensing.md
 !docs/ThirdPartyNotices.md
+!src/content/projects/*/En.md
+!src/content/projects/*/De.md
