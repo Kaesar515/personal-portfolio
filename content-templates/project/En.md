@@ -1,5 +1,5 @@
-## Context
+## What prompted the project
 
-## What I did
+## How it works
 
-## Decisions and results
+## Results and limitations

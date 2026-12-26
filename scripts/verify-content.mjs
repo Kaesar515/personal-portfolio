@@ -24,30 +24,42 @@ export function verifyContent() {
       check(entry?.status === 'published', 'Keep draft folders outside src/content.');
 
       const project = collection === 'projects';
-      const builtInCopy = { 'personal-portfolio': 'portfolio', 'traffic-simulation': 'traffic' };
-      const legacy = project && Object.hasOwn(builtInCopy, folder.name) && builtInCopy[folder.name] === entry.copyPrefix;
-      check(legacy || !entry.copyPrefix, 'Use localized copy fields for new entries.');
-      if (!legacy) {
-        check(entry.copy?.en, 'Supply English copy.');
-        for (const language of ['en', 'de']) {
-          const copy = entry.copy[language];
-          if (!copy && language === 'de') continue;
-          check(hasText(copy?.title) && hasText(copy?.summary), `Supply a ${language} title and summary.`);
-          if (project) check(hasText(copy?.contribution), `Supply a ${language} contribution.`);
-        }
-        const body = join(path, 'En.md');
-        check(existsSync(body) && hasText(readFileSync(body, 'utf8')), 'Supply a body in En.md.');
+      check(entry.copy?.en, 'Supply English copy.');
+      for (const language of ['en', 'de']) {
+        const copy = entry.copy[language];
+        if (!copy && language === 'de' && !project) continue;
+        check(hasText(copy?.title) && hasText(copy?.summary), `Supply a ${language} title and summary.`);
+        if (project) check(hasText(copy?.contribution), `Supply a ${language} contribution.`);
       }
+      const body = join(path, 'En.md');
+      check(existsSync(body) && hasText(readFileSync(body, 'utf8')), 'Supply a body in En.md.');
 
       if (project) {
+        const german = join(path, 'De.md');
+        check(existsSync(german) && hasText(readFileSync(german, 'utf8')), 'Supply the German project body.');
+        for (const link of entry.links || []) {
+          const local = link.href === '/' || /^\/projects\/[a-z0-9-]+$/.test(link.href);
+          check(hasText(link.en) && hasText(link.de) && hasText(link.href) && (local ||
+            (URL.canParse(link.href) && new URL(link.href).protocol === 'https:')), 'Invalid project link.');
+        }
+        if (entry.benchmark != null) {
+          check(Array.isArray(entry.benchmark) && entry.benchmark.length > 0 && entry.benchmark.every(row =>
+            hasText(row?.en) && hasText(row.de) && Array.isArray(row.times) && row.times.length === 2 &&
+            row.times.every(time => Number.isFinite(time) && time > 0)), 'Supply bilingual labels and two positive lookup times per benchmark.');
+        }
+        if (entry.video) check(/^[a-z0-9-]+\.mp4$/.test(entry.video) && existsSync(join(path, entry.video)), 'Invalid video.');
         check(hasText(entry.category) && hasText(entry.type), 'Supply a category and project type.');
         for (const key of ['technologies', 'tools', 'images']) {
           check(Array.isArray(entry[key]) && entry[key].every(hasText), `Use an array of names for ${key}.`);
         }
+        for (const language of ['en', 'de']) {
+          const captions = entry.copy[language].captions;
+          check(Array.isArray(captions) && captions.length === entry.images.length && captions.every(hasText),
+            'Supply a matching caption for each image in ' + language + '.');
+        }
         if (entry.image != null) check(hasText(entry.image), 'Supply a cover filename or omit image.');
         for (const name of [entry.image, ...entry.images].filter(Boolean)) {
-          check(imageName.test(name) && (existsSync(join(path, name))
-            || (legacy && existsSync(join(root, 'assets', 'images', 'projects', name)))), `Missing or invalid image: ${name}.`);
+          check(imageName.test(name) && existsSync(join(path, name)), `Missing or invalid image: ${name}.`);
         }
         if (entry.githubUrl != null) check(typeof entry.githubUrl === 'string' && URL.canParse(entry.githubUrl)
           && new URL(entry.githubUrl).origin === 'https://github.com', 'Use an HTTPS GitHub URL.');

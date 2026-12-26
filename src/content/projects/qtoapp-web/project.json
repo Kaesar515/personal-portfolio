@@ -1,0 +1,51 @@
+{
+  "status": "published",
+  "category": "personal",
+  "type": "web",
+  "technologies": [
+    "Astro",
+    "TypeScript"
+  ],
+  "tools": [],
+  "githubUrl": "https://github.com/Kaesar515/qtoapp-web",
+  "image": "site-en.webp",
+  "images": [
+    "site-en.webp",
+    "workflow.webp",
+    "site-ar.webp"
+  ],
+  "links": [
+    {
+      "href": "https://qtoapp.de/",
+      "en": "Visit qtoapp.de",
+      "de": "Zu qtoapp.de"
+    },
+    {
+      "href": "/projects/qto",
+      "en": "Explore the app",
+      "de": "Zum App-Projekt"
+    }
+  ],
+  "copy": {
+    "en": {
+      "title": "QtO website",
+      "summary": "An interactive introduction to QtO in four languages.",
+      "contribution": "I built the site and its interactive example, including a right-to-left layout for Arabic.",
+      "captions": [
+        "The English homepage introduces the app.",
+        "The interactive example starts with an unfinished note.",
+        "The Arabic layout reads from right to left."
+      ]
+    },
+    "de": {
+      "title": "QtO-Website",
+      "summary": "Eine interaktive Einführung in QtO auf vier Sprachen.",
+      "contribution": "Ich habe die Website und das interaktive Beispiel entwickelt, einschließlich der Ansicht von rechts nach links für Arabisch.",
+      "captions": [
+        "Die englische Startseite stellt die App vor.",
+        "Das interaktive Beispiel beginnt mit einer unfertigen Notiz.",
+        "Die arabische Seite wird von rechts nach links gelesen."
+      ]
+    }
+  }
+}

@@ -8,6 +8,15 @@ Ali confirms that the personal photographs and original logos are his creations.
 
 Earlier valid license grants are not withdrawn by this change. Keep notices and permissions applicable to the version/material you use. Personal-image, publicity and trademark rights remain distinct from permission to copy code; do not imply endorsement or impersonate the author.
 
+## Project media
+
+The bilingual case studies use the author's project materials. These files illustrate particular versions and do not grant rights to the software or third-party content shown in them.
+
+- iSearch includes the compressed local demonstration without audio, two stills from the recording and the [index report](https://github.com/Kaesar515/iSearch/tree/main/assets). Document excerpts and application marks retain their respective rights.
+- QtO uses [Android screenshots](https://github.com/Kaesar515/QtO/tree/main/docs/screenshots) with the first three displayed together on the card. The companion site shows local renders of [qtoapp-web](https://github.com/Kaesar515/qtoapp-web).
+- RTS-Schedule uses the [two project screenshots](https://github.com/Kaesar515/RTS-Schedule/tree/main/screenshots). SUMO reuses the two approved dashboard captures listed below, including the end-of-run dialog.
+- The portfolio page shows desktop and phone captures of the local V2 homepage.
+
 ## Asset Inventory
 
 | Files | Role | Origin and permission scope |

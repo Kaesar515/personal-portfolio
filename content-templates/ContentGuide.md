@@ -1,10 +1,23 @@
 # Adding a project or article
 
-1. Copy `project` or `article` from this folder into `content-drafts/` for editing. Rename the copy to the intended URL slug, for example `my-project`. Keep the slug stable after publishing.
-2. Fill the English title and summary in the JSON file. For a project, include what you contributed and the relevant technologies. Put the body in `En.md`. Add German copy under `copy.de` and optionally a `De.md` body. English is the fallback when a German translation is absent.
-3. For a project with screenshots, put the image files beside the JSON. Add an optional `image` cover filename and list additional gallery filenames under `images`. The detail and card show a standalone cover when the gallery is empty. An optional `githubUrl` adds the source link. To feature the project on Home, add a unique positive `featuredOrder`.
-4. For an article, add the publication date as `YYYY-MM-DD`.
-5. When the entry is ready, set `status` to `published` and copy the folder into `src/content/projects/` or `src/content/writing/`. The collection and detail route come from the folder automatically.
-6. Run `npm run build`. Preview the card, detail page and images. The build checks filenames, required text, links, dates and publish status. Keep other working drafts in `content-drafts/`.
+Copy the appropriate template to a private folder under `content-drafts/`. Pick a stable lowercase, hyphenated slug. Only move a completed folder into `src/content/projects/` or `src/content/writing/` with status set to `published`. This includes the entry in the local build. Deployment is separate.
 
-Bodies support paragraphs, `##` and `###` headings, and unordered lists. Keep the first item short enough to scan in a listing.
+## Projects
+
+1. Fill in the title, summary and individual contribution under both `copy.en` and `copy.de`. Use `personal` or `university` as the category. The first four technologies appear on the card.
+2. **Pin a project on Home** by adding `"featuredOrder": 1` at the top level of its project.json. Use unique positive integers. Lower numbers appear first. To replace a pin, remove that field from the outgoing entry and reuse its number. No admin interface is needed.
+3. Put images beside the metadata. Set `image` to a cover filename and list gallery filenames in `images`. Supply a matching caption for each image in each language, in order. For tall screenshots, use `"galleryShape": "portrait"` and omit the cover to show the first three screenshots side by side. Use lowercase filenames. Optional local MP4 playback uses `video`. Supply project-specific alternative text and playback labels when adding another recording.
+4. Only set `githubUrl` for a public repository. Optional `links` items have `href`, `en` and `de` fields. Choose HTTPS or an internal project route. Test the actual destinations.
+5. Write En.md and De.md with three level-two headings for motivation, approach and results. These enable the project section navigation when a gallery exists. State the practical goal and learning question before the gallery. Use the contribution on the card to distinguish overall ownership from a specific team role. The iSearch comparison uses its own benchmark data and scope text. Only reuse that chart for matching test conditions.
+
+Before adding another project, read the opening and closing paragraphs together. The first should explain the goal and what the author wanted to learn. The last should show what happened, with enough context to judge the result. In between, use a real decision and the constraint behind it. Give solo work its full scope and separate a team outcome from individual contributions. Check that the same person did the same work in both languages.
+
+The project category is displayed diagonally across the upper-right corner of card images. Check that the main evidence remains visible in both languages.
+
+## Articles
+
+Set a publication date as YYYY-MM-DD. Supply an English title, summary and En.md. Add German copy and De.md for a translated article. The reader falls back to English if German is missing. Check the displayed language before release.
+
+## Preview
+
+Separate blocks with blank lines. The renderer supports paragraphs, level-two and level-three headings and unordered lists. Inline Markdown links are plain text. Run `npm run build` and preview the card, detail page, galleries and both languages. Confirm that every image and recording is appropriate for public display.

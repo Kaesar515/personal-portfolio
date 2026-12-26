@@ -16,7 +16,7 @@ No database, visitor account, global Vercel CLI or paid service is needed to vie
 - `npm run build` writes the frontend to `dist/`.
 - `npm run preview -- --host 127.0.0.1` serves the built frontend and does not create a serverless contact function.
 
-For a local phone review, run `npm run build -- --mode review` followed by `npm run preview -- --mode review --host <private-ip> --port 4180 --strictPort`. Open the printed address from a phone on the same local network. The review build includes labeled example cards and articles.
+For a local phone review, run `npm run build -- --mode review` followed by `npm run preview -- --mode review --host <private-ip> --port 4180 --strictPort`. Open the printed address from a phone on the same local network. Review and release builds use the same project cards and published articles.
 
 Use the address printed by the running server. A free frontend port may differ from Vite's usual default; do not assume a previously started preview is still running.
 

@@ -3,6 +3,9 @@ import { CAMERA, clamp, createFabric, nodeCountForWidth, terrainForSeed } from '
 const BANDS = [.075, .115, .17, .24, .33, .43];
 const DEGREE = Math.PI / 180;
 const DEFAULT_YAW = -.25;
+const POINTER_RADIUS = 48;
+const CONTACT_AIM_DENT = .36;
+const CONTACT_WEIGHT = 1.24;
 const INTERACTIVE = 'button, a, input, select, dialog, header, label, textarea, summary';
 const phoneRestingY = height => Math.min(height * .40, 248);
 
@@ -24,7 +27,7 @@ export function mountFabric(canvas, seed) {
   const terrain = terrainForSeed(seed);
   const waves = [];
   const signals = [];
-  const pointer = { x: 0, y: 0, fabricX: 0, fabricZ: 0, targetX: 0, targetZ: 0, yaw: -.21, pitch: 0, depression: 0, active: false, node: null };
+  const pointer = { x: 0, y: 0, fabricX: 0, fabricZ: 0, targetX: 0, targetZ: 0, yaw: -.21, pitch: 0, depression: 0, strength: 0, active: false, node: null };
   let points = [];
   let edges = [];
   let grid = [];
@@ -42,7 +45,8 @@ export function mountFabric(canvas, seed) {
   let scrollVelocity = 0;
   let pageTravel = 1;
   let paintReady = false;
-  let trackingTouch = false;
+  let touchPosition;
+  let touchTarget;
   let pendingPointer;
   let pointerFieldDirty = true;
   let paintedBounds;
@@ -73,22 +77,25 @@ export function mountFabric(canvas, seed) {
     const dx = pointer.targetX - pointer.fabricX;
     const dz = pointer.targetZ - pointer.fabricZ;
     if (dx || dz) {
-      // Move the existing dent between nodes without jumping at their boundaries.
-      const centerEase = pointer.depression < .01 || Math.abs(dx) + Math.abs(dz) < .015
-        ? 1
-        : 1 - .66 ** pointerFrames;
+      let centerEase = 1;
+      if (pointer.depression >= .01 && Math.abs(dx) + Math.abs(dz) >= .015) {
+        // Nearby points follow quickly. A switch to a distant fold has a bounded step.
+        centerEase = Math.min(1 - .61 ** pointerFrames, .54 * pointerFrames / Math.hypot(dx, dz));
+      }
       pointer.fabricX += dx * centerEase;
       pointer.fabricZ += dz * centerEase;
       pointerFieldDirty = true;
     }
     const depressionEase = 1 - .79 ** pointerFrames;
-    pointer.depression += ((pointer.active && pointer.node !== null ? 1 : 0) - pointer.depression) * depressionEase;
+    pointer.depression += ((pointer.active ? pointer.strength : 0) - pointer.depression) * depressionEase;
     const yaw = pointer.yaw + camera.yaw * DEGREE;
     const pitch = camera.pitch * DEGREE + pointer.pitch;
     const cosine = Math.cos(yaw);
     const sine = Math.sin(yaw);
     const pitchCosine = Math.cos(pitch);
     const pitchSine = Math.sin(pitch);
+    const dentScreenY = 1.04 * pitchCosine - .29 * pitchSine;
+    const dentScreenDepth = 1.04 * pitchSine + .29 * pitchCosine;
     const centerX = width * .50;
     const restingY = phone ? phoneRestingY(height) : height * (mobile ? .49 : .57);
     const centerY = restingY - scrollOffset;
@@ -108,8 +115,8 @@ export function mountFabric(canvas, seed) {
       const ridge = Math.sin(point.ridgeBase + time * .42) * terrain.ridge;
       if (pointerFieldDirty) {
         const distance = Math.hypot(x - pointer.fabricX, z - pointer.fabricZ);
-        point.pointerDent = Math.exp(-distance * distance / .92);
-        point.pointerLight = Math.max(0, 1 - distance * .94);
+        point.pointerDent = Math.exp(-distance * distance / .60);
+        point.pointerLight = Math.max(0, 1 - distance * 1.10);
       }
       const dent = point.pointerDent * pointer.depression * .85;
       let y = fold + ridge - valley - dent;
@@ -130,6 +137,13 @@ export function mountFabric(canvas, seed) {
       const perspective = 1 / (8.2 + rotatedDepth);
       point.px = horizontal * perspective;
       point.py = rotatedY * perspective;
+      // Use a fixed hover offset to aim toward the visible dent without letting
+      // the live deformation shift its own target.
+      const aimOffset = CONTACT_AIM_DENT - dent;
+      const hoverPerspective = 1 / (8.2 + rotatedDepth + aimOffset * dentScreenDepth);
+      point.hoverX = horizontal * hoverPerspective;
+      point.hoverY = (rotatedY + aimOffset * dentScreenY) * hoverPerspective;
+      point.hoverScale = hoverPerspective * 8.2;
       point.size = perspective * 8.2;
       const tint = .27 + .30 * Math.max(0, fold + ridge + .24) + .035 * (3.5 - depth);
       point.highlight = point.pointerLight * pointer.depression;
@@ -166,6 +180,10 @@ export function mountFabric(canvas, seed) {
       const y = (point.py - midY) * verticalScale;
       point.sx = centerX + (x * rollCosine - y * rollSine) * mirrorX;
       point.sy = centerY + (x * rollSine + y * rollCosine) * mirrorY;
+      const hoverX = (point.hoverX - midX) * horizontalScale;
+      const hoverY = (point.hoverY - midY) * verticalScale;
+      point.hx = centerX + (hoverX * rollCosine - hoverY * rollSine) * mirrorX;
+      point.hy = centerY + (hoverX * rollSine + hoverY * rollCosine) * mirrorY;
     }
   }
 
@@ -332,8 +350,17 @@ export function mountFabric(canvas, seed) {
       signal.age += delta;
       if (signal.age * 4.3 >= signal.path.length - 1 + .86) signals.splice(index, 1);
     }
-    if (pendingPointer) {
-      followPointer(pendingPointer.x, pendingPointer.y);
+    if (touchTarget) {
+      // Fill the gaps between touch samples before choosing a point on the mesh.
+      touchPosition ??= touchTarget;
+      const dx = touchTarget.x - touchPosition.x;
+      const dy = touchTarget.y - touchPosition.y;
+      const ease = Math.abs(dx) + Math.abs(dy) < .5 ? 1 : 1 - .52 ** pointerFrames;
+      touchPosition = { x: touchPosition.x + dx * ease, y: touchPosition.y + dy * ease };
+      followPointer(touchPosition);
+      if (ease === 1) touchTarget = undefined;
+    } else if (pendingPointer) {
+      followPointer(pendingPointer);
       pendingPointer = undefined;
     }
     paint(pointerFrames);
@@ -384,29 +411,63 @@ export function mountFabric(canvas, seed) {
     updateScrollRange();
   }
 
-  function closestPoint(screenX, screenY) {
+  function closestPoint(screenX, screenY, anchor, hover = false) {
     let nearest;
-    let distance = 48 ** 2;
+    let bestScore = Infinity;
     for (const point of points) {
-      const current = (point.sx - screenX) ** 2 + (point.sy - screenY) ** 2;
-      if (current >= distance) continue;
+      const screenDistance = ((hover ? point.hx : point.sx) - screenX) ** 2 + ((hover ? point.hy : point.sy) - screenY) ** 2;
+      if (screenDistance >= POINTER_RADIUS ** 2) continue;
+      // Folds can overlap on screen. Prefer following the same part of the mesh
+      // until another part is clearly closer to the mouse.
+      const meshDistance = anchor ? (point.x - anchor.x) ** 2 + (point.z - anchor.z) ** 2 : 0;
+      const depthPenalty = hover ? 36 * clamp((1.2 - point.hoverScale) / .5, 0, 1) : 0;
+      const score = screenDistance + Math.min(144, 24 * meshDistance) + depthPenalty;
+      if (score >= bestScore) continue;
       nearest = point;
-      distance = current;
+      bestScore = score;
     }
     return nearest;
   }
 
-  function followPointer(x, y) {
+  function refineContact(point, x, y) {
+    let distance = (x - point.hx) ** 2 + (y - point.hy) ** 2;
+    let targetX = point.x;
+    let targetZ = point.z;
+    // Refine the chosen fold locally. A nearby projected edge on another fold
+    // must not pull the dent away from the mouse's current patch.
+    for (const id of point.neighbors) {
+      const neighbor = points[id];
+      const dx = neighbor.hx - point.hx;
+      const dy = neighbor.hy - point.hy;
+      const length = dx * dx + dy * dy;
+      if (length < 1) continue;
+      const along = clamp(((x - point.hx) * dx + (y - point.hy) * dy) / length, 0, 1);
+      const candidate = (x - point.hx - dx * along) ** 2 + (y - point.hy - dy * along) ** 2;
+      if (candidate >= distance) continue;
+      const mix = along * neighbor.hoverScale / ((1 - along) * point.hoverScale + along * neighbor.hoverScale);
+      targetX = point.x + (neighbor.x - point.x) * mix;
+      targetZ = point.z + (neighbor.z - point.z) * mix;
+      distance = candidate;
+    }
+    return { x: targetX, z: targetZ, distance: Math.sqrt(distance) };
+  }
+
+  function followPointer({ x, y, overControl = false }) {
     if (!paintReady) return;
-    const near = closestPoint(x, y);
+    const anchor = pointer.active && pointer.node !== null ? points[pointer.node] : undefined;
+    const near = overControl ? undefined : closestPoint(x, y, anchor, true);
     pointer.active = true;
     const previous = pointer.node;
     pointer.node = near?.id ?? null;
     pointer.x = x / width - .5;
     pointer.y = y / height - .5;
+    pointer.strength = 0;
     if (near) {
-      pointer.targetX = near.x;
-      pointer.targetZ = near.z;
+      const contact = refineContact(near, x, y);
+      const proximity = clamp((POINTER_RADIUS - contact.distance) / (POINTER_RADIUS - 16), 0, 1);
+      pointer.strength = proximity * proximity * (3 - 2 * proximity) * CONTACT_WEIGHT;
+      pointer.targetX = contact.x;
+      pointer.targetZ = contact.z;
       if (previous !== near.id && playTime - lastHoverSignal > .18) {
         addSignal(near.id);
         lastHoverSignal = playTime;
@@ -421,11 +482,11 @@ export function mountFabric(canvas, seed) {
 
   window.addEventListener('pointermove', event => {
     if (event.pointerType === 'touch') return;
-    if (event.target.closest?.(INTERACTIVE)) {
-      stopFollowing();
-      return;
-    }
-    pendingPointer = { x: event.clientX, y: event.clientY };
+    pendingPointer = {
+      x: event.clientX,
+      y: event.clientY,
+      overControl: Boolean(event.target.closest?.(INTERACTIVE)),
+    };
   }, options);
   window.addEventListener('pointerout', event => {
     if (event.pointerType !== 'touch' && !event.relatedTarget) stopFollowing();
@@ -441,8 +502,9 @@ export function mountFabric(canvas, seed) {
     addSignal(near.id);
   }, options);
   function endTouch() {
-    if (trackingTouch) stopFollowing();
-    trackingTouch = false;
+    if (touchPosition || touchTarget) stopFollowing();
+    touchPosition = undefined;
+    touchTarget = undefined;
   }
 
   // Pointer events are canceled when native scrolling begins. Passive touch
@@ -450,14 +512,15 @@ export function mountFabric(canvas, seed) {
   window.addEventListener('touchstart', event => {
     endTouch();
     if (event.touches.length !== 1 || event.target.closest?.(INTERACTIVE)) return;
-    trackingTouch = true;
     const { clientX, clientY } = event.touches[0];
-    pendingPointer = { x: clientX, y: clientY };
+    pendingPointer = undefined;
+    touchPosition = { x: clientX, y: clientY };
+    touchTarget = touchPosition;
   }, options);
   window.addEventListener('touchmove', event => {
-    if (!trackingTouch) return;
+    if (!touchPosition || event.touches.length !== 1) return;
     const { clientX, clientY } = event.touches[0];
-    pendingPointer = { x: clientX, y: clientY };
+    touchTarget = { x: clientX, y: clientY };
   }, options);
   window.addEventListener('touchend', endTouch, options);
   window.addEventListener('touchcancel', endTouch, options);

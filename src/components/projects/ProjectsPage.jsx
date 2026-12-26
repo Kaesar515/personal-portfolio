@@ -8,13 +8,17 @@ import { usePointerScroll } from '../layout/pointerScroll';
 function ProjectCard({ project }) {
   const [imageIndex, setImageIndex] = useState(0);
   const { t, i18n } = useTranslation();
-  const { title, summary, contribution } = projectText(project, i18n.resolvedLanguage, t);
-  const images = project.images.length ? project.images : project.image ? [project.image] : [];
+  const { title, summary, contribution, captions } = projectText(project, i18n.resolvedLanguage, t);
+  const strip = project.galleryShape === 'portrait' && !project.image && project.images.length >= 3;
+  const images = [...new Set([project.image, ...project.images].filter(Boolean))];
   const path = `/projects/${project.slug}`;
   const changeImage = step => setImageIndex(index => (index + step + images.length) % images.length);
 
   return <article className="v2-surface v2-project-card">
-    {images.length > 0 && <div className="v2-project-media">
+    <span className={images.length ? 'project-ribbon' : 'project-badge'}>{t('projectStory.' + project.category)}</span>
+    {strip ? <div className="v2-project-strip">
+      {images.slice(0, 3).map((src, i) => <img key={src} src={src} loading="lazy" alt={captions[i]} />)}
+    </div> : images.length > 0 && <div className="v2-project-media">
       <img src={images[imageIndex]} loading="lazy" alt={t('projects.screenshotAlt', { title, number: imageIndex + 1 })} />
       {images.length > 1 && <>
         <button type="button" className="v2-media-prev" aria-label={t('projects.prevImageAria')} onClick={() => changeImage(-1)}>‹</button>
@@ -22,14 +26,13 @@ function ProjectCard({ project }) {
       </>}
     </div>}
     <div className="v2-card-copy">
-      <p className="v2-eyebrow">{t(`v2.${project.category}`, { defaultValue: project.category })}</p>
       <h3><Link className="v2-card-project-link" to={path}>{title}</Link></h3>
       <p>{summary}</p>
       {contribution && <p><strong>{t('v2.contributionLabel')}</strong> {contribution}</p>}
       <ul className="v2-tags">{project.technologies.slice(0, 4).map(tool => <li key={tool}>{tool}</li>)}</ul>
       <div className="v2-card-actions">
-        {project.githubUrl && <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">{t('v2.viewCode')} ↗</a>}
-        <Link to={path}>{t('v2.readProject')} →</Link>
+        {project.githubUrl && <a className="v2-button" href={project.githubUrl} target="_blank" rel="noopener noreferrer">{t('v2.viewCode')} ↗</a>}
+        <Link className="v2-button" to={path}>{t('v2.readProject')} →</Link>
       </div>
     </div>
   </article>;
@@ -42,7 +45,6 @@ export function FeaturedWork() {
   const [edges, setEdges] = useState({ previous: false, next: false });
   const featured = baseProjects.filter(project => Number.isFinite(project.featuredOrder)).sort((left, right) => left.featuredOrder - right.featuredOrder);
   const review = import.meta.env.MODE === 'review';
-  const exampleProjects = review ? featured.slice(0, 2) : [];
 
   function updateEdges() {
     const row = track.current;
@@ -95,12 +97,8 @@ export function FeaturedWork() {
       browse(event.key === 'ArrowRight' ? 1 : -1);
     }}>
       {arrow(-1, edges.previous)}
-      <div className="v2-featured-track" data-neighbors={featured.length + exampleProjects.length > 2 ? '' : undefined} ref={track} onScroll={updateEdges}>
+      <div className="v2-featured-track" data-neighbors={featured.length > 2 ? '' : undefined} ref={track} onScroll={updateEdges}>
         {featured.map(project => <ProjectCard key={project.slug} project={project} />)}
-        {exampleProjects.map((project, index) => <article key={`preview-${project.slug}`} className="v2-surface v2-project-card" data-review-card>
-          {project.image && <div className="v2-project-media"><img src={project.image} alt="" loading="lazy" /></div>}
-          <div className="v2-card-copy"><p className="v2-eyebrow">{t('v2.reviewCard')}</p><h3>{t('v2.reviewCard')} {index + 1}</h3></div>
-        </article>)}
       </div>
       {arrow(1, edges.next)}
     </div>}
@@ -109,8 +107,16 @@ export function FeaturedWork() {
 
 export default function ProjectsPage() {
   const { t } = useTranslation();
+  const [category, setCategory] = useState('all');
+  const projects = baseProjects.filter(p => category === 'all' || p.category === category);
   return <section className="v2-page">
     <div className="v2-page-heading" data-fabric-text><RevealHeading as="h1" text={t('v2.projectsTitle')} /><p>{t('v2.projectsIntro')}</p></div>
-    <div className="v2-projects-grid">{baseProjects.map(project => <ProjectCard key={project.slug} project={project} />)}</div>
+    <div className="project-filters" role="group" aria-label={t('v2.projects')}>
+      {['all', 'personal', 'university'].map(key =>
+        <button className="v2-button" type="button" key={key} aria-pressed={category === key} onClick={() => setCategory(key)}>
+          {t('projectStory.' + key)}
+        </button>)}
+    </div>
+    <div className="v2-projects-grid">{projects.map(project => <ProjectCard key={project.slug} project={project} />)}</div>
   </section>;
 }

@@ -6,18 +6,23 @@
 
 | Path | Content |
 | --- | --- |
-| `/` | Home, About, Projects and Contact sections |
+| `/` | Home with selected work, About, Writing and Contact |
+| `/projects` | Filterable project collection |
+| `/about`, `/contact` | Biography and contact form |
+| `/writing`, `/writing/:slug` | Writing index and article |
 | `/projects/:slug` | Project detail and gallery |
 | `/impressum` | Legal Notice |
 | `/privacy` | Privacy information |
-| `/quick-contact` | Direct social-profile and email links |
+| `/quick-contact` | AJ contact card with a QR code and links to LinkedIn, GitHub, email and Home |
 | Other paths | Not-found view |
 
-Home sections use hash links such as `/#about` and `/#contact`. They are not separate page routes. Project metadata lives in `src/data/projectsData.js`; translated content is served from `public/locales/en/translation.json` and its German equivalent.
+Home and project sections use hash links. Each folder in `src/content/projects` supplies metadata, localized card copy, English and German Markdown, and local media. `src/data/projectsData.js` resolves the assets and sorts pinned work by featuredOrder. The detail page places motivation before the gallery and approach and results after it. Bottom navigation follows the full collection order. The iSearch chart reads paired lookup times from the project metadata. Shared interface text comes from `public/locales`.
 
 The canvas background owns its animation/listeners and removes them on cleanup. Reduced-motion preference selects a static rendering path. Gallery content is portalled outside inert background content so keyboard focus can stay in the dialog.
 
 ## Contact Boundary
+
+Quick Contact displays a static local asset, `public/quick-contact-qr.svg`. It encodes `https://aliajib.com/quick-contact` directly. If the destination changes, regenerate the symbol and verify the decoded URL on desktop and phone layouts. Editing its SVG title alone does not change the encoded destination.
 
 `ContactPage.jsx` collects fields and a challenge token. It sends JSON to `/api/send-message`. `src/lib/contact-validation.js` defines limits shared with the form and normalizes server input before any provider call.
 
@@ -48,7 +53,7 @@ Only a literal successful verification result permits email sending. Each provid
 
 Only public `VITE_*` settings belong in the frontend. Server secrets are read at request time and remain server-only. Both adapters must preserve the same input/escaping/reply-address invariants; backend regressions exercise both with intercepted providers.
 
-Translations and project HTML descriptions are trusted maintainer-controlled content. A new content source would require a separate trust/validation review. Existing legal pages describe this portfolio's operator/providers and must be replaced with accurate information by anyone adapting the site.
+The project renderer displays localized text, headings and lists without interpreting HTML. The build checks media filenames, matching caption counts and project link formats. A new content source would require a separate trust/validation review. Existing legal pages describe this portfolio's operator/providers and must be replaced with accurate information by anyone adapting the site.
 
 Quick Contact and social links are ordinary public navigation. They do not embed social feeds or provide access control. External email hosting/provider retention, account settings and contractual arrangements are not enforced by this application.
 

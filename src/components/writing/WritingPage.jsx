@@ -7,23 +7,12 @@ import RevealHeading from '../layout/RevealHeading';
 import { usePointerScroll } from '../layout/pointerScroll';
 
 const articles = contentEntries('writing').sort((left, right) => right.entry.date.localeCompare(left.entry.date));
-const examples = import.meta.env.MODE === 'review' ? [1, 2, 3, 4, 5, 6].map(number => ({
-  slug: `review-article-${number}`,
-  review: true,
-  entry: {
-    copy: {
-      en: { title: `Sample article ${number}`, summary: 'Empty article for layout review.' },
-      de: { title: `Beispielartikel ${number}`, summary: 'Leerer Artikel zur Layout-Vorschau.' },
-    },
-  },
-})) : [];
-
 function useWriting() {
   const { t, i18n } = useTranslation();
   const language = i18n.resolvedLanguage || 'en';
   return {
     t, language,
-    entries: [...articles, ...examples.filter(example => !articles.some(article => article.slug === example.slug))],
+    entries: articles,
     labels: item => item.entry.copy[language] || item.entry.copy.en,
   };
 }
@@ -61,7 +50,7 @@ export function WritingTeaser() {
   }
 
   if (!entries.length) return <div className="v2-surface v2-teaser">
-    <p>{t('v2.writingIntro')}</p>
+    <p>{t('v2.writingEmptyIntro')}</p>
     {archive}
   </div>;
 
@@ -84,7 +73,7 @@ export default function WritingPage() {
     <Link className="v2-text-link" to="/writing">← {t('v2.backWriting')}</Link>
     <RevealHeading key={slug} as="h1" data-fabric-text text={article ? labels(article).title : t('v2.articleNotFound')} />
     <div className="v2-surface v2-teaser">
-      {article?.review ? <p>{labels(article).summary}</p> : article
+      {article
         ? <ContentText source={contentText(article.directory, language)} />
         : <p>{t('v2.articleNotFoundIntro')}</p>}
     </div>
@@ -92,7 +81,7 @@ export default function WritingPage() {
 
   return <section className="v2-page v2-reading">
     <RevealHeading as="h1" data-fabric-text text={t('v2.writingTitle')} />
-    <p data-fabric-text>{t('v2.writingIntro')}</p>
+    {entries.length > 0 && <p data-fabric-text>{t('v2.writingIntro')}</p>}
     {entries.length ? <WritingList entries={entries} labels={labels} /> : <div className="v2-surface v2-teaser">
       <h2>{t('v2.writingEmpty')}</h2>
       <p>{t('v2.writingEmptyIntro')}</p>

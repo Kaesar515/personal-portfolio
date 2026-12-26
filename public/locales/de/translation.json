@@ -111,55 +111,6 @@
     "viewCodeAria": "Code für {{title}} ansehen",
     "readMoreAria": "Mehr über {{title}} lesen"
   },
-  "projectDetails": {
-    "personal-portfolio": {
-      "title": "Persönliches Portfolio",
-      "description": "Ein selbst initiiertes Portfolio-Projekt, das von Grund auf mit Webtechnologien entwickelt wurde und Problemlösungsfähigkeiten sowie Programmierkenntnisse in Linux- und Windows-Umgebungen demonstriert.",
-      "detail": {
-        "longDescription": "<span class=\"font-bold\">Rolle:</span> Full-Stack-Entwickler | Eigeninitiiertes Projekt<br><br>Dieses persönliche Portfolio wurde vollständig von mir unter Verwendung von Webtechnologien und meiner praktischen Erfahrung mit Linux- und Windows-Umgebungen entwickelt. Ich habe mich nicht auf externe Vorlagen oder Frameworks verlassen – stattdessen habe ich logisches Denken, Problemlösungsfähigkeiten und gesunden Menschenverstand, geprägt durch meinen Hintergrund in der Programmierung (C und Python), genutzt, um jeden Teil dieser Website zu entwerfen und zu implementieren. Ich habe auch KI-gestützte Werkzeuge wie Vibe Coding und Gemini für Vorschläge, Debugging und Produktivitätssteigerungen verwendet.<br><br>Besonderes Augenmerk wurde auch auf Sicherheitspraktiken gelegt, einschließlich der Implementierung eines sicheren Kontaktformulars mit Backend-Verarbeitung, Spam-Schutz durch hCaptcha und Eingabebereinigung.<br><br><a href=\"https://github.com/Kaesar515/personal-portfolio\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-[#00e1ff] hover:text-[#00f2ff] transition-colors duration-300 cursor-pointer inline-flex items-center\">Code ansehen → <svg class=\"inline-block w-6 h-6 ml-1\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path fill-rule=\"evenodd\" d=\"M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.137 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z\" clip-rule=\"evenodd\" /></svg></a>",
-        "features": [
-          "Entwicklung der Seitenstruktur mit <span class='font-bold'>HTML5</span> und <span class='font-bold'>React.js</span>, gestylt mit <span class='font-bold'>Tailwind CSS</span> und erstellt mit <span class='font-bold'>Vite</span>.",
-          "Entwurf und Implementierung eines <span class='font-bold'>interaktiven, canvas-basierten Hintergrunds</span> mit dynamischen Knoten, die auf Benutzerinteraktion reagieren.",
-          "Anwendung von Kenntnissen in <span class='font-bold'>DOM-Manipulation</span>, <span class='font-bold'>Event-Handling</span> und der <span class='font-bold'>Canvas API</span> zur Erstellung flüssiger Animationen.",
-          "Erstellung eines vollständig <span class='font-bold'>responsiven Designs</span> von Grund auf nach Mobile-First-Prinzipien, mit flexiblen Rastern und nahtlosen UI/UX-Übergängen, inspiriert von neuronalen Netzwerkstrukturen.",
-          "Eigenständige Entwicklung aller Funktionen bei gleichzeitiger Verwaltung der Entwicklungsumgebung auf <span class='font-bold'>Linux</span> und <span class='font-bold'>Windows</span>.",
-          "Verwendung von <span class='font-bold'>Git</span> zur Versionskontrolle und konsistenten Projektverfolgung.",
-          "Anwendung strukturierter Logik und Argumentation, inspiriert durch meinen Programmierhintergrund, zur Organisation des Codes und zur Lösung von Implementierungsherausforderungen.",
-          "Implementierung eines <span class='font-bold'>sicheren Kontaktformulars</span> mittels einer serverseitigen Funktion, Umgebungsvariablen für Geheimnisse, Eingabebereinigung (zur Verhinderung gängiger Injection-Exploits) und <span class='font-bold'>hCaptcha</span>-Spam-Schutz."
-        ],
-        "challenges": [
-          "Sicherstellung, dass <span class='font-bold'>komplexe Canvas-Animationen</span> auf Desktop- und Mobilgeräten reibungslos laufen.",
-          "Erreichen eines <span class='font-bold'>responsiven und zugänglichen Designs</span> mit intuitiver Benutzerinteraktion.",
-          "Optimierung von <span class='font-bold'>Leistung und Rendering</span> durch <span class='text-[#00e1ff]'>requestAnimationFrame</span> und effiziente Handhabung von Assets."
-        ]
-      }
-    },
-    "traffic-simulation": {
-      "title": "Java-basiertes Verkehrssimulationssystem mit SUMO-Integration",
-      "description": "Im Rahmen eines Universitätsprojekts wurde ein Verkehrssimulationssystem auf Basis von Java und SUMO (Simulation of Urban Mobility) entwickelt. Das Ziel war es, eine strukturierte Anwendung zu entwerfen, die eine laufende Simulation kontrolliert, steuert und performant mit ihr interagiert.",
-      "detail": {
-        "longDescription": "<span class=\"font-bold\">Rolle:</span> Backend- & API-Architektur | Nebenläufigkeit & Performance | Teamprojekt (5 Personen)<br><br>Im Rahmen eines Universitätsprojekts wurde ein Verkehrssimulationssystem auf Basis von Java und SUMO (Simulation of Urban Mobility) entwickelt. Ziel war es, eine strukturierte Anwendung zu entwerfen, die eine laufende Simulation kontrolliert, steuert und performant mit ihr interagiert.<br><br>Das Projekt wurde im Team aus fünf Personen umgesetzt und mit einer sehr guten Bewertung abgeschlossen.<br><br><span class=\"font-bold italic\">Die erfolgreiche Umsetzung war nur durch klare Aufgabenverteilung, strukturierte Zusammenarbeit und die kombinierte Leistung aller Teammitglieder möglich.</span><br><br><a href=\"https://github.com/lilsemy/SUMO_Group4\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-[#00e1ff] hover:text-[#00f2ff] transition-colors duration-300 cursor-pointer inline-flex items-center\">Code ansehen → <svg class=\"inline-block w-6 h-6 ml-1\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path fill-rule=\"evenodd\" d=\"M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.137 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z\" clip-rule=\"evenodd\" /></svg></a>",
-        "features": [
-          "Konzeption und Implementierung einer <span class='font-bold'>API-Wrapper-Schicht</span> zur Abstraktion der Kommunikation zwischen der Java-Anwendung und der SUMO-Simulation",
-          "Entwicklung strukturierter <span class='font-bold'>OOP-basierter Klassen</span>, um Simulationsbefehle, Zustandsverwaltung und Datenzugriffe sauber zu kapseln",
-          "Implementierung eines <span class='font-bold'>thread-sicheren Snapshot-Mechanismus</span>, um konsistente Zustände ohne Blockierung der laufenden Simulation zu gewährleisten",
-          "Optimierung der <span class='font-bold'>Performance</span> durch Reduktion von Race Conditions und Minimierung unnötiger Synchronisation",
-          "Unterstützung bei der Integration von <span class='font-bold'>Backend-Logik und UI-Komponenten</span>",
-          "Mitwirkung an <span class='font-bold'>Architekturentscheidungen</span>, Code-Strukturierung und organisatorischer Teamkoordination"
-        ],
-        "challenges": [
-          "Sicherstellung von Thread-Sicherheit bei gleichzeitiger Wahrung der Systemperformance",
-          "Entwurf klarer Abstraktionsschichten zur Vermeidung enger Kopplung zwischen Simulationslogik und Anwendungscode",
-          "Synchronisation von Zustandsdaten in einer nebenläufigen Umgebung",
-          "Strukturierte Zusammenarbeit in einem technisch anspruchsvollen Teamprojekt"
-        ],
-        "imageDescriptions": [
-          "Programm-Dashboard",
-          "Beenden des Programms"
-        ]
-      }
-    }
-  },
   "projectDetail": {
     "notFound": "Projekt nicht gefunden",
     "backButton": "← Zurück zu den Projekten",
@@ -218,9 +169,8 @@
   },
   "quickContact": {
     "title": "Schnellkontakt",
-    "back": "Zurück zum Portfolio",
     "email": "E-Mail",
-    "qrCaption": "Für den Schnellkontakt scannen"
+    "website": "Website"
   },
   "v2": {
     "home": "Startseite",
@@ -249,16 +199,12 @@
     "exploreWriting": "Texte entdecken",
     "contactTitle": "Eine Idee oder eine Frage?",
     "contactIntro": "Ein Projekt, eine Frage oder ein Gespräch – ich freue mich auf den Austausch.",
-    "projectsTitle": "Projekte im Detail.",
-    "projectsIntro": "Worum es im Projekt geht, was ich beigetragen habe und was ich dabei gelernt habe.",
+    "projectsTitle": "Projekte",
+    "projectsIntro": "Was ich entwickelt und ausprobiert habe und was ich heute anders machen würde.",
     "university": "Hochschulprojekt",
     "personal": "Eigenes Projekt",
     "software": "Software",
     "web": "Web",
-    "trafficTitle": "Verkehrssimulation mit Java & SUMO",
-    "trafficSummary": "Simulationslogik, eine Java-Oberfläche und ein Verkehrsnetz im Zusammenspiel.",
-    "portfolioTitle": "Mein persönliches Portfolio",
-    "portfolioSummary": "Eine mehrsprachige Website für meine Projekte, meinen Hintergrund und Kontaktmöglichkeiten.",
     "aboutPageTitle": "Die Person hinter den Projekten.",
     "focus": "Aktueller Fokus",
     "focusTitle": "Praxis & Informatik",
@@ -277,42 +223,32 @@
     "problem": "Die Aufgabe",
     "contribution": "Mein Beitrag",
     "decisions": "Entscheidungen & Belege",
-    "trafficProblem": "Eine Verkehrssimulation verbindet mehrere Teile: Straßennetz, Simulationslogik und eine Oberfläche zum Beobachten des Ablaufs. Das Hochschulprojekt verband Java mit SUMO.",
-    "trafficContribution": "Im Hochschulteam habe ich am Wrapper zwischen Java und SUMO, an der Verwaltung des Simulationszustands und an der Einbindung in die Oberfläche mitgearbeitet.",
-    "portfolioProblem": "Die Website führt meinen Hintergrund, meine Projekte und Kontaktinformationen auf Englisch und Deutsch zusammen.",
-    "portfolioContribution": "Ich habe das Portfolio mit React und Tailwind CSS gestaltet und entwickelt – mit Navigation, Projektdarstellung, Übersetzungen und Kontaktmöglichkeiten.",
     "source": "Quellcode ansehen",
     "contactPageTitle": "Lass uns sprechen.",
     "emailLink": "E-Mail schreiben",
     "quickSubtitle": "In Kontakt bleiben.",
     "quickEmail": "E-Mail",
     "quickBack": "Zur Startseite",
-    "qrLabel": "QR-Code zum Weitergeben",
+    "qrLabel": "QR-Code für die Kontaktdaten von Ali Ajib auf aliajib.com/quick-contact",
     "notFound": "Seite nicht gefunden.",
     "viewCode": "Quellcode",
     "readProject": "Projekt ansehen",
     "contributionLabel": "Mein Beitrag",
-    "trafficFocus": "Java/SUMO-Integration, Verwaltung des Simulationszustands und Abstimmung mit der Oberfläche.",
-    "portfolioFocus": "Eigenständige Gestaltung und Entwicklung, Sprachverwaltung und Kontaktablauf.",
     "previousProject": "Vorheriges Projekt",
     "nextProject": "Nächstes Projekt",
     "browseProjects": "Ausgewählte Projekte durchsehen",
     "browseWriting": "Artikel durchsehen",
     "previousItem": "Vorherige Projektkarte",
     "nextItem": "Nächste Projektkarte",
-    "reviewCard": "Testkarte",
     "backTop": "Nach oben",
     "writingEmpty": "Noch keine Texte veröffentlicht.",
-    "writingEmptyIntro": "Hier teile ich gelegentlich Notizen, Ideen und Erfahrungen, sobald sie bereit sind.",
+    "writingEmptyIntro": "Hier erscheinen nach und nach meine Notizen und Artikel.",
     "languagesText": "Ich spreche Arabisch, Deutsch, Englisch und Serbisch.",
     "volunteeringText": "Neben meinem Studium engagiere ich mich ehrenamtlich als Turntrainer für Mädchen im Alter von 9 bis 12 Jahren.",
-    "trafficDecision": "Der Java/SUMO-Wrapper trennt Simulationsbefehle vom Rest der Anwendung. Ein thread-sicherer Snapshot-Mechanismus übergibt einen konsistenten Simulationszustand an die Oberfläche.",
-    "portfolioDecision": "Das Portfolio verbindet Sprachverwaltung, einen interaktiven Canvas und einen Kontaktdienst in einer responsiven Website.",
     "projectPosition": "{{current}} / {{total}}",
     "timelineLabel": "Auf dieser Seite",
     "location": "Informatik in Frankfurt",
     "navigation": "Hauptnavigation",
-    "language": "Sprache",
     "footerLinks": "Links im Seitenfuß",
     "timelineHome": "Übersicht",
     "timelineProjects": "Projekte",
@@ -322,6 +258,37 @@
     "notFoundIntro": "Diese Seite ist nicht verfügbar. Du kannst zur Startseite zurückkehren oder die Projekte ansehen.",
     "backHome": "Zur Startseite",
     "articleNotFound": "Text nicht gefunden",
-    "articleNotFoundIntro": "Dieser Text ist nicht verfügbar. Unter Texte findest du die veröffentlichten Beiträge."
+    "articleNotFoundIntro": "Dieser Beitrag ist nicht verfügbar."
+  },
+  "projectStory": {
+    "all": "Alle Projekte",
+    "personal": "Privat",
+    "university": "Uni",
+    "sections": [
+      "Überblick",
+      "Motivation",
+      "Medien",
+      "Umsetzung",
+      "Ergebnis"
+    ],
+    "short": [
+      "Überblick",
+      "Idee",
+      "Medien",
+      "Ansatz",
+      "Ergebnis"
+    ],
+    "demo": "Lokale Version · 2:01 · Ohne Ton",
+    "open": "Video öffnen",
+    "description": "Die Aufnahme zeigt die Dateinamensuche, ein Katzenfoto als Bildtreffer und passende Textstellen in PDFs. Danach sind die Einstellungen für Suche und KI-Assistenten zu sehen.",
+    "previous": "Zurück",
+    "next": "Weiter",
+    "play": "Demo starten",
+    "film": "Die Suche im Video",
+    "more": "Mehr zum Projekt",
+    "timing": "Suchdauer im Median",
+    "faster": "Schneller",
+    "scope": "1.000 erzeugte Textdateien, 30 Messungen je Aufgabe, beide Indizes bereits geöffnet. Kürzere Balken bedeuten schnellere Abfragen. Indexaufbau, Anzeige und KI-Suche sind nicht enthalten. Die beiden Systeme greifen unterschiedlich auf ihre Datenbanken zu.",
+    "windows": "Windows-Suche"
   }
 }

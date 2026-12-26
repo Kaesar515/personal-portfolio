@@ -1,28 +1,44 @@
 {
   "status": "published",
-  "copyPrefix": "portfolio",
-  "featuredOrder": 2,
   "category": "personal",
   "type": "web",
   "technologies": [
-    "React.js",
+    "React",
     "Vite",
     "Tailwind CSS",
-    "HTML5",
-    "CSS3",
-    "JavaScript",
-    "Canvas API",
-    "Git"
+    "Node.js"
   ],
-  "tools": [
-    "VS Code",
-    "Linux",
-    "Windows",
-    "Cursor",
-    "Mobile Dev Environment",
-    "Gemini AI API"
+  "tools": [],
+  "image": "desktop.webp",
+  "images": [
+    "desktop.webp",
+    "phone.webp"
   ],
-  "githubUrl": "https://github.com/Kaesar515/personal-portfolio",
-  "image": "homepp.jpg",
-  "images": []
+  "links": [
+    {
+      "href": "/",
+      "en": "View homepage",
+      "de": "Zur Startseite"
+    }
+  ],
+  "copy": {
+    "en": {
+      "title": "Personal portfolio",
+      "summary": "A bilingual home for my software projects and the decisions behind them.",
+      "contribution": "I designed the site, built the contact form and its server endpoint, and took the site live.",
+      "captions": [
+        "The portfolio homepage on desktop.",
+        "The compact navigation and portrait on a phone."
+      ]
+    },
+    "de": {
+      "title": "Persönliches Portfolio",
+      "summary": "Eine zweisprachige Website für meine Projekte und die Entscheidungen dahinter.",
+      "contribution": "Vom Entwurf bis zur Veröffentlichung habe ich die Website selbst entwickelt, einschließlich der serverseitigen Verarbeitung des Kontaktformulars.",
+      "captions": [
+        "Die Startseite auf einem großen Bildschirm.",
+        "Die kompakte Navigation und das Porträt auf dem Smartphone."
+      ]
+    }
+  }
 }

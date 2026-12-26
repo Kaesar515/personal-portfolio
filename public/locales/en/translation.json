@@ -111,55 +111,6 @@
     "viewCodeAria": "View code for {{title}}",
     "readMoreAria": "Read more about {{title}}"
   },
-  "projectDetails": {
-    "personal-portfolio": {
-      "title": "Personal Portfolio",
-      "description": "A self-initiated portfolio project developed from scratch using web technologies, demonstrating problem-solving skills and programming expertise in both Linux and Windows environments.",
-      "detail": {
-        "longDescription": "<span class=\"font-bold\">Role:</span> Full-Stack Developer | Self-Initiated Project<br><br>This personal portfolio was fully developed by me using web technologies and my practical experience with Linux and Windows environments. I didn't rely on external templates or frameworks — instead, I used logical thinking, problem-solving skills, and common sense shaped by my background in programming (C and Python) to design and implement every part of this website. I also made use of AI-assisted tools such as Vibe Coding and Gemini for suggestions, debugging, and productivity boosts.<br><br>Attention was also given to security practices, including implementing a secure contact form featuring backend processing, spam prevention via hCaptcha, and input sanitization.<br><br><a href=\"https://github.com/Kaesar515/personal-portfolio\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-[#00e1ff] hover:text-[#00f2ff] transition-colors duration-300 cursor-pointer inline-flex items-center\">View the code → <svg class=\"inline-block w-6 h-6 ml-1\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path fill-rule=\"evenodd\" d=\"M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.137 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z\" clip-rule=\"evenodd\" /></svg></a>",
-        "features": [
-          "Developed the site structure using <span class='font-bold'>HTML5</span> and <span class='font-bold'>React.js</span>, styled with <span class='font-bold'>Tailwind CSS</span>, and built with <span class='font-bold'>Vite</span>.",
-          "Designed and implemented an <span class='font-bold'>interactive canvas-based background</span> with dynamic nodes responsive to user interaction.",
-          "Applied knowledge of <span class='font-bold'>DOM manipulation</span>, <span class='font-bold'>event handling</span>, and the <span class='font-bold'>Canvas API</span> to create smooth animations.",
-          "Built a fully <span class='font-bold'>responsive design</span> from scratch using mobile-first principles, flexible grids, and smooth UI/UX transitions, inspired by neural network structures.",
-          "Developed all features independently while managing the development environment on both <span class='font-bold'>Linux</span> and <span class='font-bold'>Windows</span>.",
-          "Used <span class='font-bold'>Git</span> for version control and consistent project tracking.",
-          "Applied structured logic and reasoning, inspired by my programming background, to organize the code and solve implementation challenges.",
-          "Implemented a <span class='font-bold'>secure contact form</span> using a serverless backend function, environment variables for secrets, input sanitization (preventing common injection exploits), and <span class='font-bold'>hCaptcha</span> spam protection."
-        ],
-        "challenges": [
-          "Made <span class='font-bold'>complex canvas animations</span> run smoothly across both desktop and mobile devices.",
-          "Achieved a <span class='font-bold'>responsive and accessible design</span> with intuitive user interaction.",
-          "Optimized <span class='font-bold'>performance and rendering</span> using <span class='text-[#00e1ff]'>requestAnimationFrame</span> and efficient asset handling."
-        ]
-      }
-    },
-    "traffic-simulation": {
-      "title": "Java-Based Traffic Simulation System (SUMO Integration)",
-      "description": "A university project focused on building a traffic simulation system using Java and SUMO. The objective was to design a structured application capable of controlling and interacting with a live traffic simulation while maintaining performance, modularity, and clean architecture.",
-      "detail": {
-        "longDescription": "<span class=\"font-bold\">Role:</span> Backend & API Architecture | Concurrency & Performance | Team Project (5 members)<br><br>This university project focused on building a traffic simulation system using Java and SUMO. The objective was to design a structured application capable of controlling and interacting with a live traffic simulation while maintaining performance, modularity, and clean architecture.<br><br>The system was developed collaboratively in a team of five, combining backend logic, UI components, simulation control, and performance optimization. The project was completed with a very strong evaluation.<br><br><span class=\"font-bold italic\">The final result was only possible through structured teamwork, clear task distribution, and the combined effort of all five team members.</span><br><br><a href=\"https://github.com/lilsemy/SUMO_Group4\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-[#00e1ff] hover:text-[#00f2ff] transition-colors duration-300 cursor-pointer inline-flex items-center\">View the code → <svg class=\"inline-block w-6 h-6 ml-1\" fill=\"currentColor\" viewBox=\"0 0 24 24\"><path fill-rule=\"evenodd\" d=\"M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.17 6.839 9.49.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.604-3.369-1.34-3.369-1.34-.454-1.156-1.11-1.464-1.11-1.464-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.203 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.137 20.167 22 16.418 22 12c0-5.523-4.477-10-10-10z\" clip-rule=\"evenodd\" /></svg></a>",
-        "features": [
-          "Designed and implemented the <span class='font-bold'>API wrapper layer</span> to abstract communication between the Java application and the SUMO simulation engine",
-          "Built structured <span class='font-bold'>OOP-based classes</span> to encapsulate simulation commands, state handling, and data management",
-          "Implemented a <span class='font-bold'>thread-safe snapshot mechanism</span> to ensure consistent state updates without blocking simulation execution",
-          "Optimized <span class='font-bold'>performance</span> by minimizing race conditions and reducing unnecessary synchronization overhead",
-          "Contributed to <span class='font-bold'>UI integration</span> and system coordination to ensure smooth interaction between backend logic and frontend components",
-          "Participated in <span class='font-bold'>architectural discussions</span>, task organization, and structured team collaboration"
-        ],
-        "challenges": [
-          "Maintaining simulation responsiveness while handling concurrent state updates",
-          "Designing clean abstraction layers to avoid tightly coupled simulation logic",
-          "Ensuring thread safety without sacrificing performance",
-          "Coordinating multiple components in a team-based development environment"
-        ],
-        "imageDescriptions": [
-          "Program Dashboard",
-          "Closing the program"
-        ]
-      }
-    }
-  },
   "projectDetail": {
     "notFound": "Project not found",
     "backButton": "← Back to Projects",
@@ -218,9 +169,8 @@
   },
   "quickContact": {
     "title": "Quick Contact",
-    "back": "Back to portfolio",
     "email": "Email",
-    "qrCaption": "Scan to open Quick Contact"
+    "website": "Website"
   },
   "v2": {
     "home": "Home",
@@ -249,16 +199,12 @@
     "exploreWriting": "Explore writing",
     "contactTitle": "Have something in mind?",
     "contactIntro": "A project, a question or a conversation. I’d like to hear about it.",
-    "projectsTitle": "Projects, with a closer look.",
-    "projectsIntro": "What the project does, what I contributed and what I learned along the way.",
+    "projectsTitle": "Projects",
+    "projectsIntro": "What I built, what I tried and what I’d change.",
     "university": "University project",
     "personal": "Personal project",
     "software": "Software",
     "web": "Web",
-    "trafficTitle": "Traffic simulation with Java & SUMO",
-    "trafficSummary": "Connecting simulation logic, a Java interface and a changing traffic network.",
-    "portfolioTitle": "My personal portfolio",
-    "portfolioSummary": "A multilingual website bringing my projects, background and contact information together.",
     "aboutPageTitle": "The person behind the projects.",
     "focus": "Current focus",
     "focusTitle": "Practical work & computer science",
@@ -277,42 +223,32 @@
     "problem": "The problem",
     "contribution": "My contribution",
     "decisions": "Decisions & evidence",
-    "trafficProblem": "A traffic simulation brings several moving parts together: a road network, simulation logic and an interface for observing what happens. The university project connected Java with SUMO.",
-    "trafficContribution": "As part of the university team, I worked on the wrapper between Java and SUMO, simulation-state handling and integration with the interface.",
-    "portfolioProblem": "The website brings my background, projects and contact information together in English and German.",
-    "portfolioContribution": "I designed and developed the portfolio with React and Tailwind CSS, including navigation, project presentation, translations and contact.",
     "source": "Explore the source",
     "contactPageTitle": "Let’s talk.",
     "emailLink": "Send an email",
     "quickSubtitle": "Keep in touch.",
     "quickEmail": "Email",
     "quickBack": "Back to home",
-    "qrLabel": "QR code for sharing",
+    "qrLabel": "QR code for Ali Ajib’s contact details at aliajib.com/quick-contact",
     "notFound": "Page not found.",
     "viewCode": "View code",
     "readProject": "Read project",
     "contributionLabel": "My contribution",
-    "trafficFocus": "Java/SUMO integration, simulation-state handling and interface coordination.",
-    "portfolioFocus": "Independent design and development, language handling and contact flow.",
     "previousProject": "Previous project",
     "nextProject": "Next project",
     "browseProjects": "Browse selected work",
     "browseWriting": "Browse articles",
     "previousItem": "Previous project card",
     "nextItem": "Next project card",
-    "reviewCard": "Test card",
     "backTop": "Back to top",
     "writingEmpty": "No articles published yet.",
-    "writingEmptyIntro": "I’ll share occasional notes, ideas and experiences here when they’re ready.",
+    "writingEmptyIntro": "I’ll share my notes and articles here as I publish them.",
     "languagesText": "I speak Arabic, German, English and Serbian.",
     "volunteeringText": "Outside my studies, I volunteer as a gymnastics trainer for girls aged 9 to 12.",
-    "trafficDecision": "The Java/SUMO wrapper separates simulation commands from the rest of the application. A thread-safe snapshot mechanism passes consistent simulation state to the interface.",
-    "portfolioDecision": "The portfolio brings language handling, an interactive canvas and a contact service into one responsive website.",
     "projectPosition": "{{current}} / {{total}}",
     "timelineLabel": "On this page",
     "location": "Computer science · Frankfurt",
     "navigation": "Main navigation",
-    "language": "Language",
     "footerLinks": "Footer links",
     "timelineHome": "Overview",
     "timelineProjects": "Selected work",
@@ -322,6 +258,37 @@
     "notFoundIntro": "This page isn’t available. You can return home or explore the projects.",
     "backHome": "Back to home",
     "articleNotFound": "Article not found",
-    "articleNotFoundIntro": "This article isn’t available. You can return to Writing for published articles."
+    "articleNotFoundIntro": "This article is unavailable."
+  },
+  "projectStory": {
+    "all": "All projects",
+    "personal": "Personal",
+    "university": "University",
+    "sections": [
+      "Overview",
+      "Motivation",
+      "Media",
+      "Approach",
+      "Results"
+    ],
+    "short": [
+      "Overview",
+      "Idea",
+      "Media",
+      "Work",
+      "Results"
+    ],
+    "demo": "Local build · 2:01 · Silent recording",
+    "open": "Open video",
+    "description": "The demo moves from filename searches to finding a cat photo and matching passages in PDFs, then shows search and assistant settings.",
+    "previous": "Previous",
+    "next": "Next",
+    "play": "Play demo",
+    "film": "Search demo",
+    "more": "Explore the project",
+    "timing": "Median lookup time",
+    "faster": "Faster",
+    "scope": "1,000 generated text files, 30 measured lookups per task, both indexes already open. Lower is faster. These figures exclude indexing, the interface and AI search. The two systems use different database access methods.",
+    "windows": "Windows Search"
   }
 }

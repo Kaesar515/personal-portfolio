@@ -2,8 +2,22 @@
   "status": "draft",
   "category": "personal",
   "type": "software",
-  "copy": { "en": { "title": "", "summary": "", "contribution": "" } },
+  "copy": {
+    "en": {
+      "title": "",
+      "summary": "",
+      "contribution": "",
+      "captions": []
+    },
+    "de": {
+      "title": "",
+      "summary": "",
+      "contribution": "",
+      "captions": []
+    }
+  },
   "technologies": [],
   "tools": [],
-  "images": []
+  "images": [],
+  "links": []
 }

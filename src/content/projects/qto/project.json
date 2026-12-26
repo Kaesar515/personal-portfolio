@@ -1,0 +1,78 @@
+{
+  "status": "published",
+  "featuredOrder": 2,
+  "category": "personal",
+  "galleryShape": "portrait",
+  "type": "software",
+  "technologies": [
+    "Flutter",
+    "Dart",
+    "C++",
+    "LiteRT-LM"
+  ],
+  "tools": [],
+  "githubUrl": "https://github.com/Kaesar515/QtO",
+  "images": [
+    "capture.jpg",
+    "refined.jpg",
+    "review.jpg",
+    "inbox.jpg",
+    "task.jpg",
+    "chat.jpg"
+  ],
+  "links": [
+    {
+      "href": "https://play.google.com/store/apps/details?id=de.qtoapp.qto",
+      "en": "Google Play",
+      "de": "Google Play"
+    },
+    {
+      "href": "https://qtoapp.de/",
+      "en": "App website",
+      "de": "Zur Website"
+    },
+    {
+      "href": "/projects/qtoapp-web",
+      "en": "Building the website",
+      "de": "Zur Entwicklung der Website"
+    },
+    {
+      "href": "https://github.com/Kaesar515/QtO/blob/main/docs/development/Verification.md",
+      "en": "Build checks",
+      "de": "Prüfbericht"
+    },
+    {
+      "href": "https://github.com/Kaesar515/QtO/blob/main/docs/development/Architecture.md",
+      "en": "Processing flow",
+      "de": "Ablaufdiagramm"
+    }
+  ],
+  "copy": {
+    "en": {
+      "title": "QtO",
+      "summary": "An Android notebook that uses on-device AI to suggest tasks, events and routines in the background.",
+      "contribution": "I built QtO, integrated a local language model for notes and chat, and published the app on Google Play.",
+      "captions": [
+        "A meeting, a presentation and a habit in one note.",
+        "The model separates the three thoughts.",
+        "The proposed times are editable before confirmation.",
+        "Four suggestions waiting for review.",
+        "A task opens back to its original note.",
+        "The local chat switches from English to German."
+      ]
+    },
+    "de": {
+      "title": "QtO",
+      "summary": "Eine Android-App, die mit lokaler KI im Hintergrund Aufgaben, Termine und Routinen aus Notizen ableitet.",
+      "contribution": "Ich habe QtO entwickelt, ein lokales Sprachmodell für Notizen und Chat eingebunden und die App über Google Play veröffentlicht.",
+      "captions": [
+        "Ein Termin, eine Präsentation und eine Gewohnheit in einer Notiz.",
+        "Das Modell trennt die drei Gedanken.",
+        "Die vorgeschlagenen Uhrzeiten lassen sich vor der Bestätigung ändern.",
+        "Vier Vorschläge stehen zur Prüfung bereit.",
+        "Von der Aufgabe geht es zurück zur ursprünglichen Notiz.",
+        "Der lokale Chat wechselt von Englisch zu Deutsch."
+      ]
+    }
+  }
+}

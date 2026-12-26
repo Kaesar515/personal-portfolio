@@ -1,0 +1,44 @@
+{
+  "status": "published",
+  "category": "university",
+  "type": "software",
+  "technologies": [
+    "JavaScript",
+    "HTML",
+    "CSS"
+  ],
+  "tools": [],
+  "githubUrl": "https://github.com/Kaesar515/RTS-Schedule",
+  "image": "schedule.png",
+  "images": [
+    "schedule.png",
+    "task-inputs.png"
+  ],
+  "links": [
+    {
+      "href": "https://kaesar515.github.io/RTS-Schedule/",
+      "en": "Try the exercise",
+      "de": "Zur Übung"
+    }
+  ],
+  "copy": {
+    "en": {
+      "title": "RTS-Schedule",
+      "summary": "A browser exercise for comparing CPU scheduling decisions one time slot at a time.",
+      "contribution": "I turned the Excel exercise I used for exam practice into an interactive timeline with a built-in solution check.",
+      "captions": [
+        "The timeline shows when each task runs and when deadlines fall.",
+        "Task settings and scheduling options before a practice run."
+      ]
+    },
+    "de": {
+      "title": "RTS-Schedule",
+      "summary": "Eine Übung im Browser, mit der sich die Prozessorbelegung Schritt für Schritt nachvollziehen lässt.",
+      "contribution": "Aus meiner Excel-Übung für die Klausur habe ich eine interaktive Zeitleiste mit Lösungskontrolle entwickelt.",
+      "captions": [
+        "Die Zeitleiste zeigt, wann welche Aufgabe läuft und wann ihre Frist endet.",
+        "Aufgaben und Verfahren vor Beginn der Übung."
+      ]
+    }
+  }
+}

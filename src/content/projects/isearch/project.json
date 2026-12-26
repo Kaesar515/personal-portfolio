@@ -1,0 +1,78 @@
+{
+  "status": "published",
+  "featuredOrder": 1,
+  "category": "personal",
+  "type": "software",
+  "technologies": [
+    "Flutter",
+    "C++",
+    "EmbeddingGemma 2",
+    "MCP"
+  ],
+  "tools": [],
+  "githubUrl": "https://github.com/Kaesar515/iSearch",
+  "image": "cat.webp",
+  "images": [
+    "cat.webp",
+    "pages.webp",
+    "index-coverage.png"
+  ],
+  "video": "search.mp4",
+  "links": [
+    {
+      "href": "https://github.com/Kaesar515/iSearch/releases/tag/v1.3.0-rc.7",
+      "en": "Windows preview",
+      "de": "Windows-Vorschau"
+    },
+    {
+      "href": "https://github.com/Kaesar515/iSearch/blob/main/docs/evaluation/Results.md",
+      "en": "Test results",
+      "de": "Testergebnisse"
+    },
+    {
+      "href": "https://github.com/Kaesar515/iSearch/blob/main/docs/architecture/SystemArchitecture.md",
+      "en": "Architecture diagram",
+      "de": "Architekturskizze"
+    }
+  ],
+  "copy": {
+    "en": {
+      "title": "iSearch",
+      "summary": "A Windows search app for finding files by name, exact wording or a description of what’s inside.",
+      "contribution": "I built the entire Windows app, from indexing files to ranking results and previewing matches.",
+      "captions": [
+        "A search for a cat on a bed finds a photo by its contents.",
+        "Even with a typo in the query, the preview shows the matching passage and page.",
+        "Index report with documents that could not be prepared."
+      ]
+    },
+    "de": {
+      "title": "iSearch",
+      "summary": "Eine Windows-Suche für Dateinamen, genaue Formulierungen und freie Beschreibungen von Inhalten.",
+      "contribution": "Ich habe die gesamte Anwendung entwickelt, vom Windows-Dienst für den Index über die Suchlogik bis zur Dateivorschau.",
+      "captions": [
+        "Eine Bildsuche nach einer Katze auf einem Bett findet das passende Foto.",
+        "Trotz eines Tippfehlers in der Anfrage zeigt die Vorschau die passende Textstelle und Seite.",
+        "Der Indexbericht zeigt auch Dokumente, die sich nicht aufbereiten ließen."
+      ]
+    }
+  },
+  "benchmark": [
+    {
+      "en": "Full filename",
+      "de": "Vollständiger Dateiname",
+      "times": [
+        1.99,
+        7.98
+      ]
+    },
+    {
+      "en": "Unique word",
+      "de": "Eindeutiges Wort",
+      "times": [
+        0.59,
+        7.98
+      ]
+    }
+  ]
+}

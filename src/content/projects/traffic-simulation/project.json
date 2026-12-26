@@ -1,27 +1,40 @@
 {
   "status": "published",
-  "copyPrefix": "traffic",
-  "featuredOrder": 1,
+  "featuredOrder": 3,
   "category": "university",
   "type": "software",
   "technologies": [
     "Java",
+    "JavaFX",
     "SUMO",
-    "TraCI API",
-    "OOP",
-    "Concurrency",
-    "Git"
+    "TraCI"
   ],
-  "tools": [
-    "IntelliJ IDEA",
-    "GitHub",
-    "Linux",
-    "Windows"
-  ],
+  "tools": [],
   "githubUrl": "https://github.com/lilsemy/SUMO_Group4",
   "image": "sumo_simulation_gui.png",
   "images": [
     "sumo_simulation_gui.png",
     "sumo_simulation_gui_close.png"
-  ]
+  ],
+  "links": [],
+  "copy": {
+    "en": {
+      "title": "SUMO Live Simulation",
+      "summary": "Our five-person team built a Java application for controlling simulated traffic and analyzing it as it moves.",
+      "contribution": "I managed the simulation thread, worked on the SUMO interface and integrated code across the team.",
+      "captions": [
+        "The team’s dashboard combines the road network with simulation controls.",
+        "When the run ends, the team can keep or discard the CSV log."
+      ]
+    },
+    "de": {
+      "title": "SUMO Live Simulation",
+      "summary": "In einem fünfköpfigen Team haben wir eine Java-Anwendung entwickelt, die den simulierten Verkehr live steuert und auswertet.",
+      "contribution": "Ich war für den Simulationsthread zuständig, arbeitete an der SUMO-Anbindung und führte den Code im Team zusammen.",
+      "captions": [
+        "Straßennetz und Steuerung in der gemeinsamen Anwendung.",
+        "Am Ende des Durchlaufs lässt sich das CSV-Protokoll speichern oder verwerfen."
+      ]
+    }
+  }
 }
