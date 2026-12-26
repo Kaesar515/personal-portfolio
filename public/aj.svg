@@ -7,6 +7,9 @@
       .j { fill: #465e78 }
     }
   </style>
-  <path class="a" d="M0 14 6.1 2H8.5L12 8H8.85L7.35 5.35 3.1 14Z"/>
-  <path class="j" d="M13 2H16V9C16 12.1 13.95 14 11 14 8.28 14 6.3 12.05 6 9H8.93C9.13 10.37 9.91 11.25 11.1 11.25 12.25 11.25 13 10.42 13 9Z"/>
+  <!-- Leave one transparent pixel on each side at 16px to prevent edge bleed. -->
+  <g transform="translate(1 1) scale(.875)">
+    <path class="a" d="M0 14 6.1 2H8.5L12 8H8.85L7.35 5.35 3.1 14Z"/>
+    <path class="j" d="M13 2H16V9C16 12.1 13.95 14 11 14 8.28 14 6.3 12.05 6 9H8.93C9.13 10.37 9.91 11.25 11.1 11.25 12.25 11.25 13 10.42 13 9Z"/>
+  </g>
 </svg>
