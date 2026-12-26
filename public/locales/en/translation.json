@@ -21,77 +21,51 @@
     "getInTouch": "Get in Touch"
   },
   "about": {
-    "title1": "About",
-    "title2": "Me",
-    "paragraph1": "I am a Computer Science student at Frankfurt University of Applied Sciences with a practical focus on software development and cybersecurity. Recently, I worked on a university Java project involving a traffic simulation using SUMO. I contributed to the system design, implementation of simulation logic, and integration of components. The project was completed with a very strong evaluation.",
-    "paragraph2": "In addition, I work as a tutor for C programming at the university, supporting fellow students in understanding core programming concepts and problem-solving techniques.",
-    "paragraph3": "Originally trained in medicine, I transitioned into computer science after relocating to Germany and discovered my interest in building structured, logic-driven systems. I designed and developed this portfolio website independently using React and Tailwind CSS, and I continuously expand my skills in Java, Linux, and cybersecurity.",
-    "paragraph4": "Alongside my academic work, I volunteer as a gymnastics trainer for girls aged 9 to 12, where I take responsibility, foster teamwork, and guide young athletes in a structured environment.",
-    "paragraph5": "I value discipline, continuous improvement, and the development of technically sound and sustainable solutions.",
-    "tagline": "Let's build something meaningful together.",
-    "linkedinLink": "More about me on LinkedIn",
-    "fluentTitle": "Fluent In",
-    "skillsTitle": "Skills",
-    "languages": [
-      {
-        "key": "ar",
-        "label": "Arabic"
-      },
-      {
-        "key": "de",
-        "label": "German"
-      },
-      {
-        "key": "en",
-        "label": "English"
-      },
-      {
-        "key": "sr",
-        "label": "Serbian"
-      }
+    "introduction": [
+      "As a child, I was convinced I could fix almost anything. The evidence didn’t always support that conclusion.",
+      "What stayed with me was the curiosity to understand how things worked, why they sometimes didn’t, and what I could do about it.",
+      "I initially studied medicine. After moving to Germany, I decided to pursue my long-standing interest in technology. Today, I study computer science at Frankfurt University of Applied Sciences.",
+      "I enjoy understanding how things work, but I find even more satisfaction in making them work."
     ],
-    "skillsList": [
-      {
-        "key": "ai",
-        "label": "AI-Enhanced Workflow"
-      },
-      {
-        "key": "os",
-        "label": "Windows & Linux"
-      },
-      {
-        "key": "prog",
-        "label": "Python & C"
-      },
-      {
-        "key": "web",
-        "label": "HTML & CSS"
-      },
-      {
-        "key": "db",
-        "label": "SQL"
-      },
-      {
-        "key": "java",
-        "label": "Java"
-      },
-      {
-        "key": "cpp",
-        "label": "C++"
-      },
-      {
-        "key": "sec",
-        "label": "Cybersecurity"
-      },
-      {
-        "key": "prob",
-        "label": "Problem Solving"
-      },
-      {
-        "key": "more",
-        "label": "And More"
-      }
-    ]
+    "projectsTitle": "From ideas to working solutions",
+    "projects": [
+      "Through my projects, I’ve explored desktop, mobile and web development, experimented with hardware and worked with technologies ranging from databases and embedded systems to artificial intelligence.",
+      "Taking projects from an initial idea through development, testing and deployment has taught me to look beyond individual pieces of code. I now consider how different parts of a system interact and how my decisions affect performance, security, reliability and the people using it.",
+      "I’ve also learned that getting something to work and understanding why it works are sometimes two separate achievements.",
+      "Over time, I’ve developed a habit of documenting decisions, failed approaches and the reasoning behind solutions. This has proved particularly valuable when working with AI tools, helping me preserve context, evaluate suggestions and avoid repeating mistakes."
+    ],
+    "experienceTitle": "Professional experience",
+    "workRole": "Working student in data science",
+    "work": "I develop databases and search algorithms. I use SQL, R and Python to process, analyze and visualize data and to automate recurring tasks. Some projects give me the freedom to design and implement solutions on my own, while others involve working closely with the team.",
+    "tutorRole": "C programming tutor",
+    "teaching": [
+      "I led practical programming sessions for students learning C, introducing new concepts, answering questions and guiding students through exercises.",
+      "Preparing the exercises was usually the easy part. Preparing for the questions was another matter.",
+      "I learned that sometimes a small hint and the opportunity to experiment could explain more than a complete solution."
+    ],
+    "beyondTitle": "Beyond technology",
+    "volunteerRole": "Volunteering",
+    "volunteering": [
+      "I volunteer in two groups, teaching girls floor gymnastics and practicing hip-hop routines with children.",
+      "Teaching children has given me a healthy appreciation for the difference between explaining something and actually having someone’s attention.",
+      "I’ve found that curiosity often works better than instructions. When a movement seems complicated, I break it down into smaller steps and find a way to make the children want to try it themselves."
+    ],
+    "interests": "I speak Arabic, German, English and Serbian. In my free time, I enjoy staying physically active, solving puzzles and getting lost in a good conversation. I particularly enjoy discussions that introduce me to unfamiliar subjects, challenge what I think I know or explore where technology might take us next.",
+    "linkedinLink": "More about me on LinkedIn",
+    "timeline": {
+      "sections": [
+        "About me",
+        "How I work",
+        "Experience",
+        "Beyond tech"
+      ],
+      "short": [
+        "About",
+        "Approach",
+        "Experience",
+        "Interests"
+      ]
+    }
   },
   "projects": {
     "title1": "My",
@@ -192,8 +166,7 @@
     "selectedIntro": "A few projects, and the thinking behind them.",
     "allProjects": "All projects",
     "aboutTitle": "A little about me.",
-    "aboutShort": "I study computer science at Frankfurt University of Applied Sciences. I enjoy understanding a problem, connecting its parts and building something useful with others.",
-    "aboutStory": "My path into computer science began in medicine. I enjoy understanding a problem, working through its details and learning by building.",
+    "aboutShort": "I study computer science in Frankfurt. I learn best by building things, testing them and figuring out what went wrong when they don’t work as expected.",
     "moreAbout": "More about my background",
     "writingIntro": "A few thoughts and ideas I wanted to share.",
     "exploreWriting": "Explore writing",
@@ -206,12 +179,6 @@
     "software": "Software",
     "web": "Web",
     "aboutPageTitle": "The person behind the projects.",
-    "focus": "Current focus",
-    "focusTitle": "Practical work & computer science",
-    "focusText": "My current work involves data. It is one part of a broader interest in technology and how it is used.",
-    "background": "Background",
-    "backgroundTitle": "A different route into technology",
-    "backgroundText": "Medicine, computer science and an interest in understanding how things work.",
     "writingTitle": "Writing",
     "writingPageIntro": "A few thoughts and ideas I wanted to share.",
     "backWriting": "All writing",
@@ -243,8 +210,6 @@
     "backTop": "Back to top",
     "writingEmpty": "No articles published yet.",
     "writingEmptyIntro": "I’ll share my notes and articles here as I publish them.",
-    "languagesText": "I speak Arabic, German, English and Serbian.",
-    "volunteeringText": "Outside my studies, I volunteer as a gymnastics trainer for girls aged 9 to 12.",
     "projectPosition": "{{current}} / {{total}}",
     "timelineLabel": "On this page",
     "location": "Computer science · Frankfurt",

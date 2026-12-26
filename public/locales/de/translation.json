@@ -21,77 +21,51 @@
     "getInTouch": "Kontakt aufnehmen"
   },
   "about": {
-    "title1": "Über",
-    "title2": "Mich",
-    "paragraph1": "Ich studiere Informatik an der Frankfurt University of Applied Sciences mit praktischem Schwerpunkt auf Softwareentwicklung und IT-Sicherheit. Kürzlich habe ich im Rahmen eines Universitätsprojekts eine Java-basierte Verkehrssimulation mit SUMO mitentwickelt. Dabei war ich an der Konzeption, Implementierung der Simulationslogik sowie der Systemintegration beteiligt. Das Projekt wurde mit einer sehr guten Bewertung abgeschlossen.",
-    "paragraph2": "Zusätzlich arbeite ich als Tutor für C-Programmierung an der Universität und unterstütze Studierende dabei, grundlegende Programmierkonzepte sowie Problemlösungsstrategien zu verstehen.",
-    "paragraph3": "Ursprünglich komme ich aus dem medizinischen Bereich. Nach meinem Umzug nach Deutschland habe ich mich bewusst für die Informatik entschieden und meine Leidenschaft für strukturierte, logikorientierte Systeme entdeckt. Diese Portfolio-Website habe ich eigenständig mit React und Tailwind CSS entwickelt und erweitere kontinuierlich meine Kenntnisse in Java, Linux und Cybersecurity.",
-    "paragraph4": "Neben meinem Studium engagiere ich mich ehrenamtlich als Turntrainer für Mädchen im Alter von 9 bis 12 Jahren. Dort übernehme ich Verantwortung, fördere Teamgeist und arbeite strukturiert mit jungen Sportlerinnen zusammen.",
-    "paragraph5": "Ich lege Wert auf Disziplin, kontinuierliche Weiterentwicklung und darauf, technisch saubere und nachhaltige Lösungen zu entwickeln.",
-    "tagline": "Lassen Sie uns gemeinsam etwas Sinnvolles schaffen.",
-    "linkedinLink": "Mehr über mich auf LinkedIn",
-    "fluentTitle": "Spricht Fließend",
-    "skillsTitle": "Fähigkeiten",
-    "languages": [
-      {
-        "key": "ar",
-        "label": "Arabisch"
-      },
-      {
-        "key": "de",
-        "label": "Deutsch"
-      },
-      {
-        "key": "en",
-        "label": "Englisch"
-      },
-      {
-        "key": "sr",
-        "label": "Serbisch"
-      }
+    "introduction": [
+      "Als Kind war ich überzeugt, fast alles reparieren zu können. Die Ergebnisse sprachen nicht immer dafür.",
+      "Die Neugier ist geblieben. Ich will immer noch wissen, wie die Dinge funktionieren, warum sie manchmal streiken und was ich dann tun kann.",
+      "Zunächst habe ich Medizin studiert. Nach meinem Umzug nach Deutschland habe ich mich entschieden, meinem langjährigen Interesse an Technik nachzugehen. Heute studiere ich Informatik an der Frankfurt University of Applied Sciences.",
+      "Ich möchte verstehen, wie Dinge funktionieren. Noch mehr Freude macht es mir, sie selbst zum Laufen zu bringen."
     ],
-    "skillsList": [
-      {
-        "key": "ai",
-        "label": "KI-gestützter Workflow"
-      },
-      {
-        "key": "os",
-        "label": "Windows & Linux"
-      },
-      {
-        "key": "prog",
-        "label": "Python & C"
-      },
-      {
-        "key": "web",
-        "label": "HTML & CSS"
-      },
-      {
-        "key": "db",
-        "label": "SQL"
-      },
-      {
-        "key": "java",
-        "label": "Java"
-      },
-      {
-        "key": "cpp",
-        "label": "C++"
-      },
-      {
-        "key": "sec",
-        "label": "Cybersicherheit"
-      },
-      {
-        "key": "prob",
-        "label": "Problemlösung"
-      },
-      {
-        "key": "more",
-        "label": "Und Mehr"
-      }
-    ]
+    "projectsTitle": "Von der Idee zur funktionierenden Lösung",
+    "projects": [
+      "In meinen Projekten habe ich Anwendungen für den Desktop, fürs Smartphone und fürs Web entwickelt und mit Hardware experimentiert. Dabei habe ich mich mit Datenbanken, eingebetteten Systemen und künstlicher Intelligenz beschäftigt.",
+      "Wenn ich eine Idee umsetze, die Software teste und sie schließlich veröffentliche, sehe ich, wie viel von den Entscheidungen am Anfang abhängt. Wie spielen die Teile eines Systems zusammen? Wie wirken sich meine Entscheidungen auf Leistung, Sicherheit und Zuverlässigkeit aus? Und was merken die Menschen davon, die meine Software nutzen?",
+      "Dass etwas läuft und dass ich verstehe, warum es läuft, sind manchmal zwei verschiedene Erfolgserlebnisse.",
+      "Mit der Zeit habe ich mir angewöhnt, meine Entscheidungen zu dokumentieren. Ich halte fest, welche Ansätze gescheitert sind und wie ich auf die Lösung gekommen bin. Gerade bei der Arbeit mit KI hilft mir das, den Überblick zu behalten, Vorschläge zu prüfen und dieselben Fehler zu vermeiden."
+    ],
+    "experienceTitle": "Berufserfahrung",
+    "workRole": "Werkstudent Data Science",
+    "work": "Ich entwickle Datenbanken und Suchalgorithmen. Mit SQL, R und Python bereite ich Daten auf, werte sie aus und visualisiere die Ergebnisse. Außerdem automatisiere ich wiederkehrende Aufgaben. Bei manchen Projekten entwerfe ich selbst eine Lösung und setze sie um, bei anderen arbeite ich eng mit dem Team zusammen.",
+    "tutorRole": "Tutor für C-Programmierung",
+    "teaching": [
+      "Ich habe die Übungen für Einsteiger in die C-Programmierung geleitet. Zu Beginn habe ich neue Konzepte erklärt. Anschließend habe ich Fragen beantwortet und die Studierenden beim Lösen der Aufgaben unterstützt.",
+      "Die Übungen vorzubereiten war meist der einfache Teil. Mich auf die Fragen vorzubereiten war eine andere Geschichte.",
+      "Dabei habe ich gemerkt, dass ein kleiner Hinweis und die Gelegenheit, selbst etwas auszuprobieren, manchmal mehr erklären als eine vollständige Lösung."
+    ],
+    "beyondTitle": "Abseits der Technik",
+    "volunteerRole": "Ehrenamt",
+    "volunteering": [
+      "Ich engagiere mich ehrenamtlich in zwei Gruppen. Ich trainiere Mädchen im Bodenturnen und übe mit Kindern Hip-Hop-Choreografien ein.",
+      "Beim Training mit Kindern habe ich gelernt, dass ich mit einer guten Erklärung noch lange nicht die Aufmerksamkeit der Gruppe habe.",
+      "Neugier wirkt oft besser als eine Anweisung. Wenn eine Bewegung kompliziert aussieht, zerlege ich sie in kleine Schritte und überlege, wie ich den Kindern Lust mache, es selbst zu versuchen."
+    ],
+    "interests": "Ich spreche Arabisch, Deutsch, Englisch und Serbisch. In meiner Freizeit treibe ich gern Sport, löse Rätsel und verliere mich in guten Gesprächen. Besonders mag ich es, wenn ich dabei auf ein völlig neues Thema stoße, eine eigene Überzeugung hinterfrage oder wir gemeinsam überlegen, wohin uns die Technik als Nächstes führen könnte.",
+    "linkedinLink": "Mehr über mich auf LinkedIn",
+    "timeline": {
+      "sections": [
+        "Über mich",
+        "Arbeitsweise",
+        "Berufserfahrung",
+        "Interessen"
+      ],
+      "short": [
+        "Über mich",
+        "Praxis",
+        "Beruf",
+        "Freizeit"
+      ]
+    }
   },
   "projects": {
     "title1": "Meine",
@@ -192,8 +166,7 @@
     "selectedIntro": "Einige Projekte und die Überlegungen dahinter.",
     "allProjects": "Alle Projekte",
     "aboutTitle": "Ein wenig über mich.",
-    "aboutShort": "Ich studiere Informatik an der Frankfurt University of Applied Sciences. Ich verstehe gern ein Problem, erkenne Zusammenhänge und entwickle gemeinsam mit anderen etwas Nützliches.",
-    "aboutStory": "Mein Weg in die Informatik begann in der Medizin. Ich verstehe gern, wie etwas funktioniert, arbeite mich in die Details ein und lerne durch eigene Projekte.",
+    "aboutShort": "Ich studiere Informatik in Frankfurt. Am besten lerne ich, wenn ich selbst etwas entwickle, es teste und herausfinde, warum es manchmal anders funktioniert als erwartet.",
     "moreAbout": "Mehr über meinen Hintergrund",
     "writingIntro": "Ein paar Gedanken und Ideen, die ich gerne teile.",
     "exploreWriting": "Texte entdecken",
@@ -206,12 +179,6 @@
     "software": "Software",
     "web": "Web",
     "aboutPageTitle": "Die Person hinter den Projekten.",
-    "focus": "Aktueller Fokus",
-    "focusTitle": "Praxis & Informatik",
-    "focusText": "Meine aktuelle Arbeit beschäftigt sich mit Daten. Sie ist ein Teil meines breiteren Interesses an Technik und ihrem Einsatz.",
-    "background": "Hintergrund",
-    "backgroundTitle": "Ein anderer Weg in die Technik",
-    "backgroundText": "Medizin, Informatik und das Interesse daran, Zusammenhänge zu verstehen.",
     "writingTitle": "Texte",
     "writingPageIntro": "Notizen aus der Praxis, offene Fragen und Erfahrungen aus eigenen Projekten.",
     "backWriting": "Alle Texte",
@@ -243,8 +210,6 @@
     "backTop": "Nach oben",
     "writingEmpty": "Noch keine Texte veröffentlicht.",
     "writingEmptyIntro": "Hier erscheinen nach und nach meine Notizen und Artikel.",
-    "languagesText": "Ich spreche Arabisch, Deutsch, Englisch und Serbisch.",
-    "volunteeringText": "Neben meinem Studium engagiere ich mich ehrenamtlich als Turntrainer für Mädchen im Alter von 9 bis 12 Jahren.",
     "projectPosition": "{{current}} / {{total}}",
     "timelineLabel": "Auf dieser Seite",
     "location": "Informatik in Frankfurt",
