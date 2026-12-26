@@ -24,8 +24,7 @@ The bilingual case studies use the author's project materials. These files illus
 | Files | Role | Origin and permission scope |
 | --- | --- | --- |
 | `src/assets/images/profile/logo.jpg` | Existing portfolio logo | Owner-confirmed creation; existing CC BY-NC-SA 4.0, with separate branding/personality rights |
-| `src/assets/images/profile/barphoto.jpg` | Home portrait | Owner-confirmed creation; existing CC BY-NC-SA 4.0, with separate personal-image rights |
-| `src/assets/images/profile/profile-photo.jpg` | About portrait | Owner-confirmed creation; existing CC BY-NC-SA 4.0, with separate personal-image rights |
+| `src/assets/images/profile/portrait-cutout.webp` | Home portrait | Owner-confirmed creation; existing CC BY-NC-SA 4.0, with separate personal-image rights |
 | `src/assets/images/projects/homepp.jpg` | Portfolio project image | Screenshot of this owner-created portfolio; depicted third-party marks retain their separate rights |
 | `src/assets/images/projects/sumo_simulation_gui.png` | University group-project screenshot | Owner confirms his project and permission to include the screenshot; underlying third-party rights remain |
 | `src/assets/images/projects/sumo_simulation_gui_close.png` | Group-project screenshot detail | Same owner confirmation and third-party limitation as related screenshot |

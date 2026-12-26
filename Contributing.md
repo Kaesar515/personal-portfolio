@@ -27,7 +27,7 @@ Treat every commit, branch, tag, issue, workflow log and uploaded artifact as po
 
 1. Start from the current cleaned remote history. Keep old clones and backups private; do not merge their old ancestry into this repository. Transfer any needed old work as an inspected patch on a fresh branch.
 2. Use a public GitHub noreply commit email. Review the exact staged changes and new files before committing. Add explicit paths; never force-add ignored private records.
-3. Keep local Memory Bank files, task plans, audit evidence and backups outside the publication manifest. `.gitignore` does not remove previously committed content, and private files must never be placed in `public/`.
+3. Keep private development notes, task plans, audit evidence and backups out of the repository. `.gitignore` does not remove previously committed content, and private files must never be placed in `public/`.
 4. Run the tests, lint, build and dependency checks. Scan the intended commit history and release files for secrets and private data; redact scanner output. Before changing visibility, review every retained branch and tag as well as GitHub account records.
 5. Preserve the original background movement, pointer interaction, reduced-motion behavior and existing icons/layout unless an explicit change is approved. Verify actual browser behavior when changing animation, styles or related dependencies.
 6. Push a focused branch first and inspect CI and the Vercel Preview. Updating `main` can deploy Production; promote only the verified revision and check the actual deployed routes, interaction and contact behavior.
