@@ -87,6 +87,15 @@ body { color: var(--v2-ink); }
 .v2-hero-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: min(100%, 410px); margin-top: 22px; }
 .v2-button { display: inline-flex; min-height: 42px; align-items: center; justify-content: center; padding: 6px 9px; border: 1px solid var(--v2-line); border-radius: 7px; background: rgb(24 28 34 / .86); font-size: 14px; font-weight: 650; text-align: center; line-height: 1.2; transition: border-color .18s, background-color .18s; }
 .v2-button:hover { border-color: var(--v2-accent); }
+.action-icon { display: inline-block; vertical-align: middle; flex: none; pointer-events: none; }
+.v2-footer .action-icon, .v2-text-link .action-icon { vertical-align: -.16em; }
+.v2-footer .action-icon { margin-right: 2px; }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .action-icon { transition: transform .18s var(--v2-motion-ease); }
+  a:hover .action-icon[data-icon=right] { transform: translateX(2px); }
+  a:hover .action-icon[data-icon=left] { transform: translateX(-2px); }
+  a:hover .action-icon[data-icon=external] { transform: translate(2px, -2px); }
+}
 .v2-button-primary { background: var(--v2-accent); border-color: var(--v2-accent); color: #111821; }
 .v2-scroll-cue {
   --v2-cue-pulse: v2-scroll-cue-lift 2.8s var(--v2-motion-ease) .65s infinite both;
@@ -174,11 +183,11 @@ body { color: var(--v2-ink); }
 .v2-writing-entry a { display: grid; grid-template: "title arrow" "summary arrow" / minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; padding: clamp(14px, 2.5vw, 22px); color: var(--v2-ink); }
 .v2-writing-entry a > :is(h2,h3) { grid-area: title; font-weight: 650; overflow-wrap: anywhere; }
 .v2-writing-entry a p { grid-area: summary; }
-.v2-writing-entry a span { grid-area: arrow; }
+.v2-writing-entry a .action-icon { grid-area: arrow; }
 .v2-writing-entry a:focus-visible { outline-offset: -2px; border-radius: var(--v2-radius); }
 .v2-writing-teaser .v2-writing-entry a { padding: 9px 13px; }
 .v2-writing-entry a:hover :is(h2,h3) { color: var(--v2-accent); }
-.v2-writing-entry a span, .v2-writing-entry p { color: var(--v2-muted); }
+.v2-writing-entry a .action-icon, .v2-writing-entry p { color: var(--v2-muted); }
 .v2-writing-entry p { font-size: 14px; }
 
 .v2-carousel { position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 8px; margin-top: 15px; }
@@ -401,6 +410,23 @@ body { color: var(--v2-ink); }
 .story { max-width: 860px; overflow-wrap: anywhere; padding-top: clamp(22px, 4vw, 48px); }
 .story-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 22px; }
 .story-heading h1 { min-width: 0; }
+.story-title, .v2-card-project-link { display: flex; align-items: center; gap: .55rem; min-width: 0; }
+.story-title { gap: .8rem; }
+.project-icon { flex: none; width: 26px; height: 26px; object-fit: contain; }
+.story-title .project-icon { width: clamp(32px, 4vw, 40px); height: auto; aspect-ratio: 1; }
+.project-icon[data-project="traffic-simulation"] { background: #e4e9ec; border-radius: 20%; padding: 1px; }
+.project-icon[data-project="isearch"] { transform: translateY(-7%); }
+.project-icon:is([data-project="qto"], [data-project="qtoapp-web"]) {
+  /* Match the previous visible bounds using the transparent launcher's inset. */
+  transform: translateY(-5%) scale(1.48);
+  pointer-events: none;
+}
+.story-title .project-icon:not([data-project="traffic-simulation"]) {
+  width: clamp(32px, 4.3vw, 56px);
+}
+/* The full-resolution artwork includes transparent margins around the AJ mark. */
+.project-icon[data-project="personal-portfolio"] { width: 32px; transform: translate(2%, -6%) scale(1.85); }
+.story-title .project-icon[data-project="personal-portfolio"] { width: clamp(40px, 5.2vw, 68px); }
 .project-badge {
   flex-shrink: 0; color: var(--v2-accent); font-size: 13px; font-weight: 630;
   text-shadow: 0 1px 4px var(--v2-base);
@@ -437,7 +463,6 @@ body { color: var(--v2-ink); }
 .story-previous { grid-column: 1; justify-self: start; }
 .story-index { grid-column: 2; }
 .story-next { grid-column: 3; justify-self: end; }
-.story-nav span[aria-hidden=true] { font-size: 17px; line-height: 1; }
 .story-direction { display: none; }
 .story .v2-tags { margin-top: 14px; font-size: 14px; gap: 6px 16px; }
 .story-actions { margin-top: 18px; }

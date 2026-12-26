@@ -1,3 +1,4 @@
+import ActionIcon from '../layout/ActionIcon';
 import { useState, useEffect, useRef } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -53,13 +54,13 @@ const Lightbox = ({ images, captions, currentIndex, onClose, onNext, onPrev }) =
         <svg className="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" /></svg>
       </button>
       <button type="button" aria-label={t('projects.prevImageAria')} className="absolute z-10 left-4 text-white hover:text-[#00e1ff] transition-colors" onClick={(e) => { e.stopPropagation(); onPrev(); }}>
-        <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" /></svg>
+        <ActionIcon name="previous" size={40} />
       </button>
       <div className="relative max-w-7xl max-h-[90vh] w-full px-4" onClick={(e) => e.stopPropagation()}>
         <img src={images[currentIndex]} alt={captions[currentIndex] || t('projectDetail.screenshotAlt', { number: currentIndex + 1 })} className="w-full h-full object-contain max-h-[90vh] rounded-lg shadow-2xl shadow-[#00e1ff]/20" />
       </div>
       <button type="button" aria-label={t('projects.nextImageAria')} className="absolute z-10 right-4 text-white hover:text-[#00e1ff] transition-colors" onClick={(e) => { e.stopPropagation(); onNext(); }}>
-        <svg className="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
+        <ActionIcon name="next" size={40} />
       </button>
     </div>
   );
@@ -130,7 +131,7 @@ function Demo({ video, poster }) {
           {t('projectStory.play')}</span>
       </button>}
     </div>
-    <figcaption id="video-summary">{t('projectStory.description')} <a href={video} className="v2-text-link">{t('projectStory.open')} ↗</a></figcaption>
+    <figcaption id="video-summary">{t('projectStory.description')} <a href={video} className="v2-text-link">{t('projectStory.open')} <ActionIcon name="external" /></a></figcaption>
   </figure>;
 }
 
@@ -162,10 +163,10 @@ function ProjectNav({ previous, next, language }) {
   const neighbor = (project, direction) => project && (
     <Link className={'v2-button story-' + direction} to={'/projects/' + project.slug}
       aria-label={t('projectStory.' + direction) + ' · ' + projectText(project, language).title}>
-      {direction === 'previous' && <span aria-hidden="true">←</span>}
+      {direction === 'previous' && <ActionIcon name="left" />}
       <span className="story-project-name">{projectText(project, language).title}</span>
       <span className="story-direction">{t('projectStory.' + direction)}</span>
-      {direction === 'next' && <span aria-hidden="true">→</span>}
+      {direction === 'next' && <ActionIcon name="right" />}
     </Link>
   );
   return <nav className="story-nav" aria-label={t('v2.projects')}>
@@ -233,7 +234,10 @@ export default function ProjectDetailPage() {
     {parts.length === 2 && project.images.length > 0 && <ProjectRail ids={sectionIds} />}
     <header id="overview">
       <div className="story-heading">
-        <RevealHeading as="h1" text={title} data-fabric-text />
+        <div className="story-title">
+          {project.icon && <img className="project-icon" data-project={project.slug} src={project.icon} alt="" width="40" height="40" />}
+          <RevealHeading as="h1" text={title} data-fabric-text />
+        </div>
         <span className="project-badge">{t('projectStory.' + project.category)}</span>
       </div>
       <div className="story-body v2-surface">
@@ -251,9 +255,13 @@ export default function ProjectDetailPage() {
         <h2>{t('projectStory.more')}</h2>
         <div className="story-actions">
           {project.links?.map(link => link.href.startsWith('/')
-            ? <Link className="v2-button" key={link.href} to={link.href}>{link[language]}</Link>
-            : <a className="v2-button" key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">{link[language]} ↗</a>)}
-          {project.githubUrl && <a className="v2-button" href={project.githubUrl} target="_blank" rel="noopener noreferrer">{t('v2.viewCode')} ↗</a>}
+            ? <Link className="v2-button" key={link.href} to={link.href}>{link[language]} <ActionIcon name="right" /></Link>
+            : <a className="v2-button" key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+              {link.href.startsWith('https://play.google.com/')
+                ? <><ActionIcon name="playStore" />{link[language]}</>
+                : <>{link[language]} <ActionIcon name="external" /></>}
+            </a>)}
+          {project.githubUrl && <a className="v2-button" href={project.githubUrl} target="_blank" rel="noopener noreferrer"><ActionIcon name="github" />{t('v2.viewCode')}</a>}
         </div>
       </footer>
     </div>

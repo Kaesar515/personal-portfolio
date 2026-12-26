@@ -1,3 +1,4 @@
+import ActionIcon from '../layout/ActionIcon';
 import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import RevealHeading from '../layout/RevealHeading';
@@ -17,10 +18,10 @@ const AboutPage = () => {
           <p data-fabric-text>{t('v2.aboutShort')}</p>
           <div className="flex flex-wrap gap-x-6 gap-y-4 pt-2 text-base">
             <Link className="v2-text-link underline decoration-gray-500 underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" to="/projects">
-              {t('v2.viewProjects')} <span aria-hidden="true">→</span>
+              {t('v2.viewProjects')} <ActionIcon name="right" />
             </Link>
             <a className="v2-text-link underline decoration-gray-500 underline-offset-4 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white" href="https://www.linkedin.com/in/ali-ajib-5a5b5c/" target="_blank" rel="noopener noreferrer">
-              {t('about.linkedinLink')} <span aria-hidden="true">↗</span>
+              <ActionIcon name="linkedin" /> {t('about.linkedinLink')}
             </a>
           </div>
         </div>

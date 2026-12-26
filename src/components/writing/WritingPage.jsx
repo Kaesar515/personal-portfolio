@@ -1,3 +1,4 @@
+import ActionIcon from '../layout/ActionIcon';
 import { useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -24,7 +25,7 @@ function WritingList({ entries, labels, compact = false }) {
       <Link to={`/writing/${item.slug}`}>
         <Heading>{labels(item).title}</Heading>
         <p>{labels(item).summary}</p>
-        <span aria-hidden="true">→</span>
+        <ActionIcon name="right" />
       </Link>
     </li>)}
   </ul>;
@@ -34,7 +35,7 @@ export function WritingTeaser() {
   const { t, entries, labels } = useWriting();
   const track = useRef(null);
   const pointer = usePointerScroll(track, 'y');
-  const archive = <Link className="v2-text-link" to="/writing">{t('v2.exploreWriting')} →</Link>;
+  const archive = <Link className="v2-text-link" to="/writing">{t('v2.exploreWriting')} <ActionIcon name="right" /></Link>;
 
   function browseWithKeyboard(event) {
     const list = track.current;
@@ -70,7 +71,7 @@ export default function WritingPage() {
   const article = slug && entries.find(item => item.slug === slug);
 
   if (slug) return <section className="v2-page v2-reading">
-    <Link className="v2-text-link" to="/writing">← {t('v2.backWriting')}</Link>
+    <Link className="v2-text-link" to="/writing"><ActionIcon name="left" /> {t('v2.backWriting')}</Link>
     <RevealHeading key={slug} as="h1" data-fabric-text text={article ? labels(article).title : t('v2.articleNotFound')} />
     <div className="v2-surface v2-teaser">
       {article

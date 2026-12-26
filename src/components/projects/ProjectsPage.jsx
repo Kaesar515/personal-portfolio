@@ -1,3 +1,4 @@
+import ActionIcon from '../layout/ActionIcon';
 import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
@@ -21,18 +22,21 @@ function ProjectCard({ project }) {
     </div> : images.length > 0 && <div className="v2-project-media">
       <img src={images[imageIndex]} loading="lazy" alt={t('projects.screenshotAlt', { title, number: imageIndex + 1 })} />
       {images.length > 1 && <>
-        <button type="button" className="v2-media-prev" aria-label={t('projects.prevImageAria')} onClick={() => changeImage(-1)}>‹</button>
-        <button type="button" className="v2-media-next" aria-label={t('projects.nextImageAria')} onClick={() => changeImage(1)}>›</button>
+        <button type="button" className="v2-media-prev" aria-label={t('projects.prevImageAria')} onClick={() => changeImage(-1)}><ActionIcon name="previous" size={22} /></button>
+        <button type="button" className="v2-media-next" aria-label={t('projects.nextImageAria')} onClick={() => changeImage(1)}><ActionIcon name="next" size={22} /></button>
       </>}
     </div>}
     <div className="v2-card-copy">
-      <h3><Link className="v2-card-project-link" to={path}>{title}</Link></h3>
+      <h3><Link className="v2-card-project-link" to={path}>
+        {project.icon && <img className="project-icon" data-project={project.slug} src={project.icon} alt="" width="26" height="26" />}
+        {title}
+      </Link></h3>
       <p>{summary}</p>
       {contribution && <p><strong>{t('v2.contributionLabel')}</strong> {contribution}</p>}
       <ul className="v2-tags">{project.technologies.slice(0, 4).map(tool => <li key={tool}>{tool}</li>)}</ul>
       <div className="v2-card-actions">
-        {project.githubUrl && <a className="v2-button" href={project.githubUrl} target="_blank" rel="noopener noreferrer">{t('v2.viewCode')} ↗</a>}
-        <Link className="v2-button" to={path}>{t('v2.readProject')} →</Link>
+        {project.githubUrl && <a className="v2-button" href={project.githubUrl} target="_blank" rel="noopener noreferrer"><ActionIcon name="github" />{t('v2.viewCode')}</a>}
+        <Link className="v2-button" to={path}>{t('v2.readProject')} <ActionIcon name="right" /></Link>
       </div>
     </div>
   </article>;
@@ -81,14 +85,14 @@ export function FeaturedWork() {
       <button type="button" className="v2-featured-arrow"
         data-featured-previous={previous ? '' : undefined} data-featured-next={previous ? undefined : ''}
         aria-label={t(previous ? 'v2.previousItem' : 'v2.nextItem')} disabled={!enabled}
-        onClick={() => browse(direction)}>{previous ? '‹' : '›'}</button>
+        onClick={() => browse(direction)}><ActionIcon name={previous ? 'previous' : 'next'} size={22} /></button>
     </div>;
   }
 
   return <section id="projects" className="v2-home-section">
     <div id="work" className="v2-section-heading" data-fabric-text>
       <div><RevealHeading text={t('v2.selected')} /><p>{t('v2.selectedIntro')}</p></div>
-      <Link className="v2-text-link" to="/projects">{t('v2.allProjects')} →</Link>
+      <Link className="v2-text-link" to="/projects">{t('v2.allProjects')} <ActionIcon name="right" /></Link>
     </div>
     {featured.length > 0 && <div className="v2-carousel" role="region" aria-label={t('v2.browseProjects')} tabIndex={0}
       onPointerMove={pointer.move} onPointerLeave={pointer.leave} onWheel={pointer.stop} onKeyDown={event => {

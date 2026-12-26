@@ -10,6 +10,8 @@ Earlier valid license grants are not withdrawn by this change. Keep notices and 
 
 ## Project media
 
+The project titles use the iSearch Windows launcher icon (128 px frame), the transparent QtO launcher mark for both QtO entries, the full-resolution AJ monogram and the [SUMO team application icon](https://github.com/lilsemy/SUMO_Group4/blob/main/src/main/resources/com/example/guifx/AppIcon.png). The team icon belongs to the original project and is shown for identification. Its inclusion grants no separate rights to reuse it.
+
 The bilingual case studies use the author's project materials. These files illustrate particular versions and do not grant rights to the software or third-party content shown in them.
 
 - iSearch includes the compressed local demonstration without audio, two stills from the recording and the [index report](https://github.com/Kaesar515/iSearch/tree/main/assets). Document excerpts and application marks retain their respective rights.

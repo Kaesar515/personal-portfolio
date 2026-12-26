@@ -1,5 +1,6 @@
 {
   "status": "published",
+  "icon": "/qto-icon.png",
   "featuredOrder": 2,
   "category": "personal",
   "galleryShape": "portrait",

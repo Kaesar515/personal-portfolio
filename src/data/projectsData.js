@@ -6,6 +6,7 @@ export const baseProjects = contentEntries('projects').map(({ entry, directory, 
   const imageUrl = name => contentAssets[directory + '/' + name];
   return {
     ...entry, directory, slug,
+    icon: entry.icon?.startsWith('/') ? entry.icon : imageUrl(entry.icon),
     image: imageUrl(entry.image),
     video: videos[directory + '/' + entry.video],
     images: entry.images.map(imageUrl).filter(Boolean),

@@ -1,5 +1,6 @@
 {
   "status": "published",
+  "icon": "icon.png",
   "featuredOrder": 1,
   "category": "personal",
   "type": "software",

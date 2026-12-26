@@ -58,6 +58,12 @@ export function verifyContent() {
             'Supply a matching caption for each image in ' + language + '.');
         }
         if (entry.image != null) check(hasText(entry.image), 'Supply a cover filename or omit image.');
+        if (entry.icon != null) check(hasText(entry.icon), 'Supply an icon filename or omit icon.');
+        if (entry.icon) {
+          const shared = entry.icon.startsWith('/');
+          const name = shared ? entry.icon.slice(1) : entry.icon;
+          check(imageName.test(name) && existsSync(join(shared ? join(root, '../public') : path, name)), 'Missing or invalid project icon.');
+        }
         for (const name of [entry.image, ...entry.images].filter(Boolean)) {
           check(imageName.test(name) && existsSync(join(path, name)), `Missing or invalid image: ${name}.`);
         }

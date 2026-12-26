@@ -1,3 +1,4 @@
+import ActionIcon from './components/layout/ActionIcon';
 import { BrowserRouter, Link, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { flushSync } from 'react-dom';
 import { useEffect, useLayoutEffect, useRef } from 'react';
@@ -108,7 +109,7 @@ function MissingPage() {
   return <section className="v2-page v2-reading" data-fabric-text>
     <RevealHeading as="h1" text={t('v2.notFound')} />
     <p>{t('v2.notFoundIntro')}</p>
-    <Link className="v2-text-link" to="/">{t('v2.backHome')} →</Link>
+    <Link className="v2-text-link" to="/">{t('v2.backHome')} <ActionIcon name="right" /></Link>
   </section>;
 }
 

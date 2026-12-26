@@ -14,6 +14,8 @@ Before adding another project, read the opening and closing paragraphs together.
 
 The project category is displayed diagonally across the upper-right corner of card images. Check that the main evidence remains visible in both languages.
 
+If a project has an original icon, put it beside project.json and set `"icon": "icon.png"`. A shared file in public can be referenced as `"/portfolio-favicon.png"`. The same icon appears beside the title on cards and detail pages. Omit the field for projects without a mark.
+
 ## Articles
 
 Set a publication date as YYYY-MM-DD. Supply an English title, summary and En.md. Add German copy and De.md for a translated article. The reader falls back to English if German is missing. Check the displayed language before release.

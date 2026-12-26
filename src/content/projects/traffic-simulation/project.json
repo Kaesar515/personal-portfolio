@@ -1,5 +1,6 @@
 {
   "status": "published",
+  "icon": "icon.png",
   "featuredOrder": 3,
   "category": "university",
   "type": "software",

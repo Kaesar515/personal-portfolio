@@ -1,5 +1,6 @@
 {
   "status": "published",
+  "icon": "/qto-icon.png",
   "category": "personal",
   "type": "web",
   "technologies": [

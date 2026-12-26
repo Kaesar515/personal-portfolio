@@ -1,5 +1,6 @@
 {
   "status": "published",
+  "icon": "icon.webp",
   "category": "personal",
   "type": "web",
   "technologies": [

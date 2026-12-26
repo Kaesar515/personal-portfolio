@@ -1,3 +1,4 @@
+import ActionIcon from '../layout/ActionIcon';
 import { useLayoutEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import RevealHeading from '../layout/RevealHeading';
@@ -50,7 +51,7 @@ export default function HomePage() {
           <RevealHeading data-fabric-text text={t('v2.aboutTitle')} />
           <div className="v2-surface v2-teaser">
             <p>{t('v2.aboutShort')}</p>
-            <Link className="v2-text-link" to="/about">{t('v2.moreAbout')} →</Link>
+            <Link className="v2-text-link" to="/about">{t('v2.moreAbout')} <ActionIcon name="right" /></Link>
           </div>
         </section>
         <section id="writing" className="v2-home-section">
@@ -61,7 +62,7 @@ export default function HomePage() {
           <RevealHeading data-fabric-text text={t('v2.contactTitle')} />
           <div className="v2-surface v2-teaser">
             <p>{t('v2.contactIntro')}</p>
-            <Link className="v2-text-link" to="/contact">{t('v2.getInTouch')} →</Link>
+            <Link className="v2-text-link" to="/contact">{t('v2.getInTouch')} <ActionIcon name="right" /></Link>
           </div>
         </section>
       </div>
