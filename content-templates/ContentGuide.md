@@ -16,10 +16,29 @@ The project category is displayed diagonally across the upper-right corner of ca
 
 If a project has an original icon, put it beside project.json and set `"icon": "icon.png"`. A shared file in public can be referenced as `"/portfolio-favicon.png"`. The same icon appears beside the title on cards and detail pages. Omit the field for projects without a mark.
 
+## Search and link previews
+
+Add an entry under `titles` in `src/data/search.json`. The English path is the key for both titles. For a hypothetical project called Trail Log, that entry would look like this.
+
+```json
+"/projects/trail-log": {
+  "en": "Trail Log – Offline Hiking Maps – Ali Ajib",
+  "de": "Trail Log – Offline-Wanderkarten – Ali Ajib"
+}
+```
+
+Use a concise, accurate topic that readers might search for. The card summaries supply the two search descriptions. Add relevant tools by their actual names where they explain the work. The German URL, alternate links, canonical addresses, site map and project markup are generated automatically. Keep descriptions consistent with the visible story and preserve team credit.
+
+For an approved cover, check a wide crop for private details, then add the slug to the reviewed covers in `src/lib/metadata.js`. Use a matching caption. If a cover would crop badly, leave it out or use an approved square icon. Check the source language list there if the project uses a new programming language.
+
 ## Articles
 
-Set a publication date as YYYY-MM-DD. Supply an English title, summary and En.md. Add German copy and De.md for a translated article. The reader falls back to English if German is missing. Check the displayed language before release.
+Use the Blog template and the published second-screen article as examples. Keep drafts outside src/content. Add both En.md and De.md. Use the actual publication date (YYYY-MM-DD) at release, and set modified only for a later revision. Preserve /writing/<slug> and /de/writing/<slug>.
+
+Start with a short introduction and use ## headings for the remaining sections. Give each section, including the introduction, a stable ID in sections. Supply matching desktop and short mobile labels per language. Use [photo 1], [photo 2] and so on as standalone blocks in order. Add dimensions, descriptive alt text and captions. Place reviewed WebP copies in public/blog/<slug>/, remove identifiers and metadata, and select a zero-based cover index. Check the actual wide sharing crop. For a safety notice, prefix the heading and following paragraph with > on consecutive lines. Keep hazardous work descriptive and direct readers to qualified help.
+
+Use natural terms that describe the problem and the tools. Add localized titles and descriptions under /writing/<slug> in src/data/search.json. Check the archive description when the mix of topics changes. Verify the headline, author, dates and image in BlogPosting, social cards, sitemap, canonical URLs and reciprocal alternates. Confirm both language files survive deployment filtering. Review a direct visit without JavaScript and a visit from the homepage.
 
 ## Preview
 
-Separate blocks with blank lines. The renderer supports paragraphs, level-two and level-three headings and unordered lists. Inline Markdown links are plain text. Run `npm run build` and preview the card, detail page, galleries and both languages. Confirm that every image and recording is appropriate for public display.
+Separate blocks with blank lines. The renderer supports paragraphs, level-two and level-three headings and unordered lists. Blog paragraphs support inline HTTPS links. Project paragraphs remain plain text. Run `npm run build` (includes `npm run check:search`) and preview the card, detail page, galleries and both languages. Confirm that every image and recording is appropriate for public display.

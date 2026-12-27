@@ -1,0 +1,78 @@
+{
+  "titles": {
+    "/": {
+      "en": "Ali Ajib – Computer Science in Frankfurt",
+      "de": "Ali Ajib – Informatik in Frankfurt"
+    },
+    "/about": {
+      "en": "About Ali Ajib – Studies and Experience",
+      "de": "Über Ali Ajib – Studium und Berufserfahrung"
+    },
+    "/projects": {
+      "en": "Software Projects – Ali Ajib",
+      "de": "Softwareprojekte – Ali Ajib"
+    },
+    "/projects/isearch": {
+      "en": "iSearch – Windows File Search – Ali Ajib",
+      "de": "iSearch – Dateisuche unter Windows – Ali Ajib"
+    },
+    "/projects/qto": {
+      "en": "QtO – On-Device AI for Android Notes – Ali Ajib",
+      "de": "QtO – Notizen mit lokaler KI für Android – Ali Ajib"
+    },
+    "/projects/traffic-simulation": {
+      "en": "SUMO – Traffic Simulation in Java – Ali Ajib",
+      "de": "SUMO – Verkehrssimulation mit Java – Ali Ajib"
+    },
+    "/projects/rts-schedule": {
+      "en": "RTS-Schedule – CPU Scheduling – Ali Ajib",
+      "de": "RTS-Schedule – CPU-Scheduling – Ali Ajib"
+    },
+    "/projects/qtoapp-web": {
+      "en": "QtO Website – Astro and TypeScript – Ali Ajib",
+      "de": "QtO-Website – Astro und TypeScript – Ali Ajib"
+    },
+    "/projects/personal-portfolio": {
+      "en": "Bilingual React Portfolio – Ali Ajib",
+      "de": "Zweisprachiges React-Portfolio – Ali Ajib"
+    },
+    "/contact": {
+      "en": "Contact – Ali Ajib",
+      "de": "Kontakt – Ali Ajib"
+    },
+    "/writing": {
+      "en": "Blog – Ali Ajib",
+      "de": "Blog von Ali Ajib"
+    },
+    "/writing/second-screen": {
+      "en": "An Android Tablet as a €25 Second Monitor – Ali Ajib",
+      "de": "Ein Android-Tablet als Zweitbildschirm für 25 Euro – Ali Ajib"
+    }
+  },
+  "descriptions": {
+    "/": {
+      "en": "Ali Ajib studies computer science in Frankfurt. Explore his software projects, from local file search on Windows to an Android notebook with on-device AI.",
+      "de": "Ali Ajib studiert Informatik in Frankfurt. Seine Projekte reichen von einer lokalen Dateisuche für Windows bis zu einer Android-Notiz-App mit lokaler KI."
+    },
+    "/about": {
+      "en": "Ali Ajib studies computer science in Frankfurt, has taught C programming and works with SQL, R and Python to analyze data and automate recurring tasks.",
+      "de": "Ali Ajib studiert Informatik in Frankfurt, hat Übungen zur Programmierung in C geleitet und nutzt SQL, R und Python für Datenanalysen und Automatisierung."
+    },
+    "/projects": {
+      "en": "Explore Ali Ajib’s personal and university software projects, the decisions behind them and what he would change.",
+      "de": "Ali Ajib stellt private Projekte und Arbeiten aus dem Studium vor und erklärt, was er heute anders machen würde."
+    },
+    "/contact": {
+      "en": "Get in touch with Ali Ajib about software projects and collaboration.",
+      "de": "Kontakt zu Ali Ajib für Fragen zu Softwareprojekten und zur Zusammenarbeit."
+    },
+    "/writing": {
+      "en": "Personal stories from Ali Ajib about building, repairing and learning, starting with a secondhand Android tablet.",
+      "de": "Ali Ajib schreibt über eigene Experimente und Reparaturen. Den Anfang macht ein gebrauchtes Android-Tablet."
+    },
+    "/writing/second-screen": {
+      "en": "How I used spacedesk to turn a secondhand ALLDOCUBE X into a portable AMOLED monitor for my Practical Ethical Hacking course.",
+      "de": "Wie ich ein gebrauchtes ALLDOCUBE X mit spacedesk als tragbaren Zweitbildschirm für meinen Kurs in Cybersicherheit nutzte."
+    }
+  }
+}

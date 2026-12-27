@@ -1,5 +1,54 @@
 {
   "status": "draft",
   "date": "",
-  "copy": { "en": { "title": "", "summary": "" } }
+  "sections": [
+    "start",
+    "result"
+  ],
+  "images": [
+    {
+      "src": "/blog/example/photo.webp",
+      "width": 0,
+      "height": 0
+    }
+  ],
+  "cover": 0,
+  "copy": {
+    "en": {
+      "title": "",
+      "summary": "",
+      "sections": [
+        "",
+        ""
+      ],
+      "short": [
+        "",
+        ""
+      ],
+      "alt": [
+        ""
+      ],
+      "captions": [
+        ""
+      ]
+    },
+    "de": {
+      "title": "",
+      "summary": "",
+      "sections": [
+        "",
+        ""
+      ],
+      "short": [
+        "",
+        ""
+      ],
+      "alt": [
+        ""
+      ],
+      "captions": [
+        ""
+      ]
+    }
+  }
 }

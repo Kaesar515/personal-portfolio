@@ -1,8 +1,8 @@
 import ActionIcon from './components/layout/ActionIcon';
-import { BrowserRouter, Link, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
+import { Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 import { flushSync } from 'react-dom';
-import { useEffect, useLayoutEffect, useRef } from 'react';
-import { useTranslation } from 'react-i18next';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useTranslation, I18nextProvider } from 'react-i18next';
 import Navbar from './components/layout/Navbar';
 import Footer from './components/layout/Footer';
 import HomePage from './components/home/HomePage';
@@ -15,7 +15,10 @@ import PortfolioFabric from './components/layout/background/PortfolioFabric';
 import ImpressumPage from './components/legal/ImpressumPage';
 import PrivacyPage from './components/legal/PrivacyPage';
 import QuickContactPage from './components/contact/QuickContactPage';
-import { baseProjects, projectText } from './data/projectsData';
+import { Link } from './components/layout/SiteLink';
+import { languages, savedLanguage } from './i18n';
+import { languageFor, pagePath, legalPaths } from './lib/paths';
+import { updateHead } from './lib/metadata';
 import { useCopyReveal } from './components/layout/copyReveal';
 import { usePhoneSwipe } from './components/layout/navigation';
 import RevealHeading from './components/layout/RevealHeading';
@@ -28,6 +31,7 @@ const motionPreference = () => matchMedia('(prefers-reduced-motion: reduce)').ma
 function usePageTransition() {
   const navigate = useNavigate();
   const { key } = useLocation();
+  const { i18n } = useTranslation();
   const active = useRef(null);
   const sequence = useRef(0);
 
@@ -48,7 +52,8 @@ function usePageTransition() {
     root.classList.add('v2-route-dissolve');
     const change = document.startViewTransition(() => {
       if (sequence.current !== request || window.location.href !== current.href) return;
-      flushSync(() => navigate(`${destination.pathname}${destination.search}${destination.hash}`));
+      flushSync(() => navigate(`${destination.pathname}${destination.search}${destination.hash}`,
+        { state: legalPaths.includes(destination.pathname) ? { language: i18n.resolvedLanguage } : null }));
     });
     active.current = change;
     // Superseded navigations can reject ready before a snapshot is captured.
@@ -63,7 +68,9 @@ function usePageTransition() {
 }
 
 function RouteScroll({ main }) {
-  const { key, pathname, hash } = useLocation();
+  const location = useLocation();
+  const { key, hash } = location;
+  const pathname = pagePath(location.pathname);
   const action = useNavigationType();
   const lastPath = useRef(pathname);
 
@@ -78,7 +85,9 @@ function RouteScroll({ main }) {
   useLayoutEffect(() => {
     const target = hash && document.getElementById(hash.slice(1));
     const changedPage = lastPath.current !== pathname;
-    if (action === 'POP' && scrollPositions.has(key)) {
+    if (!changedPage && location.state?.language && !hash && action !== 'POP') {
+      scrollPositions.set(key, window.scrollY);
+    } else if (action === 'POP' && scrollPositions.has(key)) {
       window.scrollTo({ top: scrollPositions.get(key), behavior: 'instant' });
     } else if (target) {
       target.scrollIntoView({ behavior: changedPage || motionPreference() ? 'instant' : 'smooth' });
@@ -100,7 +109,7 @@ function RouteScroll({ main }) {
       arrival?.cancel();
       window.removeEventListener('scroll', rememberScroll);
     };
-  }, [action, hash, key, main, pathname]);
+  }, [action, hash, key, main, pathname, location.state]);
   return null;
 }
 
@@ -113,26 +122,18 @@ function MissingPage() {
   </section>;
 }
 
-function AppContent() {
-  const { pathname } = useLocation();
-  const { t, i18n } = useTranslation();
+function AppContent({ language }) {
+  const { t } = useTranslation();
+  const location = useLocation();
+  const pathname = pagePath(location.pathname);
   const main = useRef(null);
   const transitionPage = usePageTransition();
   const projectSlug = pathname.startsWith('/projects/') ? pathname.split('/')[2] : null;
+  useLayoutEffect(() => { main.current.parentElement.dataset.interactive = ''; }, []);
   useCopyReveal(main, pathname);
   usePhoneSwipe(main);
 
-  useEffect(() => {
-    const labels = {
-      '/projects': t('nav.projects'), '/about': t('nav.about'), '/contact': t('nav.contact'),
-      '/writing': t('nav.writing'), '/impressum': 'Impressum', '/privacy': 'Datenschutzerklärung',
-      '/quick-contact': t('quickContact.title'),
-    };
-    const project = baseProjects.find(item => item.slug === projectSlug);
-    const label = project ? projectText(project, i18n.resolvedLanguage, t).title
-      : labels[pathname] || (pathname.startsWith('/writing/') ? t('nav.writing') : pathname === '/' ? '' : t('v2.notFound'));
-    document.title = label ? `${label} | Ali Ajib` : 'Ali Ajib';
-  }, [pathname, projectSlug, t, i18n.resolvedLanguage]);
+  useEffect(() => updateHead(location, language), [location, language]);
 
   return (
     <div className="v2-app" onClickCapture={transitionPage}>
@@ -141,16 +142,18 @@ function AppContent() {
       <Navbar />
       <main ref={main} id="main-content" tabIndex={-1}>
         <Routes>
-          <Route path="/" element={<HomePage />} />
-          <Route path="/projects" element={<ProjectsPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="/writing" element={<WritingPage />} />
-          <Route path="/writing/:slug" element={<WritingPage />} />
-          <Route path="/contact" element={<div className="v2-legacy-page v2-contact-page"><ContactPage /></div>} />
           <Route path="/impressum" element={<div className="v2-legacy-page"><ImpressumPage /></div>} />
           <Route path="/privacy" element={<div className="v2-legacy-page"><PrivacyPage /></div>} />
-          <Route path="/quick-contact" element={<div className="v2-legacy-page"><QuickContactPage /></div>} />
-          <Route path="/projects/:slug" element={<div className="v2-legacy-page"><ProjectDetailPage key={projectSlug} /></div>} />
+          <Route path="de?">
+            <Route index element={<HomePage />} />
+            <Route path="projects" element={<ProjectsPage />} />
+            <Route path="about" element={<AboutPage />} />
+            <Route path="writing" element={<WritingPage />} />
+            <Route path="writing/:slug" element={<WritingPage />} />
+            <Route path="contact" element={<div className="v2-legacy-page v2-contact-page"><ContactPage /></div>} />
+            <Route path="quick-contact" element={<div className="v2-legacy-page"><QuickContactPage /></div>} />
+            <Route path="projects/:slug" element={<div className="v2-legacy-page"><ProjectDetailPage key={projectSlug} /></div>} />
+          </Route>
           <Route path="*" element={<MissingPage />} />
         </Routes>
       </main>
@@ -161,5 +164,16 @@ function AppContent() {
 }
 
 export default function App() {
-  return <BrowserRouter useTransitions={false}><AppContent /></BrowserRouter>;
+  const location = useLocation();
+  const [sharedLanguage, setSharedLanguage] = useState('en');
+  const shared = legalPaths.includes(location.pathname) ||
+    (location.pathname === '/quick-contact' && location.key === 'default');
+
+  // Shared links hydrate in their build language before restoring a visitor's choice.
+  useLayoutEffect(() => {
+    if (shared) setSharedLanguage(location.state?.language || savedLanguage());
+  }, [shared, location.state]);
+
+  const language = shared ? sharedLanguage : languageFor(location);
+  return <I18nextProvider i18n={languages[language]}><AppContent language={language} /></I18nextProvider>;
 }

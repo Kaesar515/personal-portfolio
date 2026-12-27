@@ -13,7 +13,8 @@ No database, visitor account, global Vercel CLI or paid service is needed to vie
 - `npm run dev` starts Vite and the local Express API together.
 - `npm run dev:vite` starts only Vite on loopback. Its `/api` proxy expects the local API on port 3001.
 - `npm run dev:server` starts the Express API on `127.0.0.1`, with `PORT` optionally changing its listener port. If changing the port, update the Vite proxy intentionally.
-- `npm run build` writes the frontend to `dist/`.
+- `npm run build` builds the browser assets and a temporary renderer in `dist-ssr/`, writes static English and German pages to `dist/` and verifies search metadata. Publish only `dist/` as the frontend.
+- `npm run check:search` repeats the sitemap, canonical URL, alternate language, structured data, asset and internal link checks on the latest build. Rebuild after edits. Use the preview command for a real initial HTML response, since development mode renders on the client.
 - `npm run preview -- --host 127.0.0.1` serves the built frontend and does not create a serverless contact function.
 
 For a local phone review, run `npm run build -- --mode review` followed by `npm run preview -- --mode review --host <private-ip> --port 4180 --strictPort`. Open the printed address from a phone on the same local network. Review and release builds use the same project cards and published articles.

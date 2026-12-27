@@ -2,7 +2,7 @@ import ActionIcon from '../layout/ActionIcon';
 import { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import HCaptcha from '@hcaptcha/react-hcaptcha';
-import { Link } from 'react-router-dom';
+import { Link } from '../layout/SiteLink';
 import { contactLimits } from '../../lib/contact-validation';
 import RevealHeading from '../layout/RevealHeading';
 
@@ -12,6 +12,9 @@ const HCAPTCHA_SITE_KEY_FROM_ENV = import.meta.env.MODE === 'review' ? '' : impo
 const ContactPage = () => {
   const { t } = useTranslation();
   const form = useRef();
+  // Static HTML must never send form fields in the URL before React takes over.
+  const [interactive, setInteractive] = useState(false);
+  useEffect(() => setInteractive(true), []);
   const [formData, setFormData] = useState({
     user_name: '',
     user_email: '',
@@ -253,7 +256,7 @@ const ContactPage = () => {
             )}
 
             </div>
-            <form ref={form} onSubmit={handleSubmit} className="space-y-6">
+            <form ref={form} method="post" inert={interactive ? undefined : ''} onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label htmlFor="user_name" className="block text-sm font-medium text-gray-300 mb-1">
                   {t('contact.nameLabel')}
@@ -338,7 +341,7 @@ const ContactPage = () => {
               <div>
                 <button
                   type="submit"
-                  disabled={isSubmitting}
+                  disabled={!interactive || isSubmitting}
                   className="w-full inline-flex justify-center py-3 px-6 border border-transparent shadow-xs text-base font-medium rounded-md text-black bg-[#00e1ff] hover:bg-cyan-500 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed transition duration-150 ease-in-out"
                 >
                   {isSubmitting ? t('contact.submitting') : t('contact.submitButton')}

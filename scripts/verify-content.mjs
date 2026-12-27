@@ -27,7 +27,7 @@ export function verifyContent() {
       check(entry.copy?.en, 'Supply English copy.');
       for (const language of ['en', 'de']) {
         const copy = entry.copy[language];
-        if (!copy && language === 'de' && !project) continue;
+
         check(hasText(copy?.title) && hasText(copy?.summary), `Supply a ${language} title and summary.`);
         if (project) check(hasText(copy?.contribution), `Supply a ${language} contribution.`);
       }
@@ -74,7 +74,23 @@ export function verifyContent() {
           featuredOrders.add(entry.featuredOrder);
         }
       } else {
-        const date = entry.date;
+        const { images, sections, date } = entry;
+        check(Array.isArray(images) && Number.isInteger(entry.cover) && images[entry.cover], 'Select a cover photo.');
+        for (const image of images) {
+          check(/^\/blog\/[a-z0-9-]+\/[a-z0-9-]+\.webp$/.test(image.src)
+            && existsSync(join(root, '../public', image.src)) && image.width > 0 && image.height > 0, 'Check photo path and dimensions.');
+        }
+        for (const [lang, file] of [['en', 'En.md'], ['de', 'De.md']]) {
+          const text = readFileSync(join(path, file), 'utf8').trim();
+          const copy = entry.copy[lang];
+          check(hasText(text) && sections.length === text.split(/(?=^## )/m).length, 'Check article sections.');
+          for (const field of ['sections', 'short', 'captions', 'alt']) {
+            const count = ['sections', 'short'].includes(field) ? sections.length : images.length;
+            check(copy[field]?.length === count && copy[field].every(hasText), 'Check ' + lang + ' ' + field);
+          }
+          const photos = [...text.matchAll(/^\[photo (\d+)\]\r?$/gm)];
+          check(photos.length === images.length && photos.every((m, i) => Number(m[1]) === i + 1), 'Check photo order.');
+        }
         check(typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date)
           && !Number.isNaN(Date.parse(date)) && new Date(date).toISOString().startsWith(date), 'Use a valid YYYY-MM-DD date.');
       }

@@ -1,6 +1,6 @@
 import ActionIcon from '../layout/ActionIcon';
 import { useLayoutEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../layout/SiteLink';
 import RevealHeading from '../layout/RevealHeading';
 import { useTranslation } from 'react-i18next';
 import profilePhoto from '../../assets/images/profile/portrait-cutout.webp';
@@ -33,7 +33,7 @@ export default function HomePage() {
           <div className="v2-portrait">
             <img src={profilePhoto} alt={t('altTexts.aliAjib')} fetchpriority="high" />
           </div>
-          <div className="v2-hero-details" data-pyramid={pyramid ? '' : undefined}>
+          <div className="v2-hero-details">
             <p className="v2-hero-intro" data-fabric-text>{t('v2.role')}</p>
             <div className="v2-hero-actions">
               {!pyramid && aboutAction}

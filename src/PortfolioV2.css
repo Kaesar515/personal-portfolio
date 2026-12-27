@@ -313,9 +313,11 @@ body { color: var(--v2-ink); }
     padding-block: var(--v2-hero-top) 74px;
     align-items: start;
   }
-  .v2-hero:has(.v2-hero-details[data-pyramid]) {
-    --v2-hero-peek: 28px;
-    padding-block-start: calc(var(--v2-hero-top) - 14px);
+  @media (min-height: 600px) {
+    .v2-hero {
+      --v2-hero-peek: 28px;
+      padding-block-start: calc(var(--v2-hero-top) - 14px);
+    }
   }
   .v2-hero-copy { max-width: none; text-align: center; }
   .v2-hero h1 { font-size: clamp(42px, 12vw, 68px); }
@@ -323,17 +325,20 @@ body { color: var(--v2-ink); }
   .v2-hero-intro { max-width: 34ch; margin: 4px auto 0; }
   .v2-hero-actions { margin-inline: auto; }
   .v2-hero-actions .v2-button { font-size: 0.8125rem; }
-  .v2-hero-details[data-pyramid] { padding-block-start: 12px; }
-  .v2-hero-details[data-pyramid] .v2-hero-actions {
-    --v2-pyramid-gap: clamp(9px, calc(100vw - 2 * var(--v2-hero-gutter) - 263px), 20px);
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    width: min(100%, calc(263px + var(--v2-pyramid-gap)));
-    gap: 9px var(--v2-pyramid-gap);
-  }
-  .v2-hero-details[data-pyramid] .v2-button-primary {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: calc((100% - var(--v2-pyramid-gap)) / 2);
+  @media (min-height: 600px) {
+    .v2-hero-details { padding-block-start: 12px; }
+    .v2-hero-details .v2-hero-actions {
+      --v2-pyramid-gap: clamp(9px, calc(100vw - 2 * var(--v2-hero-gutter) - 263px), 20px);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      width: min(100%, calc(263px + var(--v2-pyramid-gap)));
+      gap: 9px var(--v2-pyramid-gap);
+    }
+    .v2-hero-details .v2-button-primary {
+      order: -1;
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: calc((100% - var(--v2-pyramid-gap)) / 2);
+    }
   }
   .v2-portrait {
     position: relative;
@@ -382,14 +387,22 @@ body { color: var(--v2-ink); }
 }
 .v2-reveal-word { display: inline-block; max-inline-size: 100%; }
 .v2-reveal-letter { display: inline-block; transition: color .18s ease; }
-.v2-reveal:not([data-reveal-state]) .v2-reveal-letter { opacity: .16; }
+.v2-app[data-interactive] .v2-reveal:not([data-reveal-state]) .v2-reveal-letter { opacity: .16; }
 .v2-reveal[data-reveal-state="visible"] .v2-reveal-letter {
   animation: v2-letter-enter .88s var(--v2-motion-ease) var(--v2-letter-delay) backwards;
 }
 [data-copy-reveal="waiting"]:not(:focus-within) { opacity: .76; }
 [data-copy-reveal="entered"]:not(:focus-within) { animation: v2-copy-enter .64s var(--v2-motion-ease) var(--v2-copy-delay) backwards; }
 @supports (animation-timeline: view()) {
-  .v2-home-section > .v2-surface, .v2-home-section > .v2-carousel { animation: v2-enter linear both; animation-timeline: view(); animation-range: entry 0% entry 24%; }
+  /* An opacity animation on the carousel isolates its children from the backdrop.
+     Use one shared scroll timeline, with the same fade on each glass surface. */
+  .v2-home-section > .v2-carousel { view-timeline-name: --featured-entry; }
+  .v2-home-section > .v2-surface, .v2-carousel :is(.v2-project-card, .v2-featured-edge) {
+    animation: v2-enter linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 24%;
+  }
+  .v2-carousel :is(.v2-project-card, .v2-featured-edge) { animation-timeline: --featured-entry; }
 }
 @keyframes v2-letter-enter {
   from { opacity: .12; transform: translateY(var(--v2-letter-lift, .32em)); filter: blur(8px); }
@@ -539,3 +552,15 @@ body { color: var(--v2-ink); }
   .story-index svg { display: none; }
   .story-nav .v2-button { padding-inline: 5px; font-size: 12px; }
 }
+
+/* Keep each reading surface short so the moving background stays frosted. */
+.blog-post h1 { text-wrap: balance; }
+.blog-post .story-body { margin-block: 22px; scroll-margin-top: 8px; }
+.blog-post .story-lead { padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--v2-line); }
+.blog-post .v2-content-text { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+.blog-post p a { color: var(--v2-ink); text-decoration: underline; text-underline-offset: .2em; text-decoration-color: var(--v2-accent); }
+.blog-post p a:hover { color: var(--v2-accent); }
+.blog-photo button { display: block; width: 100%; cursor: zoom-in; border-radius: var(--v2-radius); }
+.blog-photo img { width: 100%; height: auto; border-radius: inherit; }
+.blog-warning { border: 1px solid #e8ba7775; border-left: 4px solid #e8ba77; background: #e8ba770d; padding: clamp(14px, 3vw, 24px); border-radius: var(--v2-radius); }
+.blog-warning strong { display: block; color: #ffda9d; font-size: 1.2rem; margin-bottom: 8px; }

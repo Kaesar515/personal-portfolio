@@ -1,33 +1,30 @@
-import i18n from 'i18next';
-import { initReactI18next } from 'react-i18next';
-import HttpApi from 'i18next-http-backend';
 import LanguageDetector from 'i18next-browser-languagedetector';
+import { createInstance } from 'i18next';
+import { initReactI18next } from 'react-i18next';
+import { en, de } from 'virtual:portfolio-locales';
 
-i18n
-  .use(HttpApi)
-  .use(LanguageDetector)
-  .use(initReactI18next)
-  .init({
-    supportedLngs: ['en', 'de'],
-    fallbackLng: 'en',
-    load: 'languageOnly',
-    detection: {
-      order: ['localStorage', 'cookie', 'htmlTag'], 
-      caches: ['localStorage', 'cookie'],
-    },
-    backend: {
-      loadPath: '/locales/{{lng}}/translation.json',
-    },
-    react: {
-      useSuspense: true,
-    },
+// A stable, synchronous translator per locale keeps the server and first paint identical.
+function translator(lng, translation) {
+  const instance = createInstance();
+  instance.use(initReactI18next).init({
+    lng, fallbackLng: 'en', initAsync: false,
+    resources: { en: { translation: en }, [lng]: { translation } },
+    interpolation: { escapeValue: false },
   });
+  return instance;
+}
 
-const updateDocumentLanguage = () => {
-  document.documentElement.lang = i18n.resolvedLanguage || i18n.language || 'en';
-};
-i18n.on('initialized', updateDocumentLanguage);
-i18n.on('languageChanged', updateDocumentLanguage);
-if (i18n.isInitialized) updateDocumentLanguage();
+export const languages = { en: translator('en', en), de: translator('de', de) };
 
-export default i18n;
+// Only explicit selections are saved. A public, language-specific URL always wins.
+const preference = new LanguageDetector(undefined, {
+  order: ['localStorage', 'cookie'], caches: ['localStorage', 'cookie'],
+});
+
+export function rememberLanguage(language) {
+  try { preference.cacheUserLanguage(language); } catch { /* Storage may be disabled. */ }
+}
+
+export function savedLanguage() {
+  try { return preference.detect() === 'de' ? 'de' : 'en'; } catch { return 'en'; }
+}

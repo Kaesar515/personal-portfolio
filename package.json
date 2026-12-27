@@ -10,7 +10,8 @@
     "dev": "concurrently \"npm:dev:vite\" \"npm:dev:server\"",
     "dev:vite": "vite --host 127.0.0.1",
     "dev:server": "node server.js",
-    "build": "vite build",
+    "build": "node scripts/generate-pages.mjs",
+    "check:search": "node scripts/check-search.mjs",
     "lint": "eslint .",
     "preview": "vite preview",
     "test": "node --test tests/contact-api.test.mjs"

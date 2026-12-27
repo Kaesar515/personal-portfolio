@@ -2,19 +2,23 @@
 
 ## Browser Application
 
-`src/main.jsx` mounts the React application and initializes translation loading. `src/App.jsx` provides the shared background, navigation, footer, route titles and route table.
+`src/main.jsx` hydrates the HTML produced by `src/prerender.jsx` and mounts React directly during development. Both use the same components and translations. `src/App.jsx` provides the shared background, navigation, footer, route titles and route table.
 
 | Path | Content |
 | --- | --- |
-| `/` | Home with selected work, About, Writing and Contact |
+| `/` | Home with selected work, About, Blog and Contact |
 | `/projects` | Filterable project collection |
 | `/about`, `/contact` | Biography and contact form |
-| `/writing`, `/writing/:slug` | Writing index and article |
+| `/writing`, `/writing/:slug` | Blog index and bilingual article |
 | `/projects/:slug` | Project detail and gallery |
 | `/impressum` | Legal Notice |
 | `/privacy` | Privacy information |
 | `/quick-contact` | AJ contact card with a QR code and links to LinkedIn, GitHub, email and Home |
 | Other paths | Not-found view |
+
+The table lists base paths. German pages use the same paths under `/de/`, except for the two German-only legal pages which retain their original URLs. The address controls the language. The language switch preserves the query string and section hash. Internal links use `SiteLink.jsx`. The existing QR destination remains valid.
+
+`scripts/generate-pages.mjs` builds both targets with Vite. It writes one HTML document per route, a 404 page, robots.txt and sitemap.xml. `src/lib/metadata.js` shares title, description, canonical, language, social and JSON-LD logic across first load and navigation. `src/data/search.json` holds titles and non-project summaries. Project summaries come from project.json. The Blog archive and published articles are indexed as language pairs. Posts identify the author via BlogPosting. Quick Contact and the empty archive use noindex. Drafts stay outside the build. The two legal pages stay outside the curated sitemap.
 
 Home and project sections use hash links. Each folder in `src/content/projects` supplies metadata, localized card copy, English and German Markdown, and local media. `src/data/projectsData.js` resolves the assets and sorts pinned work by featuredOrder. The detail page places motivation before the gallery and approach and results after it. Bottom navigation follows the full collection order. The iSearch chart reads paired lookup times from the project metadata. Shared interface text comes from `public/locales`.
 
