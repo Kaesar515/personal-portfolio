@@ -1,6 +1,6 @@
 import ActionIcon from '../layout/ActionIcon';
 import { useEffect, useRef, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link } from '../layout/SiteLink';
 import { useTranslation } from 'react-i18next';
 import { baseProjects, projectText } from '../../data/projectsData';
 import RevealHeading from '../layout/RevealHeading';

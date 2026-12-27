@@ -37,8 +37,8 @@ export default function SectionRail({ ids, labels, alwaysVisible = false }) {
     style={{ '--v2-rail-active': active, '--v2-rail-count': ids.length }}>
     <span className="v2-timeline-current" aria-hidden="true" />
     {ids.map((id, i) => <a key={id} href={'#' + id} aria-current={i === active ? 'location' : undefined}>
-      <span className="v2-timeline-label">{t(labels + '.sections.' + i)}</span>
-      <span className="v2-timeline-short-label">{t(labels + '.short.' + i)}</span>
+      <span className="v2-timeline-label">{labels.sections?.[i] ?? t(labels + '.sections.' + i)}</span>
+      <span className="v2-timeline-short-label">{labels.short?.[i] ?? t(labels + '.short.' + i)}</span>
     </a>)}
   </nav>;
 }

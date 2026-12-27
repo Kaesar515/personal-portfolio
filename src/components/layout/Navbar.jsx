@@ -1,11 +1,21 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink } from './SiteLink';
+import { localPath, pagePath } from '../../lib/paths';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { rememberLanguage } from '../../i18n';
 import { links } from './navigation';
 
 export default function Navbar() {
   const { t, i18n } = useTranslation();
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const pathname = pagePath(location.pathname);
+  const navigate = useNavigate();
+  function switchLanguage(language) {
+    rememberLanguage(language);
+    navigate({ pathname: localPath(pathname, language), search: location.search, hash: location.hash },
+      { state: { language }, preventScrollReset: true });
+  }
   const header = useRef(null);
   const selectedAnchor = useRef(null);
   const lastAnchorY = useRef(null);
@@ -33,7 +43,7 @@ export default function Navbar() {
       heading: document.getElementById(section)?.querySelector('h1, h2'),
     })).filter(item => item.heading);
     const work = document.getElementById('work');
-    const readAnchor = () => links.find(item => `#${item.section}` === location.hash)?.section || null;
+    const readAnchor = () => links.find(item => `#${item.section}` === window.location.hash)?.section || null;
     selectedAnchor.current = readAnchor();
     lastAnchorY.current = null;
     const update = () => {
@@ -99,7 +109,7 @@ export default function Navbar() {
           </nav>
           <div className="v2-language">
             <label className="sr-only" htmlFor="site-language">{t('v2.language', { defaultValue: 'Language' })}</label>
-            <select id="site-language" value={i18n.resolvedLanguage || 'en'} onChange={event => i18n.changeLanguage(event.target.value)}>
+            <select id="site-language" value={i18n.resolvedLanguage || 'en'} onChange={event => switchLanguage(event.target.value)}>
               <option value="en" lang="en">EN</option><option value="de" lang="de">DE</option>
             </select>
           </div>

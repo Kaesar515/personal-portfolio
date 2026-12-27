@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link } from '../layout/SiteLink';
 import RevealHeading from '../layout/RevealHeading';
 
 export default function ImpressumPage() {

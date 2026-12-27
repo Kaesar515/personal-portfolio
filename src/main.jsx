@@ -3,16 +3,23 @@
  * Licensed under PolyForm Noncommercial License 1.0.0. See LICENSE.
  */
 
-import React, { Suspense } from 'react'
+import React from 'react'
+import { BrowserRouter } from 'react-router-dom'
 import ReactDOM from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
-import './i18n'
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root')
+const app = (
   <React.StrictMode>
-    <Suspense fallback={<div>Loading...</div>}>
+    <BrowserRouter useTransitions={false}>
       <App />
-    </Suspense>
-  </React.StrictMode>,
+    </BrowserRouter>
+  </React.StrictMode>
 )
+
+if (root.hasChildNodes() && !document.querySelector('meta[name="error-page"]')) {
+  ReactDOM.hydrateRoot(root, app)
+} else {
+  ReactDOM.createRoot(root).render(app)
+}

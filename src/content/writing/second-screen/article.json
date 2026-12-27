@@ -1,0 +1,101 @@
+{
+  "status": "published",
+  "date": "2026-12-27",
+  "sections": [
+    "start",
+    "tablet",
+    "repair",
+    "screen",
+    "trade-in",
+    "reflection"
+  ],
+  "images": [
+    {
+      "src": "/blog/second-screen/alldocube-x.webp",
+      "width": 1296,
+      "height": 624
+    },
+    {
+      "src": "/blog/second-screen/tablet-interior.webp",
+      "width": 1380,
+      "height": 920
+    },
+    {
+      "src": "/blog/second-screen/amoled-display.webp",
+      "width": 1500,
+      "height": 990
+    },
+    {
+      "src": "/blog/second-screen/trade-in.webp",
+      "width": 1320,
+      "height": 880
+    }
+  ],
+  "cover": 2,
+  "copy": {
+    "en": {
+      "title": "A €25 Solution to a €250 Problem",
+      "summary": "How a tablet that originally cost €250 became a portable AMOLED monitor for just €25.",
+      "sections": [
+        "The problem",
+        "The tablet",
+        "The repair",
+        "Second screen",
+        "Trade-in",
+        "What stayed"
+      ],
+      "short": [
+        "Start",
+        "Tablet",
+        "Repair",
+        "Screen",
+        "Trade-in",
+        "Result"
+      ],
+      "alt": [
+        "Silver ALLDOCUBE X with a rear camera and the manufacturer’s logo",
+        "The tablet on my workbench with its back removed and the battery visible",
+        "A penguin on the working AMOLED display of the repaired tablet",
+        "The white tablet packed in a cardboard box"
+      ],
+      "captions": [
+        "The ALLDOCUBE X I found on Kleinanzeigen.",
+        "The first time I’d worked on the battery pack itself.",
+        "The screen that made the whole experiment worthwhile.",
+        "Packed up for the trade-in, almost three months later."
+      ]
+    },
+    "de": {
+      "title": "Eine 25-Euro-Lösung für ein 250-Euro-Problem",
+      "summary": "Wie aus einem Tablet, das ursprünglich 250 Euro kostete, für nur 25 Euro ein tragbarer AMOLED-Zweitbildschirm wurde.",
+      "sections": [
+        "Ausgangslage",
+        "Das Tablet",
+        "Die Reparatur",
+        "Zweitbildschirm",
+        "Eintausch",
+        "Was blieb"
+      ],
+      "short": [
+        "Start",
+        "Tablet",
+        "Akku",
+        "Einsatz",
+        "Tausch",
+        "Fazit"
+      ],
+      "alt": [
+        "Silberne Rückseite des ALLDOCUBE X mit Kamera und Herstellerlogo",
+        "Geöffnetes Tablet mit sichtbarem Akku auf meiner Arbeitsmatte",
+        "Ein Pinguin auf dem funktionierenden AMOLED-Display des reparierten Tablets",
+        "Das weiße Tablet im Versandkarton"
+      ],
+      "captions": [
+        "Das ALLDOCUBE X, das ich auf Kleinanzeigen gefunden hatte.",
+        "Zum ersten Mal arbeitete ich am Akkupack selbst.",
+        "Für dieses Display hatte sich der Aufwand gelohnt.",
+        "Knapp drei Monate später war das Tablet bereit für den Versand."
+      ]
+    }
+  }
+}

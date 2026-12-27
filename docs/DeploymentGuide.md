@@ -8,6 +8,10 @@ Set your own values for the variables in the [README](../ReadMe.md#configure-con
 
 The public hCaptcha site key is substituted at build time. Server keys are runtime configuration. Create a new deployment after configuration changes; changing a dashboard value does not alter an already compiled frontend.
 
+## Static routes
+
+Vercel clean URLs serve built pages such as `/projects/isearch` and `/de/projects/isearch`. Keep the API route independent. Avoid a catch-all rewrite to the homepage. On a hosted preview check direct visits, refresh, a nonexistent project (404), both language roots, the sitemap, robots.txt and the contact API with safe test inputs. Confirm preview indexing protection separately from the production domain. Verify the canonical host and metadata before submission to any search service.
+
 ## Preview and Production
 
 A branch deployment can be Preview even if its commit also exists on `main`. A successful build or GitHub status does not establish which deployment serves the custom domain. Inspect the actual environment/state and intended domains in Vercel before promotion.

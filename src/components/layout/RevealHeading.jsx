@@ -32,7 +32,7 @@ export default function RevealHeading({ as = 'h2', text, accentSuffix = '', clas
     return () => observer.disconnect();
   }, [appearOnLoad]);
 
-  return <Heading ref={heading} {...props} className={`v2-reveal ${className}`} aria-label={text}>
+  return <Heading data-reveal-state={appearOnLoad ? "visible" : undefined} ref={heading} {...props} className={`v2-reveal ${className}`} aria-label={text}>
     <span aria-hidden="true">{words.map((word, wordIndex) => {
       if (/^\s*$/u.test(word)) {
         offset += word.length;

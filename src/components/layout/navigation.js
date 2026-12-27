@@ -1,3 +1,4 @@
+import { languageFor, localPath, pagePath } from '../../lib/paths';
 import { useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
@@ -16,7 +17,9 @@ const swipeHorizontalRatio = 1.3;
 const swipeZoomLimit = 1.05;
 
 export function usePhoneSwipe(main) {
-  const { pathname } = useLocation();
+  const location = useLocation();
+  const pathname = pagePath(location.pathname);
+  const language = languageFor(location);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -55,9 +58,9 @@ export function usePhoneSwipe(main) {
       if (!next) return;
       // A completed swipe from a link or button should not also activate it.
       if (event.cancelable) event.preventDefault();
-      navigate(next.path);
+      navigate(localPath(next.path, language));
     }, { signal: listeners.signal });
 
     return () => listeners.abort();
-  }, [main, navigate, pathname]);
+  }, [main, navigate, pathname, language]);
 }

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
+import { Link } from '../layout/SiteLink';
 import ActionIcon from '../layout/ActionIcon';
 import RevealHeading from '../layout/RevealHeading';
 import SectionRail from '../layout/SectionRail';

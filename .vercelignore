@@ -1,5 +1,6 @@
 node_modules
 dist
+dist-ssr
 .git
 .vercel
 .playwright-cli
@@ -48,3 +49,5 @@ lint*.txt
 !docs/ThirdPartyNotices.md
 !src/content/projects/*/En.md
 !src/content/projects/*/De.md
+!src/content/writing/*/En.md
+!src/content/writing/*/De.md

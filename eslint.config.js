@@ -4,7 +4,7 @@ import reactHooks from 'eslint-plugin-react-hooks'
 import reactRefresh from 'eslint-plugin-react-refresh'
 
 export default [
-  { ignores: ['dist/**', 'output/**', 'project-assets/**', '.playwright-cli/**', '.vercel/**'] },
+  { ignores: ['dist/**', 'dist-ssr/**', 'output/**', 'project-assets/**', '.playwright-cli/**', '.vercel/**'] },
   {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
