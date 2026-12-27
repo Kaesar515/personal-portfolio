@@ -46,6 +46,12 @@ for (const url of map) {
     assert.ok(html.includes('property="og:image" content="' + graph.mainEntity.image + '"'));
     assert.equal((html.match(/<img [^>]*src="\/blog\/[^>]*alt="[^"]+"/g) || []).length, post.images.length);
   }
+  if (path === '/contact') {
+    assert.match(html, /href="mailto:contact@aliajib\.com"/);
+    assert.ok(html.includes('href="/privacy#hcaptcha"'));
+    assert.doesNotMatch(html, /<(?:iframe|script|link)\b[^>]*(?:captcha-frame|hcaptcha\.com)/i);
+    assert.match(html, /<button type="submit" disabled/);
+  }
   if (path === '/about') {
     assert.equal(graph.mainEntity['@type'], 'Person');
     for (const link of graph.mainEntity.sameAs) assert.ok(html.includes('href="' + link + '"'));
@@ -73,5 +79,7 @@ for (const url of map) {
 for (const path of ['/quick-contact', '/de/quick-contact', ...(posts.length ? [] : ['/writing', '/de/writing']), '/404']) {
   assert.match(read(pageFile(path)), /name="robots" content="noindex"/);
 }
+assert.match(read('dist/captcha-frame.html'), /name="robots" content="noindex"/);
+assert.match(read('dist/privacy.html'), /id="hcaptcha"/);
 for (const path of ['/privacy', '/impressum']) assert.doesNotMatch(read(pageFile(path)), /hreflang=/);
 console.log('Verified ' + map.length + ' searchable pages, both languages, assets, links and exclusions.');

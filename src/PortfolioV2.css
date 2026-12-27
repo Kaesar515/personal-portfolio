@@ -564,3 +564,14 @@ body { color: var(--v2-ink); }
 .blog-photo img { width: 100%; height: auto; border-radius: inherit; }
 .blog-warning { border: 1px solid #e8ba7775; border-left: 4px solid #e8ba77; background: #e8ba770d; padding: clamp(14px, 3vw, 24px); border-radius: var(--v2-radius); }
 .blog-warning strong { display: block; color: #ffda9d; font-size: 1.2rem; margin-bottom: 8px; }
+
+.contact-consent { display: grid; gap: 10px; padding: 16px; border: 1px solid var(--v2-line); border-radius: var(--v2-radius); background: rgb(203 219 231 / .035); }
+.contact-consent h3 { font-weight: 650; color: var(--v2-ink); }
+.contact-consent p, .contact-consent [role=status] { font-size: 14px; line-height: 1.55; color: #d3d6dd; }
+.contact-consent [role=status]:empty { display: none; }
+.contact-consent p a { text-decoration: underline; text-underline-offset: .2em; }
+.contact-consent .story-actions .v2-button { flex: 1 1 175px; min-height: 44px; white-space: normal; text-align: center; }
+.contact-challenge { margin: auto; width: min(94vw, 520px); padding: 12px; border-radius: var(--v2-radius); background: #17191d; color: var(--v2-ink); text-align: center; border: 1px solid var(--v2-line); }
+.contact-challenge::backdrop { background: rgb(0 0 0 / .7); backdrop-filter: blur(6px); }
+.contact-challenge iframe { width: 100%; height: min(65dvh, 550px); border: none; }
+.contact-challenge button { margin-top: 8px; }
