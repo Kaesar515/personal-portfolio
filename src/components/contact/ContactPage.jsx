@@ -1,13 +1,10 @@
 import ActionIcon from '../layout/ActionIcon';
 import { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import HCaptcha from '@hcaptcha/react-hcaptcha';
+import SpamProtection from './SpamProtection';
 import { Link } from '../layout/SiteLink';
 import { contactLimits } from '../../lib/contact-validation';
 import RevealHeading from '../layout/RevealHeading';
-
-// Get the Site Key from environment variables (Vite specific)
-const HCAPTCHA_SITE_KEY_FROM_ENV = import.meta.env.MODE === 'review' ? '' : import.meta.env.VITE_HCAPTCHA_SITE_KEY;
 
 const ContactPage = () => {
   const { t } = useTranslation();
@@ -26,7 +23,7 @@ const ContactPage = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState(null);
   const [hCaptchaToken, setHCaptchaToken] = useState(null);
-  const captchaRef = useRef(null);
+  const [attempt, setAttempt] = useState(0);
   const errorRef = useRef(null);
   const requestPending = useRef(false);
   const successTimer = useRef(null);
@@ -92,7 +89,7 @@ const ContactPage = () => {
     setSubmitSuccess(false);
 
     if (!hCaptchaToken) {
-      setSubmitError(HCAPTCHA_SITE_KEY_FROM_ENV ? 'CAPTCHA_REQUIRED' : 'CAPTCHA_UNAVAILABLE');
+      setSubmitError('CAPTCHA_REQUIRED');
       setIsSubmitting(false);
       return;
     }
@@ -141,7 +138,7 @@ const ContactPage = () => {
       requestPending.current = false;
       setIsSubmitting(false);
       setHCaptchaToken(null);
-      captchaRef.current?.resetCaptcha();
+      setAttempt(value => value + 1);
     }
   };
 
@@ -256,6 +253,7 @@ const ContactPage = () => {
             )}
 
             </div>
+            {!interactive && <a className="v2-text-link" href="mailto:contact@aliajib.com">{t('contact.spam.email')}</a>}
             <form ref={form} method="post" inert={interactive ? undefined : ''} onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label htmlFor="user_name" className="block text-sm font-medium text-gray-300 mb-1">
@@ -327,21 +325,12 @@ const ContactPage = () => {
                 ></textarea>
               </div>
 
-              <div className="my-6">
-                {HCAPTCHA_SITE_KEY_FROM_ENV ? <HCaptcha
-                  sitekey={HCAPTCHA_SITE_KEY_FROM_ENV}
-                  onVerify={(token) => setHCaptchaToken(token)}
-                  onExpire={() => { setHCaptchaToken(null); setSubmitError('CAPTCHA_REQUIRED'); }}
-                  onError={() => { setHCaptchaToken(null); setSubmitError('CAPTCHA_UNAVAILABLE'); }}
-                  ref={captchaRef}
-                  theme="dark"
-                /> : <p className="text-gray-300 text-sm">{t('contact.errors.CAPTCHA_UNAVAILABLE')}</p>}
-              </div>
+              <SpamProtection key={attempt} onToken={setHCaptchaToken} busy={isSubmitting} />
 
               <div>
                 <button
                   type="submit"
-                  disabled={!interactive || isSubmitting}
+                  disabled={!interactive || !hCaptchaToken || isSubmitting}
                   className="w-full inline-flex justify-center py-3 px-6 border border-transparent shadow-xs text-base font-medium rounded-md text-black bg-[#00e1ff] hover:bg-cyan-500 focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-cyan-500 disabled:opacity-50 disabled:cursor-not-allowed transition duration-150 ease-in-out"
                 >
                   {isSubmitting ? t('contact.submitting') : t('contact.submitButton')}

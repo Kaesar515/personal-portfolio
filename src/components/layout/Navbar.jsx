@@ -3,7 +3,6 @@ import { Link, NavLink } from './SiteLink';
 import { localPath, pagePath } from '../../lib/paths';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { rememberLanguage } from '../../i18n';
 import { links } from './navigation';
 
 export default function Navbar() {
@@ -12,7 +11,6 @@ export default function Navbar() {
   const pathname = pagePath(location.pathname);
   const navigate = useNavigate();
   function switchLanguage(language) {
-    rememberLanguage(language);
     navigate({ pathname: localPath(pathname, language), search: location.search, hash: location.hash },
       { state: { language }, preventScrollReset: true });
   }

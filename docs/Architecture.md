@@ -16,7 +16,7 @@
 | `/quick-contact` | AJ contact card with a QR code and links to LinkedIn, GitHub, email and Home |
 | Other paths | Not-found view |
 
-The table lists base paths. German pages use the same paths under `/de/`, except for the two German-only legal pages which retain their original URLs. The address controls the language. The language switch preserves the query string and section hash. Internal links use `SiteLink.jsx`. The existing QR destination remains valid.
+The table lists base paths. German pages use the same paths under `/de/`, except for the two German-only legal pages which retain their original URLs. The address controls the language. The language switch preserves the query string and section hash. Internal links use `SiteLink.jsx`. The existing QR destination remains valid and opens in English. Navigation on shared legal pages can use the language of the current routing history entry. Language selection never reads or writes cookies or local storage.
 
 `scripts/generate-pages.mjs` builds both targets with Vite. It writes one HTML document per route, a 404 page, robots.txt and sitemap.xml. `src/lib/metadata.js` shares title, description, canonical, language, social and JSON-LD logic across first load and navigation. `src/data/search.json` holds titles and non-project summaries. Project summaries come from project.json. The Blog archive and published articles are indexed as language pairs. Posts identify the author via BlogPosting. Quick Contact and the empty archive use noindex. Drafts stay outside the build. The two legal pages stay outside the curated sitemap.
 
@@ -64,3 +64,7 @@ Quick Contact and social links are ordinary public navigation. They do not embed
 ## Styling Build
 
 Tailwind CSS 4 runs through `@tailwindcss/vite`. The CSS entry explicitly scans only `src/` and `index.html` and loads the existing custom animation/blur configuration. A small compatibility theme preserves the prior palette, fonts, absolute line heights and base controls; this avoids changing the portfolio layout as a dependency update. The canvas background remains an independent React component and retains its existing motion and pointer handling.
+
+## Contact consent
+
+The contact page renders a local choice before loading the provider. SpamProtection mounts the hCaptcha widget and script inside a disposable same-origin frame only after activation. The frame separates the script lifetime from the rest of the app. It is not a security sandbox. React removes it on withdrawal, expiry, failure, submission completion or page exit. A current-attempt guard ignores obsolete callbacks. Consent is not persisted across visits. The existing server verification remains mandatory. Direct email is independent of the form.

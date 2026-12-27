@@ -16,7 +16,7 @@ import ImpressumPage from './components/legal/ImpressumPage';
 import PrivacyPage from './components/legal/PrivacyPage';
 import QuickContactPage from './components/contact/QuickContactPage';
 import { Link } from './components/layout/SiteLink';
-import { languages, savedLanguage } from './i18n';
+import { languages } from './i18n';
 import { languageFor, pagePath, legalPaths } from './lib/paths';
 import { updateHead } from './lib/metadata';
 import { useCopyReveal } from './components/layout/copyReveal';
@@ -166,12 +166,10 @@ function AppContent({ language }) {
 export default function App() {
   const location = useLocation();
   const [sharedLanguage, setSharedLanguage] = useState('en');
-  const shared = legalPaths.includes(location.pathname) ||
-    (location.pathname === '/quick-contact' && location.key === 'default');
-
-  // Shared links hydrate in their build language before restoring a visitor's choice.
+  // Shared legal pages keep the referring navigation language only for this history entry.
+  const shared = legalPaths.includes(location.pathname);
   useLayoutEffect(() => {
-    if (shared) setSharedLanguage(location.state?.language || savedLanguage());
+    if (shared) setSharedLanguage(location.state?.language === 'de' ? 'de' : 'en');
   }, [shared, location.state]);
 
   const language = shared ? sharedLanguage : languageFor(location);

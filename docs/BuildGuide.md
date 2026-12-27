@@ -33,7 +33,9 @@ Vite substitutes `VITE_*` variables during development/build. Restart developmen
 
 ## CAPTCHA and Contact Testing
 
-Without the public site key, the widget is not mounted and email fallback guidance appears. With missing backend settings, the API returns `SERVICE_UNAVAILABLE` before contacting providers. These are intentional fail-closed states.
+Before activation, test both contact pages in fresh browser profiles. The email link must work without loading hCaptcha. No CAPTCHA scripts, frames or provider requests should appear before the explicit choice. With a configured site key, activation opens the verification dialog. Verify that withdrawal clears the token and removes the frame without losing form text. Try expiry, retry, navigation and Escape. Check EN/DE switching, reload and QR entry without language cookie or local storage.
+
+Without the public site key, activating the control shows an unavailable notice and leaves the direct email option accessible. With missing backend settings, the API returns `SERVICE_UNAVAILABLE` before contacting providers. These are intentional fail-closed states.
 
 hCaptcha restricts local hostnames. Consult its [local development guidance](https://docs.hcaptcha.com/#local-development). A permitted hostname mapped to loopback and appropriate provider configuration may be necessary; alternatively use a configured hosted preview. Do not disable server verification or deploy an always-passing test key to make production appear functional.
 
